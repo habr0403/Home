@@ -253,3 +253,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-credits a{color:#fff}
 @media(max-width:720px){.scene-heading{display:block}.scene-heading p{margin-top:8px}.scene-grid{grid-template-columns:1fr 1fr}.scene-grid figure:first-child{grid-column:span 2;height:200px}}
 @media(max-width:480px){.scene-grid{grid-template-columns:1fr}.scene-grid figure:first-child{grid-column:auto}.scene-grid figure{height:185px}}
+.hero {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.65)),
+    url("images/duluth.jpg") center / cover no-repeat;
+}
