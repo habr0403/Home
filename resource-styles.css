@@ -363,7 +363,4 @@ dialog::backdrop { background: rgba(8,33,38,.66); backdrop-filter: blur(4px); }
   .resource-card { break-inside: avoid; min-height: 0; margin-bottom: 10px; box-shadow: none; }
   .resource-summary { -webkit-line-clamp: unset; overflow: visible; }
 }
-.hero {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.45)),
-    url("images/statefair.jpg") center / cover no-repeat;
+
