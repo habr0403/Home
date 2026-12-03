@@ -365,5 +365,5 @@ dialog::backdrop { background: rgba(8,33,38,.66); backdrop-filter: blur(4px); }
 }
 .hero {
   background:
-    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.85)),
+    linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.45)),
     url("images/statefair.jpg") center / cover no-repeat;
