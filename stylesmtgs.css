@@ -236,7 +236,4 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .resource-card { break-inside: avoid; box-shadow: none; margin-bottom: 12px; }
   .card-footer { display: none; }
 }
-.hero {
-  background:
-    linear-gradient(rgba(255, 255, 255, 1.00), rgba(255, 255, 255, 1.00)),
-    url("images/duluth.jpg") center / cover no-repeat;
+
