@@ -78,3 +78,78 @@
   .photo-page-activities header,.photo-page-benefits header {background:#fff!important}
   .photo-page-home .portal-card-photo,.photo-page-home .hub-scenes,.photo-page-meetings .mn-photo-band {display:none!important}
 }
+
+/* Individual choice and directory-card photography — representative imagery,
+   never photos purporting to show a particular program or meeting location. */
+.photo-page-resources .category-card,
+.photo-page-resources .path-card,
+.photo-page-resources .resource-card,
+.photo-page-meetings .resource-card,
+.photo-page-benefits .quick,
+.photo-page-benefits .card,
+.photo-page-home .route-grid a { overflow:hidden; }
+
+.photo-page-resources .choice-photo,
+.photo-page-resources .listing-photo,
+.photo-page-meetings .meeting-choice-photo,
+.photo-page-benefits .benefit-quick-photo,
+.photo-page-benefits .benefit-program-photo,
+.photo-page-home .route-choice-photo {
+  display:block;width:100%;height:150px;object-fit:cover;
+  background:#e5edeb;transition:transform .25s ease;
+}
+.photo-page-resources .category-card { padding:0 0 20px; }
+.photo-page-resources .category-card .choice-photo { height:138px;margin:0 0 15px; }
+.photo-page-resources .category-card > :not(.choice-photo) {margin-left:18px;margin-right:18px}
+.photo-page-resources .category-card .category-icon {margin-bottom:12px}
+.photo-page-resources .category-card:hover .choice-photo,
+.photo-page-resources .path-card:hover .choice-photo,
+.photo-page-home .route-grid a:hover .route-choice-photo {transform:scale(1.025)}
+
+.photo-page-resources .path-card {padding:0 20px 22px}
+.photo-page-resources .path-card .choice-photo {width:calc(100% + 40px);max-width:none;margin:0 -20px 18px;height:158px}
+.photo-page-resources .path-card .path-number {margin-bottom:12px}
+
+.photo-page-resources .resource-card {padding:20px}
+.photo-page-resources .resource-card .listing-photo {width:calc(100% + 40px);max-width:none;margin:-20px -20px 17px;height:140px}
+.photo-page-resources .resource-grid.compact .listing-photo {display:none}
+
+.photo-page-meetings .resource-card {padding:20px}
+.photo-page-meetings .resource-card .meeting-choice-photo {width:calc(100% + 40px);max-width:none;margin:-20px -20px 18px;height:165px}
+.photo-page-meetings .resource-card .card-top {align-items:start}
+
+.photo-page-benefits .quick {padding:0 0 15px;text-align:left}
+.photo-page-benefits .quick .benefit-quick-photo {height:116px;margin-bottom:13px}
+.photo-page-benefits .quick > span,.photo-page-benefits .quick > b,.photo-page-benefits .quick > small {margin-left:15px;margin-right:15px}
+.photo-page-benefits .quick > span {display:inline-block;margin-bottom:5px}
+.photo-page-benefits .quick > b {margin-top:0}
+.photo-page-benefits .quick > small {display:block}
+.photo-page-benefits .card {grid-template-rows:170px auto}
+.photo-page-benefits .benefit-program-photo {grid-column:1/-1;grid-row:1;height:170px}
+.photo-page-benefits .card-head {grid-column:1;grid-row:2}
+.photo-page-benefits .card-body {grid-column:2;grid-row:2}
+.photo-page-benefits .card-head,.photo-page-benefits .card-body {min-width:0}
+@media(max-width:560px){
+  .photo-page-benefits .card {display:block}
+  .photo-page-benefits .benefit-program-photo {height:175px}
+}
+
+.photo-page-home .route-grid a {padding:0 0 18px}
+.photo-page-home .route-choice-photo {height:128px;margin-bottom:16px}
+.photo-page-home .route-grid a > strong,.photo-page-home .route-grid a > span {margin-left:17px;margin-right:17px}
+
+.photo-page-activities .chip {display:inline-flex;align-items:center;gap:7px}
+.photo-page-activities .activity-chip-photo {width:28px;height:28px;flex:0 0 28px;border-radius:7px;object-fit:cover}
+
+@media(max-width:760px){
+  .photo-page-resources .choice-photo {height:130px}
+  .photo-page-resources .resource-card .listing-photo,
+  .photo-page-meetings .resource-card .meeting-choice-photo {height:160px}
+  .photo-page-benefits .quick .benefit-quick-photo {height:110px}
+}
+@media print {
+  .photo-page-resources .choice-photo,.photo-page-resources .listing-photo,
+  .photo-page-meetings .meeting-choice-photo,.photo-page-benefits .benefit-quick-photo,
+  .photo-page-benefits .benefit-program-photo,.photo-page-home .route-choice-photo,
+  .photo-page-activities .activity-chip-photo {display:none!important}
+}
