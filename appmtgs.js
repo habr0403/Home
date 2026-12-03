@@ -57,6 +57,19 @@
     });
   }
 
+  // Illustrative landscape photography only; not photographs of fellowship meetings.
+  function meetingPhoto(r) {
+    const pathways = (r.pathway || []).join(' ').toLowerCase();
+    const concerns = (r.concerns || []).join(' ').toLowerCase();
+    if (/secular|science|cognitive|smart|life ?ring|rational/.test(pathways)) return 'downtown';
+    if (/mindful|meditat|buddhis|refuge|dharma/.test(pathways)) return 'minnehaha';
+    if (/faith|christian|religio/.test(pathways)) return 'lighthouse';
+    if (/indigenous|native|cultural/.test(pathways)) return 'duluth';
+    if (/family|friends|relationship/.test(concerns)) return 'statefair';
+    if (/12.step|spiritual/.test(pathways)) return 'minneapolis';
+    return 'capitol';
+  }
+
   function card(r) {
     const concernTags = r.concerns.slice(0, 3).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
     const pathTag = `<span class="tag pathway">${escapeHtml(r.pathway[0])}</span>`;
@@ -64,6 +77,7 @@
     const saved = state.saved.has(r.id);
     return `
       <article class="resource-card" data-id="${r.id}">
+        <img class="meeting-choice-photo" src="images/${meetingPhoto(r)}.jpg" alt="Representative Minnesota landscape; not a meeting-location photograph" loading="lazy" decoding="async">
         <div class="card-top">
           <span class="abbr">${escapeHtml(r.abbreviation)}</span>
           <div class="card-title">
