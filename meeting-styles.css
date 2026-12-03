@@ -255,6 +255,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(max-width:480px){.scene-grid{grid-template-columns:1fr}.scene-grid figure:first-child{grid-column:auto}.scene-grid figure{height:185px}}
 .hero {
   background:
-    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.55)),
+    linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.45)),
     url("images/duluth.jpg") center / cover no-repeat;
 }
