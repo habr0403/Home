@@ -121,6 +121,14 @@
     `).join('');
   }
 
+  // Representative Minnesota scenery, not photographs of listed facilities.
+  const categoryPhotos = {"housing":["duluth","Duluth waterfront, representative Minnesota scenery"],"treatment":["minnehaha","Minnehaha Falls, representative Minnesota scenery"],"iop":["downtown","Downtown Minneapolis, representative Minnesota scenery"],"sober":["lighthouse","Lake Superior lighthouse, representative Minnesota scenery"],"reentry":["minneapolis","Minneapolis riverfront, representative Minnesota scenery"],"access":["capitol","Minnesota State Capitol, representative Minnesota scenery"],"all":["statefair","Minnesota State Fair, representative Minnesota scenery"],"tools":["downtown","Downtown Minneapolis, representative Minnesota scenery"]};
+  const photoForType = type => categoryPhotos[type] || categoryPhotos.access;
+  function photoHTML(type, cssClass = 'choice-photo') {
+    const [name, alt] = photoForType(type);
+    return `<img class="${cssClass}" src="images/${name}.jpg" alt="${escapeHTML(alt)}" loading="lazy" decoding="async">`;
+  }
+
   function renderCategories() {
     const types = ['housing', 'treatment', 'iop', 'sober', 'reentry', 'access'];
     $('#categoryGrid').innerHTML = types.map(type => {
@@ -135,6 +143,7 @@
         access: 'County, statewide, and population-specific entry points.'
       };
       return `<button class="category-card" data-type="${type}" type="button">
+        ${photoHTML(type)}
         <span class="category-icon" aria-hidden="true">${info.icon}</span>
         <strong>${escapeHTML(info.short)}</strong>
         <small>${escapeHTML(descriptions[type])}</small>
@@ -156,7 +165,7 @@
       { title: 'I need help planning the entire search', text: 'Use the housing profile, application packet, call scripts, document checklist, and 30-day action plan.', action: 'tools' }
     ];
     $('#pathGrid').innerHTML = paths.map((p, i) => `<article class="path-card">
-      <div class="path-number">${i + 1}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.text)}</p>
+      ${photoHTML(p.type || p.action || "tools")}<div class="path-number">${i + 1}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.text)}</p>
       <button type="button" data-path-type="${p.type || ''}" data-path-query="${escapeHTML(p.query || '')}" data-path-action="${p.action || ''}">Start here →</button>
     </article>`).join('');
   }
@@ -344,6 +353,7 @@
     const tags = [...new Set((r.tags || []).filter(nonempty))].slice(0, 4);
     const contactAvailable = r.phone || r.email || validUrl(r.website);
     return `<article class="resource-card" data-resource-id="${r.id}">
+      ${photoHTML(r.type, "listing-photo")}
       <div class="resource-topline">
         <span class="type-badge type-${r.type}">${TYPE_INFO[r.type]?.icon || '•'} ${escapeHTML(TYPE_INFO[r.type]?.short || r.typeLabel)}</span>
         <button class="icon-button ${track.favorite ? 'saved' : ''}" type="button" data-favorite="${r.id}" aria-label="${track.favorite ? 'Remove from' : 'Add to'} favorites" title="Save to tracker">${track.favorite ? '♥' : '♡'}</button>
