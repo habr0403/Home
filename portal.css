@@ -14,3 +14,7 @@
 @media(max-width:760px){.hub-scenes-grid{grid-template-columns:1fr 1fr}.hub-scenes-grid>p{grid-column:span 2}}
 @media(max-width:460px){.hub-scenes-grid{grid-template-columns:1fr}.hub-scenes-grid>p{grid-column:auto}.hub-scenes figure{height:145px}}
 @media(max-width:620px){.portal-cards{grid-template-columns:1fr}}
+.hero {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.55)),
+    url("images/downtown.jpg") center / cover no-repeat;
