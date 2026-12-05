@@ -1,30 +1,120 @@
-
 (() => {
-  const data = window.PORTAL_SEARCH_DATA || [];
   const form = document.getElementById('globalSearchForm');
   const input = document.getElementById('globalSearch');
   const area = document.getElementById('searchArea');
+  const heading = document.getElementById('searchHeading');
   const results = document.getElementById('globalResults');
   const count = document.getElementById('globalCount');
-  const clear = document.getElementById('clearGlobal');
-  const escapeHTML = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-  const route = item => `${item.section}.html?q=${encodeURIComponent(item.q || item.name)}`;
-  function search(q){
-    const needle=q.trim().toLowerCase();
-    if(!needle){area.hidden=true;results.innerHTML='';count.textContent='';return;}
-    const terms=needle.split(/\s+/).filter(Boolean);
-    const scored=data.map(item=>{
-      const hay=[item.name,item.summary,item.meta,item.kind].join(' ').toLowerCase();
-      const score=terms.reduce((n,t)=>n+(hay.includes(t)?1:0),0)+(item.name.toLowerCase().includes(needle)?2:0);
-      return {item,score};
-    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.item.name.localeCompare(b.item.name));
-    const visible=scored.slice(0,30);
-    area.hidden=false;
-    count.textContent=`${scored.length} match${scored.length===1?'':'es'} found across housing/treatment, benefits, and recovery meetings${scored.length>30?' — showing the first 30':''}.`;
-    results.innerHTML=visible.length?visible.map(({item})=>`<article class="search-result"><div><span class="result-type">${escapeHTML(item.kind)}</span><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.summary)}</p>${item.meta?`<div class="result-meta">${escapeHTML(item.meta)}</div>`:''}</div><a href="${route(item)}">Open →</a></article>`).join(''):'<article class="search-result"><div><h3>No close match</h3><p>Try a broader term such as housing, treatment, food, disability, alcohol, opioids, women, or IOP.</p></div></article>';
-    area.scrollIntoView({behavior:'smooth',block:'start'});
+  const filters = area.querySelector('.search-categories');
+  const more = document.getElementById('moreResults');
+  const pageSize = 12;
+  let matches = [];
+  let shown = pageSize;
+
+  const activities = window.HUB_ACTIVITIES.map(item => ({
+    section: 'minnesota_sober_activities',
+    kind: item.category,
+    name: item.venue,
+    summary: item.activity,
+    meta: item.city,
+    keywords: [item.description, item.region, item.recovery_connection, item.cost].join(' '),
+    q: item.venue
+  }));
+  const data = [...window.PORTAL_SEARCH_DATA, ...activities].map(item => ({
+    ...item,
+    haystack: [item.name, item.summary, item.meta, item.kind, item.keywords].join(' ').toLowerCase()
+  }));
+
+  function resultCard(item) {
+    const card = document.createElement('article');
+    card.className = 'search-result';
+    const details = document.createElement('div');
+    const kind = document.createElement('span');
+    kind.className = 'result-type';
+    kind.textContent = item.kind;
+    const title = document.createElement('h3');
+    title.textContent = item.name;
+    const summary = document.createElement('p');
+    summary.textContent = item.summary;
+    details.append(kind, title, summary);
+    if (item.meta) {
+      const meta = document.createElement('div');
+      meta.className = 'result-meta';
+      meta.textContent = item.meta;
+      details.append(meta);
+    }
+    const link = document.createElement('a');
+    link.href = item.section + '.html?q=' + encodeURIComponent(item.q || item.name);
+    link.textContent = 'Open →';
+    link.setAttribute('aria-label', 'Open ' + item.name);
+    card.append(details, link);
+    return card;
   }
-  form.addEventListener('submit',e=>{e.preventDefault();search(input.value)});
-  document.querySelectorAll('[data-q]').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.q;search(input.value)}));
-  clear.addEventListener('click',()=>{input.value='';area.hidden=true;results.innerHTML='';input.focus()});
+
+  function render() {
+    const section = filters.querySelector(':checked').value;
+    const filtered = matches.filter(item => !section || item.section === section);
+    const size = Math.min(shown, filtered.length);
+    count.textContent = filtered.length
+      ? 'Showing ' + size + ' of ' + filtered.length + ' matches'
+      : 'No matches in this section. Try another section or a broader search.';
+    results.replaceChildren(...filtered.slice(0, shown).map(resultCard));
+    more.hidden = shown >= filtered.length;
+  }
+
+  function clearSearch() {
+    input.value = '';
+    filters.querySelector('input').checked = true;
+    area.hidden = true;
+    results.replaceChildren();
+    count.textContent = '';
+    matches = [];
+    input.focus();
+  }
+
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    if (!query) {
+      clearSearch();
+      return;
+    }
+    const terms = [...new Set(query.split(/\s+/))];
+    matches = data.map(item => {
+      const hits = terms.filter(term => item.haystack.includes(term)).length;
+      return { item, hits, nameMatch: item.name.toLowerCase().includes(query) };
+    }).filter(result => result.hits > 0)
+      .sort((a, b) => b.hits - a.hits || Number(b.nameMatch) - Number(a.nameMatch) ||
+        a.item.name.localeCompare(b.item.name))
+      .map(result => result.item);
+    filters.querySelector('input').checked = true;
+    shown = pageSize;
+    area.hidden = false;
+    render();
+    heading.focus();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    search();
+  });
+  input.addEventListener('search', () => {
+    if (!input.value.trim()) clearSearch();
+  });
+  document.querySelectorAll('.quick-links [data-q]').forEach(button => {
+    button.addEventListener('click', () => {
+      input.value = button.dataset.q;
+      search();
+    });
+  });
+  filters.addEventListener('change', () => {
+    shown = pageSize;
+    render();
+  });
+  more.addEventListener('click', () => {
+    const firstNew = shown;
+    shown += pageSize;
+    render();
+    results.children[firstNew]?.querySelector('a').focus();
+  });
+  document.getElementById('clearGlobal').addEventListener('click', clearSearch);
 })();

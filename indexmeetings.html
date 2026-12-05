@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="A Minnesota-focused directory of recovery meetings for substance use, gambling, food, sex/love, technology, spending, relationships, family support, and more." />
@@ -9,9 +10,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="meeting-styles.css" />
+  <link rel="stylesheet" href="site-photography.css">
+  <link rel="stylesheet" href="portal-nav.css">
+  <link rel="stylesheet" href="hub-theme.css">
+  <script src="hub-navigation.js" defer></script>
 </head>
-<body>
+<body class="photo-page-meetings">
+<div class="portal-bar" role="navigation" aria-label="Minnesota Resource & Recovery Hub">
+  <div class="portal-bar-inner">
+    <a class="portal-home" href="index.html"><span class="portal-mark">MN</span><span><strong>Resource & Recovery Hub</strong><small>One Minnesota support website</small></span></a>
+    <nav class="portal-links" aria-label="Hub sections">
+      <a href="resources.html">Housing & Treatment</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="meetings.html">Recovery Meetings</a>
+      <a href="minnesota_sober_activities.html">Sober Activities</a>
+    </nav>
+  </div>
+</div>
   <a class="skip-link" href="#directory">Skip to directory</a>
 
   <header class="site-header">
@@ -281,7 +297,7 @@
     <div id="dialogContent"></div>
   </dialog>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="meeting-data.js"></script>
+  <script src="meeting-app.js"></script>
 </body>
 </html>
