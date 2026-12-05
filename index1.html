@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="A simple Minnesota benefits navigator for treatment clients and support staff." />
@@ -41,8 +42,22 @@
     @media(max-width:560px){header{padding-bottom:42px}.topbar{align-items:flex-start}.brand-text{display:none}.hero{padding-top:32px}.panel{padding:18px}.search-row{grid-template-columns:1fr}.quick-grid,.matcher-grid,.steps,.doc-grid{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:5px}.top-actions button{font-size:.82rem;padding:8px}.card-actions .btn{width:100%}}
     @media print{header,.search-row,.quick-grid,.matcher-grid,.filters,.toolbar,.card-actions,footer,.toast{display:none!important}main{margin:0}.panel,.card{box-shadow:none;break-inside:avoid}.cards{grid-template-columns:1fr 1fr}body{background:#fff}}
   </style>
+  <link rel="stylesheet" href="portal-nav.css">
+  <link rel="stylesheet" href="hub-theme.css">
+  <script src="hub-navigation.js" defer></script>
 </head>
-<body>
+<body class="legacy-benefits">
+<div class="portal-bar" role="navigation" aria-label="Minnesota Resource & Recovery Hub">
+  <div class="portal-bar-inner">
+    <a class="portal-home" href="index.html"><span class="portal-mark">MN</span><span><strong>Resource & Recovery Hub</strong><small>One Minnesota support website</small></span></a>
+    <nav class="portal-links" aria-label="Hub sections">
+      <a href="resources.html">Housing & Treatment</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="meetings.html">Recovery Meetings</a>
+      <a href="minnesota_sober_activities.html">Sober Activities</a>
+    </nav>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to main content</a>
 <header>
   <img class="benefit-masthead-photo" src="images/duluth.jpg" alt="The Minnesota State Capitol in Saint Paul, representing state public services; not a benefits office." fetchpriority="high" onerror="this.onerror=null;this.style.display='none'">
@@ -100,7 +115,7 @@
   </section>
 
   <section class="panel" id="programs">
-    <div class="section-title"><div><h2>Benefit programs</h2><p>Use the official application buttons. Requirements can change.</p></div><span id="resultCount" class="small"></span></div>
+    <div class="section-title"><div><h2>Benefit programs</h2><p>Use the official application buttons. Requirements can change.</p></div><span id="resultCount" role="status" class="small"></span></div>
     <div class="filters">
       <button class="filter active" onclick="filterCards('all',this)">All</button><button class="filter" onclick="filterCards('food',this)">Food</button><button class="filter" onclick="filterCards('cash',this)">Cash</button><button class="filter" onclick="filterCards('health',this)">Health</button><button class="filter" onclick="filterCards('housing',this)">Housing</button><button class="filter" onclick="filterCards('family',this)">Family</button><button class="filter" onclick="filterCards('disability',this)">Disability</button><button class="filter" onclick="filterCards('work',this)">Work</button><button class="filter" onclick="filterCards('other',this)">Other</button>
     </div>
@@ -169,18 +184,63 @@ function renderCards(list=programs){const c=document.getElementById('cards');c.i
 function renderDocs(){const checks=JSON.parse(localStorage.getItem('docChecks')||'{}');document.getElementById('docGrid').innerHTML=docs.map((d,i)=>`<label class="doc"><input type="checkbox" ${checks[i]?'checked':''} onchange="saveCheck(${i},this.checked)"><span>${d}</span></label>`).join('')}
 function saveCheck(i,v){const x=JSON.parse(localStorage.getItem('docChecks')||'{}');x[i]=v;localStorage.setItem('docChecks',JSON.stringify(x))}
 function clearChecklist(){localStorage.removeItem('docChecks');renderDocs();toast('Checklist cleared')}
-function filterCards(cat,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');const list=cat==='all'?programs:programs.filter(p=>p.cat.includes(cat));renderCards(list);document.getElementById('programs').scrollIntoView({behavior:'smooth'})}
-function runSearch(){const q=document.getElementById('search').value.trim().toLowerCase();const list=!q?programs:programs.filter(p=>(p.name+' '+p.desc+' '+p.cat+' '+p.good.join(' ')+' '+p.need.join(' ')).toLowerCase().includes(q));renderCards(list);document.getElementById('programs').scrollIntoView({behavior:'smooth'});if(!list.length)toast('No exact match. Try a broader word.')}
-document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch()});
+const programSearch = document.getElementById('search');
+const categoryButtons = [...document.querySelectorAll('.filter')];
+let activeCategory = 'all';
+
+function searchPrograms() {
+  const terms = programSearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = programs.filter(program => {
+    const categories = program.cat.split(' ');
+    const text = [program.name, program.desc, program.cat, ...program.good, ...program.need].join(' ').toLowerCase();
+    return (activeCategory === 'all' || categories.includes(activeCategory)) &&
+      terms.every(term => text.includes(term));
+  });
+  renderCards(matches);
+  if (!matches.length) document.getElementById('cards').textContent = 'No programs match. Change the search or choose All.';
+}
+
+function setCategory(category) {
+  activeCategory = category;
+  categoryButtons.forEach(button => {
+    const active = button.getAttribute('onclick').startsWith("filterCards('" + category + "'");
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function filterCards(category, button) {
+  if (!button) programSearch.value = '';
+  setCategory(category);
+  searchPrograms();
+  document.getElementById('programs').scrollIntoView();
+}
+
+function runSearch() {
+  searchPrograms();
+  document.getElementById('programs').scrollIntoView();
+}
+programSearch.addEventListener('input', searchPrograms);
+programSearch.addEventListener('keydown', event => {
+  if (event.key === 'Enter') runSearch();
+});
+
+function clearProgramFilters() {
+  programSearch.value = '';
+  setCategory('all');
+}
 function toggleSave(id,b){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('savedPrograms',JSON.stringify(saved));b.classList.toggle('saved');b.textContent=saved.includes(id)?'✓ Saved':'☆ Save';toast(saved.includes(id)?'Program saved':'Program removed')}
-function showSaved(){renderCards(programs.filter(p=>saved.includes(p.id)));document.getElementById('programs').scrollIntoView({behavior:'smooth'})}
-function clearSaved(){saved=[];localStorage.removeItem('savedPrograms');renderCards();toast('Saved programs cleared')}
-function matchBenefits(){let ids=[];const income=document.getElementById('income').value, children=document.getElementById('children').value, work=document.getElementById('work').value, housing=document.getElementById('housing').value;if(income==='yes')ids.push('snap','ga','ma','mcare','lifeline','tax');if(children==='yes')ids.push('wic','mfip','ccap','ma','tax');if(work==='disabled')ids.push('ssi','ssdi','ga','ma','housing-support');if(work==='lost')ids.push('unemployment','snap','ma','mcare');if(housing==='yes')ids.push('emergency','energy','housing-support','meals');ids=[...new Set(ids)];const box=document.getElementById('matchResult');box.classList.add('show');if(!ids.length){box.innerHTML='<strong>Start with MNbenefits and the Federal Benefit Finder.</strong><p>They can help identify options even when you are unsure which category fits.</p>';return}const names=programs.filter(p=>ids.includes(p.id)).map(p=>p.name);box.innerHTML=`<strong>Programs worth checking:</strong><p>${names.join(' • ')}</p><button class="btn btn-primary" onclick='renderCards(programs.filter(p=>${JSON.stringify(ids)}.includes(p.id)));document.getElementById("programs").scrollIntoView({behavior:"smooth"})'>Show these programs</button>`}
+function showSaved(){clearProgramFilters();renderCards(programs.filter(p=>saved.includes(p.id)));document.getElementById('programs').scrollIntoView({behavior:'smooth'})}
+function clearSaved(){saved=[];localStorage.removeItem('savedPrograms');searchPrograms();toast('Saved programs cleared')}
+function matchBenefits(){let ids=[];const income=document.getElementById('income').value, children=document.getElementById('children').value, work=document.getElementById('work').value, housing=document.getElementById('housing').value;if(income==='yes')ids.push('snap','ga','ma','mcare','lifeline','tax');if(children==='yes')ids.push('wic','mfip','ccap','ma','tax');if(work==='disabled')ids.push('ssi','ssdi','ga','ma','housing-support');if(work==='lost')ids.push('unemployment','snap','ma','mcare');if(housing==='yes')ids.push('emergency','energy','housing-support','meals');ids=[...new Set(ids)];const box=document.getElementById('matchResult');box.classList.add('show');if(!ids.length){box.innerHTML='<strong>Start with MNbenefits and the Federal Benefit Finder.</strong><p>They can help identify options even when you are unsure which category fits.</p>';return}const names=programs.filter(p=>ids.includes(p.id)).map(p=>p.name);box.innerHTML=`<strong>Programs worth checking:</strong><p>${names.join(' • ')}</p><button class="btn btn-primary" onclick='clearProgramFilters();renderCards(programs.filter(p=>${JSON.stringify(ids)}.includes(p.id)));document.getElementById("programs").scrollIntoView({behavior:"smooth"})'>Show these programs</button>`}
 function resetMatcher(){['income','children','work','housing'].forEach(id=>document.getElementById(id).value='');document.getElementById('matchResult').classList.remove('show')}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 function setTextSize(){document.body.style.fontSize=document.body.style.fontSize==='19px'?'':'19px';toast(document.body.style.fontSize?'Larger text on':'Standard text restored')}
 function togglePlain(){document.body.classList.toggle('plain');document.querySelectorAll('.panel,.card').forEach(x=>x.style.boxShadow=document.body.classList.contains('plain')?'none':'');toast(document.body.classList.contains('plain')?'Plain view on':'Standard view restored')}
-renderCards();renderDocs();
+programSearch.value = new URLSearchParams(location.search).get('q') || '';
+setCategory('all');
+searchPrograms();
+renderDocs();
 </script>
 </body>
 </html>
