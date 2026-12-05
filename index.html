@@ -35,23 +35,50 @@
       <div class="hub-container hero-layout">
         <div>
           <span class="hub-eyebrow">Minnesota support navigator</span>
-          <h1>Housing, treatment, benefits, and recovery support—together in one place.</h1>
+          <h1>Find your next step.</h1>
+          <p class="hero-promise">Housing, treatment, benefits, and recovery support—together in one place.</p>
           <p class="hero-lead">Use one starting point to search Minnesota housing and treatment programs, explore public benefits, find recovery meetings, or browse sober activities.</p>
           <form class="global-search" id="globalSearchForm" role="search">
             <label class="sr-only" for="globalSearch">Search the entire hub</label>
             <span aria-hidden="true">⌕</span>
-            <input id="globalSearch" type="search" autocomplete="off" placeholder="Try “SNAP”, “AA”, or “Duluth hiking”">
+            <input id="globalSearch" type="search" autocomplete="off" placeholder="Try SNAP or hiking">
             <button type="submit">Search all</button>
           </form>
-          <div class="quick-links"><button data-q="women with children">Women + children</button><button data-q="IOP MAT">IOP + MAT</button><button data-q="eviction housing">Eviction barriers</button><button data-q="food benefits">Food benefits</button><button data-q="opioids">Opioid recovery</button></div>
+
         </div>
-        <aside class="hero-summary">
-          <span class="summary-kicker">What is inside</span>
-          <div class="summary-stat"><strong>309</strong><span>housing, treatment, IOP, recovery housing, reentry & access records</span></div>
-          <div class="summary-stat"><strong>19</strong><span>public-benefit and support programs</span></div>
-          <div class="summary-stat"><strong>37</strong><span>recovery fellowships and meeting pathways</span></div>
-          <p>Saved items and checklists stay on the device in your browser.</p>
-        </aside>
+        <nav class="hero-tools" aria-label="Choose a tool">
+          <h2>What brings you here?</h2>
+          <a class="tool-link tool-housing" href="resources.html">
+            <span class="tool-icon" aria-hidden="true">⌂</span>
+            <span><strong>Find housing or treatment</strong><small>Housing, outpatient care, and recovery programs</small></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="tool-link tool-benefits" href="benefits.html">
+            <span class="tool-icon" aria-hidden="true">✓</span>
+            <span><strong>Get help with everyday needs</strong><small>Food, health coverage, and other benefits</small></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="tool-link tool-meetings" href="meetings.html">
+            <span class="tool-icon" aria-hidden="true">∞</span>
+            <span><strong>Find a recovery meeting</strong><small>Compare in-person and online options</small></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="tool-link tool-activities" href="minnesota_sober_activities.html">
+            <span class="tool-icon" aria-hidden="true">✳</span>
+            <span><strong>Find something fun to do</strong><small>Explore alcohol-free activities across Minnesota</small></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+          <div class="quick-searches">
+            <p>Popular searches</p>
+            <div class="quick-links">
+              <button type="button" data-q="food benefits">Food benefits</button>
+              <button type="button" data-q="eviction housing">Eviction help</button>
+              <button type="button" data-q="women with children">Women with children</button>
+              <button type="button" data-q="IOP MAT">Outpatient care</button>
+              <button type="button" data-q="opioids">Opioid recovery</button>
+            </div>
+          </div>
       </div>
     </section>
 
@@ -73,17 +100,10 @@
       </div>
     </section>
 
-    <section class="hub-scenes" aria-label="Representative Minnesota scenes">
-      <div class="hub-container hub-scenes-grid">
-        <figure><img src="images/capitol.jpg" alt="Minnesota State Capitol in Saint Paul, representing statewide public services." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Saint Paul</figcaption></figure>
-        <figure><img src="images/minneapolis.jpg" alt="Minneapolis skyline across the Mississippi River." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Minneapolis</figcaption></figure>
-        <figure><img src="images/duluth.jpg" alt="Duluth harbor and Aerial Lift Bridge on Lake Superior." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Lake Superior</figcaption></figure>
-        <p>Representative Minnesota places for a statewide resource hub; photos do not identify service locations.</p>
-      </div>
-    </section>
+
 
     <section class="hub-section hub-container" aria-labelledby="start-heading">
-      <div class="section-heading"><span class="hub-eyebrow">Choose a starting point</span><h2 id="start-heading">What do you need help with?</h2><p>You can move between all four tools without leaving this website.</p></div>
+      <div class="section-heading"><span class="hub-eyebrow">Choose a starting point</span><h2 id="start-heading">Explore the four directories</h2><p>You can move between all four tools without leaving this website.</p></div>
       <div class="portal-cards">
         <a class="portal-card housing-card" href="resources.html">
           <img class="portal-card-photo" src="images/duluth.jpg" alt="Duluth waterfront and Aerial Lift Bridge" loading="lazy">
@@ -125,6 +145,27 @@
           <a href="benefits.html?q=disability"><img class="route-choice-photo" src="images/lighthouse.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><strong>Disability or inability to work</strong><span>SSI, SSDI, medical assistance, and related supports →</span></a>
           <a href="meetings.html?q=opioid"><img class="route-choice-photo" src="images/minnehaha.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><strong>Opioid recovery support</strong><span>Compare peer-support pathways and official meeting finders →</span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="hub-overview" aria-label="Directory overview">
+      <div class="hub-container">
+        <div class="hero-summary">
+          <span class="summary-kicker">What is inside</span>
+          <div class="summary-stat"><strong>309</strong><span>housing, treatment, IOP, recovery housing, reentry & access records</span></div>
+          <div class="summary-stat"><strong>19</strong><span>public-benefit and support programs</span></div>
+          <div class="summary-stat"><strong>37</strong><span>recovery fellowships and meeting pathways</span></div>
+          <p>Saved items and checklists stay on the device in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-scenes" aria-label="Representative Minnesota scenes">
+      <div class="hub-container hub-scenes-grid">
+        <figure><img src="images/capitol.jpg" alt="Minnesota State Capitol in Saint Paul, representing statewide public services." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Saint Paul</figcaption></figure>
+        <figure><img src="images/minneapolis.jpg" alt="Minneapolis skyline across the Mississippi River." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Minneapolis</figcaption></figure>
+        <figure><img src="images/duluth.jpg" alt="Duluth harbor and Aerial Lift Bridge on Lake Superior." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Lake Superior</figcaption></figure>
+        <p>Representative Minnesota places for a statewide resource hub; photos do not identify service locations.</p>
       </div>
     </section>
 

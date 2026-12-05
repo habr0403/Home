@@ -195,7 +195,7 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
 
  <section id="directory" class="directory-head">
   <div class="section-head"><div><div class="kicker">The directory</div><h2>Find something to do</h2><p class="section-sub">Browse the full collection or narrow it down to what fits your budget, location and interests.</p></div><a class="small-link" href="minnesota_sober_activities.csv" download>Download all listings ↓</a></div>
-  <div class="results-meta"><div><strong id="count" role="status">100 listings</strong> <span>to explore</span></div><button class="reset" id="reset">Reset filters ↺</button></div>
+  <div class="results-meta"><div><strong id="count" role="status">100 listings</strong> <span>to explore</span></div><div class="activity-actions"><button class="reset activity-pick" type="button" id="pick">Surprise me <span aria-hidden="true">✦</span></button><button class="reset" type="button" id="reset">Reset filters ↺</button></div></div>
   <div class="cards" id="results" aria-live="polite"></div>
  </section>
  <div class="note"><strong>A thoughtful note about recovery:</strong> Many attractions listed here are general public places where you can enjoy alcohol-free activities. That does not mean the venue is alcohol-free or specifically designed for people in recovery. Listings identified as “Recovery community” are explicitly recovery-oriented organizations. Check the setting and event details to decide what feels supportive for your recovery.</div>
@@ -237,6 +237,7 @@ function render(){
   button.setAttribute('aria-pressed',String(active));
  });
  $('zero').setAttribute('aria-pressed',String(zeroOnly));
+ $('pick').disabled = found.length === 0;
  $('count').textContent=found.length+' '+(found.length===1?'listing':'listings');
  $('results').innerHTML='';
  if(!found.length){$('results').innerHTML='<div class="empty"><strong>No matches just yet.</strong>Try another search or reset your filters to see more Minnesota ideas.</div>';return;}
@@ -246,7 +247,7 @@ function render(){
   const card=document.createElement('article');card.className='card';card.dataset.kind=x.category;
   card.innerHTML=`<div class="card-top">${(()=>{const [key,label]=photoFor(x);return `<img class="card-photo" src="images/${key}.jpg" alt="Representative Minnesota scene: ${escapeHTML(label)}. This image illustrates the region and does not depict ${escapeHTML(x.venue)}." loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">`;})()}<span class="photo-tag">Minnesota scene · representative photo</span><span class="cost-pill">${escapeHTML(x.cost)}</span></div>
    <div class="card-body"><div class="card-labels"><span class="label">${escapeHTML(x.region)}</span><span class="label">${escapeHTML(x.category)}</span>${recovery?'<span class="label recovery">Recovery-focused</span>':''}</div>
-   <div class="activity">${escapeHTML(x.activity)}</div><h3>${escapeHTML(x.venue)}</h3><p class="card-desc">${escapeHTML(x.description)}</p>
+   <div class="activity">${escapeHTML(x.activity)}</div><h3 tabindex="-1">${escapeHTML(x.venue)}</h3><p class="card-desc">${escapeHTML(x.description)}</p>
    <div class="address"><strong>${escapeHTML(x.city)}</strong><br>${escapeHTML(x.address)}</div>
    <div class="card-labels">${String(x.audience).split(';').map(t=>`<span class="label">${escapeHTML(t.trim())}</span>`).join('')}</div>
    <div class="card-footer"><a href="${escapeHTML(x.website)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a><a href="${escapeHTML(map)}" target="_blank" rel="noopener noreferrer">Directions ↗</a></div></div>`;
@@ -258,6 +259,13 @@ $('reset').addEventListener('click',()=>{['q','region','category','cost','audien
 $('zero').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('zero').classList.toggle('active',zeroOnly);render();});
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const val=b.dataset.category;$('category').value=$('category').value===val?'':val;render();document.getElementById('directory').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{$('category').value=a.dataset.jump;render();}));
+let lastPick;
+$('pick').addEventListener('click', () => {
+ const headings = [...$('results').querySelectorAll('article h3')];
+ const choices = headings.length > 1 ? headings.filter(heading => heading !== lastPick) : headings;
+ lastPick = choices[Math.floor(Math.random() * choices.length)];
+ lastPick?.focus();
+});
 $('q').value = new URLSearchParams(location.search).get('q') || '';
 render();
 </script>
