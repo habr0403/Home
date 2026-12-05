@@ -73,11 +73,12 @@
   }
 
   function search() {
-    const query = input.value.trim().toLowerCase();
-    if (!query) {
+    const searchText = input.value.trim();
+    if (!searchText) {
       clearSearch();
       return;
     }
+    const query = searchText.toLowerCase();
     const terms = [...new Set(query.split(/\s+/))];
     matches = data.map(item => {
       const hits = terms.filter(term => item.haystack.includes(term)).length;
@@ -88,6 +89,7 @@
       .map(result => result.item);
     filters.querySelector('input').checked = true;
     shown = pageSize;
+    heading.textContent = 'Results for “' + searchText + '”';
     area.hidden = false;
     render();
     heading.focus();
