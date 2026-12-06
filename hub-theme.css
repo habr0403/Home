@@ -4,11 +4,21 @@
   --hub-muted: #455b51;
   --hub-green: #205441;
   --hub-lime: #d8f17c;
-  --hub-canvas: #f6f7ee;
-  --hub-line: #d8e0d4;
+  --hub-canvas: #b8cbbf;
+  --hub-band: #cbdad0;
+  --hub-paper: #f5f8f1;
+  --hub-line: #9aae9f;
+  --hub-nav: #172f27;
+  --hero-scrim: rgb(12 33 26 / 84%);
 }
 
-body:has(.portal-bar) { background-color: var(--hub-canvas); }
+@media screen {
+  body:has(.portal-bar):not(.plain), .legacy-benefits:not(.plain) {
+    background-color: var(--hub-canvas);
+    --muted: var(--hub-muted);
+    --ink-soft: var(--hub-muted);
+  }
+}
 body:not(.plain) h1, .portal-card h3, .hub-section h2 {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 700;
@@ -16,25 +26,25 @@ body:not(.plain) h1, .portal-card h3, .hub-section h2 {
   text-wrap: balance;
 }
 .portal-bar {
-  background: #fff;
-  color: var(--hub-ink);
+  background: var(--hub-nav);
+  color: #f5f8f1;
   border-bottom: 1px solid var(--hub-line);
 }
 .portal-bar-inner { min-height: 72px; }
 .portal-mark { background: var(--hub-lime); color: var(--hub-ink); border-radius: 50%; }
-.portal-home small { color: var(--hub-muted); }
-.portal-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--hub-green); }
-.portal-links a:hover, .portal-links a:focus-visible { background: #eef4e7; color: var(--hub-ink); }
-.portal-links a[aria-current="page"] { background: #e5efd9; color: var(--hub-ink); }
+.portal-home small { color: #cbdad0; }
+.portal-links a { min-height: 44px; display: inline-flex; align-items: center; color: #edf5eb; }
+.portal-links a:hover, .portal-links a:focus-visible { background: #36594a; color: #fff; }
+.portal-links a[aria-current="page"], .portal-home[aria-current="page"] .portal-mark { background: var(--hub-lime); color: var(--hub-ink); }
 .portal-bar .portal-menu { display: none; }
 .portal-links[hidden], [hidden] { display: none !important; }
-body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
+body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
+.portal-bar :focus-visible { outline-color: var(--hub-lime); }
 .global-search:focus-within { box-shadow: 0 0 0 3px var(--hub-lime); }
 .global-search input:focus-visible { outline: 2px solid var(--hub-green); outline-offset: -2px; }
 
 .photo-page-home .hub-hero {
-  background: linear-gradient(95deg,#142d25 5%,rgba(20,45,37,.95) 39%,rgba(20,45,37,.42)),
-    url("images/downtown.jpg") center 56% / cover no-repeat;
+  background: #172f27 url("images/downtown.jpg") center 56% / cover no-repeat;
   color: #fff;
 }
 .photo-page-home .hub-glow { display: none; }
@@ -47,10 +57,9 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
 .global-search button, #moreResults { background: var(--hub-lime); color: var(--hub-ink); }
 .quick-links button { min-height: 44px; background: #263f35; color: #fff; border-color: #a3b8a9; }
 .quick-links button:hover { background: #39604b; }
-.portal-card, .route-grid a { border-color: var(--hub-line); }
+
 .portal-card > strong { color: var(--hub-green); }
 .activities-card .card-icon { background: #eee7fa; color: #523774; }
-.photo-page-home .hub-scenes, .alt-section { background: #e9efe2; }
 .hub-footer { background: #172e25; }
 .hub-footer .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hub-footer .footer-grid > div:nth-child(3) { display: grid; align-content: start; gap: 6px; }
@@ -83,9 +92,6 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
 .photo-page-resources .hero-panel, .photo-page-meetings .hero-panel { border-radius: 24px; }
 .photo-page-resources .resource-card, .photo-page-meetings .resource-card,
 .photo-page-benefits .card, .photo-page-activities .card { border-radius: 20px; }
-.photo-page-benefits header::after, .photo-page-activities header::after {
-  background: linear-gradient(95deg,rgba(20,45,37,.96),rgba(20,45,37,.63));
-}
 .legacy-benefits header { position: relative; overflow: hidden; }
 .legacy-benefits .benefit-masthead-photo {
   position: absolute;
@@ -93,7 +99,7 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .25;
+  opacity: 1;
   pointer-events: none;
 }
 .legacy-benefits header > :not(.benefit-masthead-photo) { position: relative; z-index: 1; }
@@ -114,16 +120,15 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
     padding: 0 15px;
     border: 1px solid var(--hub-line);
     border-radius: 999px;
-    background: #fff;
-    color: var(--hub-green);
+    background: #36594a;
+    color: #fff;
     font: inherit;
     font-weight: 750;
     cursor: pointer;
   }
   .portal-links { grid-column: 1/-1; display: grid; width: 100%; }
   .photo-page-home .hub-hero {
-    background-image: linear-gradient(120deg,rgba(20,45,37,.98),rgba(20,45,37,.76)),
-      url("images/downtown.jpg");
+    background-position: 58% center;
   }
 }
 @media (max-width: 480px) {
@@ -160,7 +165,7 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
 .hero-tools {
   padding: clamp(15px, 2.5vw, 24px);
   border-radius: 26px;
-  background: #f8faf3;
+  background: var(--hub-paper);
   color: var(--hub-ink);
   box-shadow: 0 18px 48px #10221d40;
 }
@@ -202,7 +207,7 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
 .tool-link strong { display: block; font-size: .95rem; }
 .tool-link small { display: block; margin-top: 3px; color: #374f45; font-size: .78rem; }
 .tool-arrow { font-size: 1.12rem; font-weight: 800; }
-.hub-overview { background: #e9efe2; padding-top: 32px; }
+.hub-overview { padding-top: 32px; }
 .hub-overview .hero-summary { max-width: none; }
 #searchHeading { overflow-wrap: anywhere; }
 .activity-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -232,4 +237,82 @@ body :focus-visible { outline: 3px solid #32766b; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .tool-link { transition: none; }
   .tool-link:hover { transform: none; }
+}
+
+@media screen {
+  .photo-page-home :is(.hub-scenes, .alt-section, .hub-overview, .search-results-section),
+  .photo-page-resources :is(.directory-section, .path-section, .tracker-section),
+  .photo-page-meetings :is(.mn-photo-band, .comparison-section, .source-section) {
+    background: var(--hub-band);
+  }
+
+  .photo-page-home :is(.portal-card, .route-grid a, .search-result, .hero-tools),
+  .photo-page-resources :is(.category-card, .resource-card, .path-card, .hero-panel),
+  .photo-page-meetings :is(.resource-card, .pathway-card, .stat-card, .hero-panel),
+  .photo-page-benefits:not(.plain) :is(.panel:not(.notice), .card, .quick, .hero-card),
+  .photo-page-activities :is(.card, .search-panel) {
+    background: var(--hub-paper);
+    border: 1px solid var(--hub-line);
+  }
+
+  .photo-page-home .hub-eyebrow,
+  .photo-page-resources main .eyebrow,
+  .photo-page-meetings main .eyebrow {
+    color: var(--hub-green);
+  }
+
+  .photo-page-resources .hero {
+    background: #172f27 url("images/duluth.jpg") center 48% / cover no-repeat;
+  }
+  .photo-page-meetings .hero {
+    background: #172f27 url("images/lighthouse.jpg") center 43% / cover no-repeat;
+  }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-bg { display: none; }
+
+  /* Keep the darkening behind the text so the rest of each photo stays visible. */
+  .photo-page-home .hero-layout > div,
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy,
+  .photo-page-benefits header .hero > div,
+  .photo-page-activities header .hero {
+    background: var(--hero-scrim);
+    color: #fff;
+    padding: clamp(13px, 2vw, 25px);
+    border-radius: 20px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy :is(h1, p, .trust-row) { color: #fff; }
+  .photo-page-home .hub-hero .hub-eyebrow,
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy .eyebrow { color: var(--hub-lime); }
+
+  .photo-page-benefits header::after,
+  .photo-page-activities header::after {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: linear-gradient(105deg, rgb(12 33 26 / 24%), transparent 80%);
+  }
+  .photo-page-activities header::before { content: none; }
+  .photo-page-benefits .topbar,
+  .photo-page-activities header .nav {
+    background: var(--hero-scrim);
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  .photo-page-activities header .hero { max-width: 720px; margin: 44px auto 0 0; }
+
+  .photo-page-home .hero-layout > div :focus-visible,
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy :focus-visible,
+  .photo-page-benefits .topbar :focus-visible,
+  .photo-page-activities header .nav :focus-visible {
+    outline-color: var(--hub-lime);
+  }
+  .photo-page-home .global-search input:focus-visible,
+  .photo-page-resources .hero-search input:focus-visible {
+    outline: 2px solid var(--hub-green);
+    outline-offset: -2px;
+  }
+  .photo-page-resources .hero .button-ghost { background: var(--hub-paper); }
+  .photo-page-home .hero-tools :focus-visible { outline-color: var(--hub-green); }
 }
