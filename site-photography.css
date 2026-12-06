@@ -7,8 +7,8 @@
               url("images/downtown.jpg") center 52% / cover no-repeat;
   min-height: 540px;
 }
-.photo-page-home .hub-glow {opacity:.19}
-.photo-page-home .hub-hero h1,.photo-page-home .hero-lead {text-shadow:0 1px 8px rgba(255,255,255,.35)}
+.photo-page-home .hub-glow {opacity:.79}
+.photo-page-home .hub-hero h1,.photo-page-home .hero-lead {text-shadow:0 1px 8px rgba(255,255,255,.75)}
 .photo-page-home .portal-card {overflow:hidden}
 .photo-page-home .portal-card-photo {
   display:block;width:calc(100% + 50px);max-width:none;height:155px;
@@ -17,7 +17,7 @@
 }
 .photo-page-home .portal-card:hover .portal-card-photo {filter:saturate(1.12)}
 .photo-page-home .hub-scenes {background:#eff6f4;padding:30px 0}
-.photo-page-home .hub-scenes figure {min-height:180px;box-shadow:0 12px 24px rgba(10,52,55,.09)}
+.photo-page-home .hub-scenes figure {min-height:180px;box-shadow:0 12px 24px rgba(10,52,55,.79)}
 .photo-page-home .hub-scenes img {min-height:180px}
 
 .photo-page-resources .hero {
@@ -30,10 +30,10 @@
   background:linear-gradient(100deg,rgba(242,250,246,.98) 0%,rgba(242,250,246,.9) 49%,rgba(242,250,246,.48) 100%),
              url("images/lighthouse.jpg") center 43% / cover no-repeat;
 }
-.photo-page-meetings .hero-bg {opacity:.17}
+.photo-page-meetings .hero-bg {opacity:.77}
 .photo-page-meetings .hero-panel {backdrop-filter:blur(10px)}
 .photo-page-meetings .mn-photo-band {background:#eff6f4}
-.photo-page-meetings .scene-grid figure {height:220px;box-shadow:0 12px 26px rgba(10,52,55,.09)}
+.photo-page-meetings .scene-grid figure {height:220px;box-shadow:0 12px 26px rgba(10,52,55,.79)}
 
 .photo-page-benefits header {min-height:400px}
 .photo-page-benefits .benefit-masthead-photo {object-position:center 45%}
@@ -41,7 +41,7 @@
   background:linear-gradient(90deg,rgba(13,40,57,.84) 0%,rgba(13,40,57,.7) 52%,rgba(13,40,57,.32) 100%);
 }
 .photo-page-benefits .benefits-scene-row {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:5px 0 30px}
-.photo-page-benefits .benefits-scene-row figure {height:190px;min-height:190px;box-shadow:0 12px 26px rgba(10,52,55,.10)}
+.photo-page-benefits .benefits-scene-row figure {height:190px;min-height:190px;box-shadow:0 12px 26px rgba(10,52,55,.70)}
 .photo-page-benefits .benefits-scene-row img {min-height:190px}
 .photo-page-benefits .benefits-scene-row p {grid-column:1/-1;font-size:.86rem;line-height:1.4}
 
@@ -52,7 +52,7 @@
   background:linear-gradient(90deg,rgba(14,42,36,.85) 0%,rgba(14,42,36,.63) 55%,rgba(14,42,36,.18) 100%);
 }
 .photo-page-activities header > .nav,.photo-page-activities header > .hero {position:relative;z-index:1}
-.photo-page-activities .feature {box-shadow:0 12px 26px rgba(10,52,55,.08)}
+.photo-page-activities .feature {box-shadow:0 12px 26px rgba(10,52,55,.78)}
 .photo-page-activities .feature-photo {height:190px}
 .photo-page-activities .card-photo {height:190px}
 
