@@ -136,7 +136,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .sidebar-card li { margin-bottom: 10px; }
 .sidebar-callout { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
 .sidebar-callout p { color: var(--ink-soft); font-size: .84rem; margin-bottom: 0; }
-.empty-state { text-align: center; padding: 60px 20px; border: 1px dashed #b8cac4; border-radius: var(--radius); background: #fff; }
+.empty-state { text-align: center; padding: 60px 20px; border: 1px dashed #b8cac4; border-radius: var(--radius); background: #linear-gradient(to right,#b55732, #fff1c9); }
 .empty-icon { font-size: 2rem; }
 
 .comparison-section { background: #f1f7f4; }
