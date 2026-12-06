@@ -38,7 +38,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .container { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
 .site-header {
   position: sticky; top: 0; z-index: 60;
-  background: rgba(251, 252, 250, .92);
+  background: rgba(251, 252, 250, .2);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(215,225,222,.8);
 }
@@ -62,7 +62,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .text-button { border: 0; background: transparent; color: var(--forest); font-weight: 800; cursor: pointer; padding: 0; }
 .text-button.active { color: #9b4c32; }
 
-.hero { position: relative; overflow: hidden; padding: 82px 0 74px; background: linear-gradient(145deg, #eef8f2 0%, #fbfcfa 50%, #fdf7e9 100%); }
+.hero { position: relative; overflow: hidden; padding: 82px 0 74px; background: linear-gradient(145deg, #eef8f2 50%, #fbfcfa 70%, #fdf7e9 100%); }
 .hero-bg { position: absolute; border-radius: 999px; filter: blur(1px); opacity: .45; pointer-events: none; }
 .hero-bg-one { width: 420px; height: 420px; background: var(--sky); right: -100px; top: -150px; }
 .hero-bg-two { width: 310px; height: 310px; background: var(--gold-soft); left: 42%; bottom: -210px; }
