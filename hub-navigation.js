@@ -1,27 +1,26 @@
 (() => {
-  const nav = document.querySelector('.portal-links');
-  if (!nav) return;
+  const dropdown = document.querySelector('.portal-dropdown');
+  if (!dropdown) return;
 
-  const button = document.createElement('button');
-  button.className = 'portal-menu';
-  button.type = 'button';
-  button.textContent = 'Site menu';
-  nav.id = 'hub-sections';
-  button.setAttribute('aria-controls', nav.id);
-  nav.before(button);
+  const summary = dropdown.querySelector('summary');
 
-  const mobile = matchMedia('(max-width: 780px)');
-  function setOpen(open) {
-    nav.hidden = mobile.matches && !open;
-    button.setAttribute('aria-expanded', String(!nav.hidden));
-  }
-  button.addEventListener('click', () => setOpen(nav.hidden));
-  mobile.addEventListener('change', () => setOpen(false));
-  nav.closest('.portal-bar').addEventListener('keydown', event => {
-    if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
-      setOpen(false);
-      button.focus();
+  document.addEventListener('click', event => {
+    if (dropdown.open && !dropdown.contains(event.target)) {
+      dropdown.open = false;
     }
   });
-  setOpen(false);
+
+  dropdown.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && dropdown.open) {
+      event.preventDefault();
+      dropdown.open = false;
+      summary.focus();
+    }
+  });
+
+  dropdown.addEventListener('focusout', event => {
+    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) {
+      dropdown.open = false;
+    }
+  });
 })();

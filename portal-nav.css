@@ -1,5 +1,97 @@
+.portal-bar {
+  position: relative;
+  z-index: 120;
+  background: #151817;
+  color: #f6f7ef;
+  border-bottom: 1px solid #353a33;
+  font-family: system-ui, sans-serif;
+}
 
-.portal-bar{background:#0b2835;color:#fff;border-bottom:1px solid rgba(255,255,255,.12);position:relative;z-index:120;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.portal-bar *{box-sizing:border-box}.portal-bar a{color:inherit;text-decoration:none}.portal-bar-inner{width:min(calc(100% - 36px),1200px);min-height:58px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.portal-home{display:flex;align-items:center;gap:10px;min-width:max-content}.portal-mark{width:34px;height:34px;border-radius:10px;background:#fff;color:#0b5661;display:grid;place-items:center;font-size:.72rem;font-weight:900;letter-spacing:.04em}.portal-home span:last-child{display:flex;flex-direction:column;line-height:1.05}.portal-home strong{font-size:.9rem}.portal-home small{margin-top:4px;color:#b9d5dc;font-size:.64rem;letter-spacing:.04em}.portal-links{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}.portal-links a{padding:8px 10px;border-radius:9px;font-size:.82rem;font-weight:750;color:#e8f4f7}.portal-links a:hover,.portal-links a:focus-visible{background:rgba(255,255,255,.12);outline:none}.portal-links a[aria-current="page"]{background:#fff;color:#0b3b47}
-@media(max-width:760px){.portal-bar-inner{align-items:flex-start;flex-direction:column;padding:10px 0 12px;gap:8px}.portal-links{width:100%;justify-content:flex-start}.portal-links a{padding:7px 8px}.portal-home small{display:none}}
-@media print{.portal-bar{display:none!important}}
+.portal-bar * { box-sizing: border-box; }
+.portal-bar a { color: inherit; text-decoration: none; }
+.portal-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 74px;
+  width: min(calc(100% - 40px), 1200px);
+  margin-inline: auto;
+}
+.portal-home { display: flex; align-items: center; gap: 10px; }
+.portal-mark {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  background: #dafa75;
+  color: #151817;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .03em;
+}
+.portal-home strong, .portal-home small { display: block; line-height: 1.2; }
+.portal-home strong { font-size: .88rem; }
+.portal-home small { margin-top: 3px; color: #c2c7bb; font-size: .72rem; }
+
+.portal-dropdown { position: relative; flex-shrink: 0; }
+.portal-dropdown summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #dafa75;
+  color: #dafa75;
+  font-size: .86rem;
+  font-weight: 750;
+  list-style: none;
+  cursor: pointer;
+}
+.portal-dropdown summary::-webkit-details-marker { display: none; }
+.portal-dropdown summary::after {
+  content: "";
+  width: .47em;
+  height: .47em;
+  margin-top: -.25em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.portal-dropdown[open] summary::after { margin-top: .25em; transform: rotate(225deg); }
+.portal-dropdown[open] summary, .portal-dropdown summary:hover {
+  background: #dafa75;
+  color: #151817;
+}
+.portal-dropdown .portal-links {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(285px, calc(100vw - 40px));
+  padding: 6px;
+  background: #20251f;
+  border: 1px solid #5e6858;
+  box-shadow: 0 15px 38px #0007;
+}
+.portal-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.portal-links a + a { border-top: 1px solid #474f43; }
+.portal-links a:hover, .portal-links a:focus-visible { background: #333d2f; }
+.portal-links a[aria-current="page"] { color: #dafa75; box-shadow: inset 3px 0 #dafa75; }
+.portal-bar :focus-visible { outline: 2px solid #dafa75; outline-offset: 3px; }
+.portal-links a:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 440px) {
+  .portal-home small { display: none; }
+  .portal-home strong, .portal-dropdown summary { font-size: .78rem; }
+  .portal-dropdown summary { gap: 8px; padding-inline: 9px; }
+}
+@media print { .portal-bar { display: none !important; } }
