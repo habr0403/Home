@@ -89,7 +89,10 @@
           </div>
           <p>Start broad, then narrow results using location, population, and service filters.</p>
         </div>
-        <div class="category-grid" id="categoryGrid"></div>
+        <div class="filter-group body-choice">
+          <label for="categorySelect">Resource category</label>
+          <select id="categorySelect"><option value="all">All resource types</option></select>
+        </div>
       </div>
     </section>
 
@@ -189,7 +192,12 @@
           <h2 id="guided-heading">Not sure where to begin?</h2>
           <p>Pick the situation that is closest to what is happening now.</p>
         </div>
-        <div class="path-grid" id="pathGrid"></div>
+        <form id="pathForm" class="filter-group body-choice">
+          <label for="pathSelect">What do you need help with?</label>
+          <select id="pathSelect"><option value="">Choose a starting point</option></select>
+          <p id="pathDescription" hidden></p>
+          <button class="button button-primary" type="submit" id="pathStart" hidden>Start here</button>
+        </form>
       </div>
     </section>
 

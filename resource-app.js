@@ -96,8 +96,7 @@
 
   function init() {
     renderHeroStats();
-    renderCategories();
-    renderPaths();
+    bindPaths();
     populateFilters();
     bindGlobalEvents();
     renderTools();
@@ -129,30 +128,7 @@
     return `<img class="${cssClass}" src="images/${name}.jpg" alt="${escapeHTML(alt)}" loading="lazy" decoding="async">`;
   }
 
-  function renderCategories() {
-    const types = ['housing', 'treatment', 'iop', 'sober', 'reentry', 'access'];
-    $('#categoryGrid').innerHTML = types.map(type => {
-      const info = TYPE_INFO[type];
-      const count = resources.filter(r => r.type === type).length;
-      const descriptions = {
-        housing: 'Affordable, supportive, nonprofit, and barrier-aware options.',
-        treatment: 'Residential SUD programs and specialty placement details.',
-        iop: 'Outpatient programs, telehealth, MAT, insurance, and schedules.',
-        sober: 'Recovery residences with gender and certification information.',
-        reentry: 'Housing and support for justice-involved applicants.',
-        access: 'County, statewide, and population-specific entry points.'
-      };
-      return `<button class="category-card" data-type="${type}" type="button">
-        ${photoHTML(type)}
-        <span class="category-icon" aria-hidden="true">${info.icon}</span>
-        <strong>${escapeHTML(info.short)}</strong>
-        <small>${escapeHTML(descriptions[type])}</small>
-        <span class="category-count">${count} resources →</span>
-      </button>`;
-    }).join('');
-  }
-
-  function renderPaths() {
+  function bindPaths() {
     const paths = [
       { title: 'I need somewhere safe right now', text: 'Start with county or statewide access points for shelter, coordinated entry, crisis housing, and emergency assistance.', type: 'access', query: 'shelter emergency coordinated entry' },
       { title: 'I need affordable long-term housing', text: 'Search affordable, subsidized, nonprofit, supportive, and housing-authority pathways.', type: 'housing', query: 'affordable low income supportive' },
@@ -164,16 +140,39 @@
       { title: 'I am helping a woman with children', text: 'Search programs that mention women, pregnant or parenting services, and children allowed in residence.', type: 'all', query: 'women children pregnant parenting' },
       { title: 'I need help planning the entire search', text: 'Use the housing profile, application packet, call scripts, document checklist, and 30-day action plan.', action: 'tools' }
     ];
-    $('#pathGrid').innerHTML = paths.map((p, i) => `<article class="path-card">
-      ${photoHTML(p.type || p.action || "tools")}<div class="path-number">${i + 1}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.text)}</p>
-      <button type="button" data-path-type="${p.type || ''}" data-path-query="${escapeHTML(p.query || '')}" data-path-action="${p.action || ''}">Start here →</button>
-    </article>`).join('');
+    const choice = $('#pathSelect');
+    const description = $('#pathDescription');
+    const startButton = $('#pathStart');
+    paths.forEach((path, index) => choice.add(new Option(path.title, index)));
+    choice.addEventListener('change', () => {
+      const path = paths[choice.value];
+      description.hidden = startButton.hidden = !path;
+      description.textContent = path?.text || '';
+    });
+    $('#pathForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const path = paths[choice.value];
+      if (!path) return;
+      if (path.action === 'tools') {
+        $('#tools').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      state.type = path.type;
+      state.query = path.query;
+      state.visible = 24;
+      $('#typeFilter').value = state.type;
+      $('#directorySearch').value = state.query;
+      applyFilters();
+      scrollToDirectory();
+    });
   }
 
   function populateFilters() {
     const typeSelect = $('#typeFilter');
     ['housing', 'treatment', 'iop', 'sober', 'reentry', 'access'].forEach(type => {
       typeSelect.insertAdjacentHTML('beforeend', `<option value="${type}">${escapeHTML(TYPE_INFO[type].label)}</option>`);
+      const count = resources.filter(resource => resource.type === type).length;
+      $('#categorySelect').add(new Option(`${TYPE_INFO[type].short} (${count})`, type));
     });
 
     const locations = new Set();
@@ -232,16 +231,11 @@
     $('#printButton').addEventListener('click', () => window.print());
     $('#exportButton').addEventListener('click', exportResults);
 
-    $('#categoryGrid').addEventListener('click', e => {
-      const card = e.target.closest('[data-type]'); if (!card) return;
-      state.type = card.dataset.type; $('#typeFilter').value = state.type; state.visible = 24; applyFilters(); scrollToDirectory();
-    });
-    $('#pathGrid').addEventListener('click', e => {
-      const button = e.target.closest('button'); if (!button) return;
-      if (button.dataset.pathAction === 'tools') { $('#tools').scrollIntoView({ behavior: 'smooth' }); return; }
-      state.type = button.dataset.pathType || 'all'; state.query = button.dataset.pathQuery || '';
-      $('#typeFilter').value = state.type; $('#directorySearch').value = state.query; state.visible = 24;
-      applyFilters(); scrollToDirectory();
+    $('#categorySelect').addEventListener('change', event => {
+      const type = $('#typeFilter');
+      type.value = event.target.value;
+      type.dispatchEvent(new Event('change'));
+      scrollToDirectory();
     });
     $('#activeFilters').addEventListener('click', e => {
       const btn = e.target.closest('[data-clear-filter]'); if (!btn) return;
@@ -297,6 +291,7 @@
   }
 
   function applyFilters() {
+    $('#categorySelect').value = state.type;
     const query = normalize(state.query);
     const queryTerms = query.split(/\s+/).filter(Boolean);
     filteredResources = resources.filter(r => {

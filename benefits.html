@@ -29,17 +29,17 @@
     .notice{border-left:6px solid var(--gold);background:#fff9ea}.notice strong{color:#6a4b00}.emergency{border-left-color:var(--red);background:#fff4f4}
     .section-title{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:16px}.section-title h2{margin:0;font-size:1.55rem}.section-title p{margin:0;color:var(--muted)}
     .search-row{display:grid;grid-template-columns:1fr auto;gap:10px}.search-row input{width:100%;padding:14px;border:1px solid #b8c7d4;border-radius:12px}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--blue);color:#fff}.btn-secondary{background:#edf3f8;color:var(--navy)}.btn-green{background:var(--green);color:#fff}.btn-outline{background:#fff;border:1px solid #aec0cf;color:var(--navy)}
-    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.quick{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff;cursor:pointer;text-align:left}.quick:hover,.quick:focus{border-color:var(--blue);box-shadow:0 6px 18px rgba(36,99,167,.12)}.quick span{font-size:1.55rem}.quick b{display:block;margin-top:5px}.quick small{color:var(--muted)}
+
     .matcher-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.question{border:1px solid var(--line);border-radius:14px;padding:14px}.question label{font-weight:700;display:block;margin-bottom:7px}.question select{width:100%;padding:10px;border:1px solid #bdcad5;border-radius:9px;background:#fff}
     .result-box{margin-top:16px;padding:15px;background:var(--sky);border-radius:13px;display:none}.result-box.show{display:block}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#edf3f8;border:0;border-radius:999px;padding:9px 13px;cursor:pointer}.filter.active{background:var(--navy);color:#fff}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
     .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.card-head{display:flex;justify-content:space-between;gap:12px;padding:17px 17px 10px}.card h3{margin:0}.category{font-size:.77rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);font-weight:800}.card-body{padding:0 17px 17px}.card p{color:#526371}.card ul{padding-left:20px}.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.save{background:transparent;border:1px solid #c4d0da;border-radius:9px;padding:8px 10px;cursor:pointer}.save.saved{background:#e7f5eb;border-color:#85b995;color:#155f31}
     .doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.doc{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;gap:10px}.doc input{margin-top:5px;transform:scale(1.2)}
     .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:#f7fafc;border:1px solid var(--line);padding:14px;border-radius:14px}.step-num{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800}
     .accordion{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:760}.small{font-size:.9rem;color:var(--muted)}
     footer{background:#11283c;color:#e8f1f8;padding:35px 18px}.footer-inner{max-width:1160px;margin:auto}.footer-inner a{color:#fff}
     .toast{position:fixed;right:18px;bottom:18px;background:#17324d;color:#fff;padding:12px 15px;border-radius:10px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-    @media(max-width:850px){.hero{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.doc-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.doc-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){header{padding-bottom:42px}.topbar{align-items:flex-start}.brand-text{display:none}.hero{padding-top:32px}.panel{padding:18px}.search-row{grid-template-columns:1fr}.quick-grid,.matcher-grid,.steps,.doc-grid{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:5px}.top-actions button{font-size:.82rem;padding:8px}.card-actions .btn{width:100%}}
     @media print{header,.search-row,.quick-grid,.matcher-grid,.filters,.toolbar,.card-actions,footer,.toast{display:none!important}main{margin:0}.panel,.card{box-shadow:none;break-inside:avoid}.cards{grid-template-columns:1fr 1fr}body{background:#fff}}
 
@@ -126,20 +126,6 @@
     <div class="search-row"><input id="search" type="search" placeholder="Try: food, rent, disability, child care, health insurance..." aria-label="Search benefit programs"><button class="btn btn-primary" onclick="runSearch()">Search benefits</button></div>
   </section>
 
-  <section class="panel">
-    <div class="section-title"><div><h2>Choose a need</h2><p>Jump to a benefit category.</p></div></div>
-    <div class="quick-grid">
-      <button class="quick" onclick="filterCards('food')"><img class="benefit-quick-photo" src="images/statefair.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>🥕</span><b>Food</b><small>Groceries, WIC, meals</small></button>
-      <button class="quick" onclick="filterCards('cash')"><img class="benefit-quick-photo" src="images/capitol.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>💵</span><b>Cash</b><small>Basic needs and emergencies</small></button>
-      <button class="quick" onclick="filterCards('health')"><img class="benefit-quick-photo" src="images/minnehaha.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>🩺</span><b>Health care</b><small>Insurance and treatment</small></button>
-      <button class="quick" onclick="filterCards('housing')"><img class="benefit-quick-photo" src="images/duluth.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>🏠</span><b>Housing</b><small>Rent, shelter, utilities</small></button>
-      <button class="quick" onclick="filterCards('family')"><img class="benefit-quick-photo" src="images/statefair.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>👨‍👩‍👧</span><b>Family</b><small>Child care and parenting</small></button>
-      <button class="quick" onclick="filterCards('disability')"><img class="benefit-quick-photo" src="images/lighthouse.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>♿</span><b>Disability</b><small>SSI, SSDI and supports</small></button>
-      <button class="quick" onclick="filterCards('work')"><img class="benefit-quick-photo" src="images/downtown.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>🧰</span><b>Work</b><small>Unemployment and leave</small></button>
-      <button class="quick" onclick="filterCards('other')"><img class="benefit-quick-photo" src="images/minneapolis.jpg" alt="Representative Minnesota scenery" loading="lazy" decoding="async"><span>🧭</span><b>More help</b><small>Veterans, phones, legal</small></button>
-    </div>
-  </section>
-
   <section class="panel" id="matcher">
     <div class="section-title"><div><h2>Benefit matcher</h2><p>This is a starting point, not an eligibility decision.</p></div></div>
     <div class="matcher-grid">
@@ -154,8 +140,19 @@
 
   <section class="panel" id="programs">
     <div class="section-title"><div><h2>Benefit programs</h2><p>Use the official application buttons. Requirements can change.</p></div><span id="resultCount" role="status" class="small"></span></div>
-    <div class="filters">
-      <button class="filter active" onclick="filterCards('all',this)">All</button><button class="filter" onclick="filterCards('food',this)">Food</button><button class="filter" onclick="filterCards('cash',this)">Cash</button><button class="filter" onclick="filterCards('health',this)">Health</button><button class="filter" onclick="filterCards('housing',this)">Housing</button><button class="filter" onclick="filterCards('family',this)">Family</button><button class="filter" onclick="filterCards('disability',this)">Disability</button><button class="filter" onclick="filterCards('work',this)">Work</button><button class="filter" onclick="filterCards('other',this)">Other</button>
+    <div class="filters body-choice">
+      <label for="benefitCategory">Benefit category</label>
+      <select id="benefitCategory">
+        <option value="all">All categories</option>
+        <option value="food">Food (Groceries, WIC, meals)</option>
+        <option value="cash">Cash (Basic needs and emergencies)</option>
+        <option value="health">Health care (Insurance and treatment)</option>
+        <option value="housing">Housing (Rent, shelter, utilities)</option>
+        <option value="family">Family (Child care and parenting)</option>
+        <option value="disability">Disability (SSI, SSDI and supports)</option>
+        <option value="work">Work (Unemployment and leave)</option>
+        <option value="other">More help (Veterans, phones, legal)</option>
+      </select>
     </div>
     <div class="toolbar"><button class="btn btn-outline" onclick="showSaved()">Show my saved programs</button><button class="btn btn-outline" onclick="clearSaved()">Clear saved</button></div>
     <div class="cards" id="cards"></div>
@@ -232,36 +229,22 @@ function renderDocs(){const checks=JSON.parse(localStorage.getItem('docChecks')|
 function saveCheck(i,v){const x=JSON.parse(localStorage.getItem('docChecks')||'{}');x[i]=v;localStorage.setItem('docChecks',JSON.stringify(x))}
 function clearChecklist(){localStorage.removeItem('docChecks');renderDocs();toast('Checklist cleared')}
 const programSearch = document.getElementById('search');
-const categoryButtons = [...document.querySelectorAll('.filter')];
-let activeCategory = 'all';
+const benefitCategory = document.getElementById('benefitCategory');
 
 function searchPrograms() {
   const terms = programSearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const category = benefitCategory.value;
   const matches = programs.filter(program => {
     const categories = program.cat.split(' ');
     const text = [program.name, program.desc, program.cat, ...program.good, ...program.need].join(' ').toLowerCase();
-    return (activeCategory === 'all' || categories.includes(activeCategory)) &&
+    return (category === 'all' || categories.includes(category)) &&
       terms.every(term => text.includes(term));
   });
   renderCards(matches);
-  if (!matches.length) document.getElementById('cards').textContent = 'No programs match. Change the search or choose All.';
+  if (!matches.length) document.getElementById('cards').textContent = 'No programs match. Change the search or choose All categories.';
 }
 
-function setCategory(category) {
-  activeCategory = category;
-  categoryButtons.forEach(button => {
-    const active = button.getAttribute('onclick').startsWith("filterCards('" + category + "'");
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-}
-
-function filterCards(category, button) {
-  if (!button) programSearch.value = '';
-  setCategory(category);
-  searchPrograms();
-  document.getElementById('programs').scrollIntoView();
-}
+benefitCategory.addEventListener('change', searchPrograms);
 
 function runSearch() {
   searchPrograms();
@@ -274,7 +257,7 @@ programSearch.addEventListener('keydown', event => {
 
 function clearProgramFilters() {
   programSearch.value = '';
-  setCategory('all');
+  benefitCategory.value = 'all';
 }
 function toggleSave(id,b){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('savedPrograms',JSON.stringify(saved));b.classList.toggle('saved');b.textContent=saved.includes(id)?'✓ Saved':'☆ Save';toast(saved.includes(id)?'Program saved':'Program removed')}
 function showSaved(){clearProgramFilters();renderCards(programs.filter(p=>saved.includes(p.id)));document.getElementById('programs').scrollIntoView({behavior:'smooth'})}
@@ -285,7 +268,6 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 function setTextSize(){document.body.style.fontSize=document.body.style.fontSize==='19px'?'':'19px';toast(document.body.style.fontSize?'Larger text on':'Standard text restored')}
 function togglePlain(){document.body.classList.toggle('plain');document.querySelectorAll('.panel,.card').forEach(x=>x.style.boxShadow=document.body.classList.contains('plain')?'none':'');toast(document.body.classList.contains('plain')?'Plain view on':'Standard view restored')}
 programSearch.value = new URLSearchParams(location.search).get('q') || '';
-setCategory('all');
 searchPrograms();
 renderDocs();
 </script>

@@ -214,3 +214,8 @@ body.photo-page-home {
   .hero-layout, .note-layout, .global-results { grid-template-columns: minmax(0, 1fr); }
   .hero-photo { aspect-ratio: 1.55; }
 }
+
+.hero-copy .portal-dropdown { width: fit-content; margin-top: 14px; }
+.hero-copy .portal-dropdown .portal-links { left: 0; right: auto; }
+.hero-copy .portal-links a { color: var(--home-paper); text-decoration: none; }
+.hero-copy .portal-dropdown :focus-visible { outline-color: var(--home-accent); }
