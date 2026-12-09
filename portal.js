@@ -5,7 +5,7 @@
   const heading = document.getElementById('searchHeading');
   const results = document.getElementById('globalResults');
   const count = document.getElementById('globalCount');
-  const filters = area.querySelector('.search-categories');
+  const filters = document.getElementById('searchSection');
   const more = document.getElementById('moreResults');
   const pageSize = 12;
   let matches = [];
@@ -45,14 +45,14 @@
     }
     const link = document.createElement('a');
     link.href = item.section + '.html?q=' + encodeURIComponent(item.q || item.name);
-    link.textContent = 'Open →';
+    link.textContent = 'Open';
     link.setAttribute('aria-label', 'Open ' + item.name);
     card.append(details, link);
     return card;
   }
 
   function render() {
-    const section = filters.querySelector(':checked').value;
+    const section = filters.value;
     const filtered = matches.filter(item => !section || item.section === section);
     const size = Math.min(shown, filtered.length);
     count.textContent = filtered.length
@@ -64,7 +64,7 @@
 
   function clearSearch() {
     input.value = '';
-    filters.querySelector('input').checked = true;
+    filters.value = '';
     area.hidden = true;
     results.replaceChildren();
     count.textContent = '';
@@ -87,7 +87,7 @@
       .sort((a, b) => b.hits - a.hits || Number(b.nameMatch) - Number(a.nameMatch) ||
         a.item.name.localeCompare(b.item.name))
       .map(result => result.item);
-    filters.querySelector('input').checked = true;
+    filters.value = '';
     shown = pageSize;
     heading.textContent = 'Results for “' + searchText + '”';
     area.hidden = false;
@@ -101,12 +101,6 @@
   });
   input.addEventListener('search', () => {
     if (!input.value.trim()) clearSearch();
-  });
-  document.querySelectorAll('.quick-links [data-q]').forEach(button => {
-    button.addEventListener('click', () => {
-      input.value = button.dataset.q;
-      search();
-    });
   });
   filters.addEventListener('change', () => {
     shown = pageSize;
