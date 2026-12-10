@@ -95,3 +95,19 @@
   .portal-dropdown summary { gap: 8px; padding-inline: 9px; }
 }
 @media print { .portal-bar { display: none !important; } }
+.main-content {
+    margin-left: 260px;
+    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+}
