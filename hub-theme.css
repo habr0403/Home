@@ -80,12 +80,23 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   }
 
   .photo-page-resources .hero {
-    background: #172f27 url("images/duluth.jpg") center 48% / cover no-repeat;
+    background: #172f27 url("images/minneapolis-downtown-skyline-in-minnesota-usa-free-photo.jpg") center 48% / cover no-repeat;
   }
   .photo-page-meetings .hero {
-    background: #172f27 url("images/lighthouse.jpg") center 43% / cover no-repeat;
+    background: #172f27 url("images/duluth-large.jpg") center 48% / cover no-repeat;
   }
   :is(.photo-page-resources, .photo-page-meetings) .hero-bg { display: none; }
+  .combined-portal .portalbar {
+    background: linear-gradient(rgb(12 33 26 / 82%), rgb(12 33 26 / 82%)),
+                #234637 url("images/duluth-large.jpg") center 50% / cover no-repeat;
+  }
+  .legacy-benefits header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(12 33 26 / 62%);
+    pointer-events: none;
+  }
 
   /* Keep the darkening behind the text so the rest of each photo stays visible. */
   :is(.photo-page-resources, .photo-page-meetings) .hero-copy,
