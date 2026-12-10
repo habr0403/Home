@@ -41,9 +41,6 @@ main{max-width:1220px;margin:-34px auto 0;padding:0 20px 65px;position:relative;
 input,select{width:100%;height:48px;padding:0 13px;border:1px solid #d9e2d8;border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}
 input:focus,select:focus{border-color:#5d8a72;box-shadow:0 0 0 3px rgba(93,138,114,.15)}
 .quickrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px}
-.quicklabel{font-size:.78rem;color:var(--muted);font-weight:700;margin-right:2px}
-.chip{border:1px solid #dce5da;background:#f5f8f2;color:#35594b;padding:8px 13px;border-radius:99px;font-size:.81rem;font-weight:700;cursor:pointer}
-.chip:hover,.chip.active{background:var(--forest);border-color:var(--forest);color:white}
 .zero-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#f7f1e4;color:#74572b;border:1px solid #eadbbd;font-size:.81rem;font-weight:800;cursor:pointer}
 .zero-toggle.active{background:#ead8b5}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:46px 2px 18px}
@@ -170,23 +167,20 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
    <div class="field"><label for="audience">Who is it for?</label><select id="audience"><option value="">Everyone</option><option>Adults</option><option>Families</option><option>Children</option><option>Teens</option></select></div>
   </div>
   <div class="quickrow">
-   <span class="quicklabel">Quick picks</span>
-   <button class="chip" data-category="Outdoors"><img class="activity-chip-photo" src="images/minnehaha.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">Outdoors</button>
-   <button class="chip" data-category="Arts & culture"><img class="activity-chip-photo" src="images/statefair.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">Arts & culture</button>
-   <button class="chip" data-category="Family activity"><img class="activity-chip-photo" src="images/statefair.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">Family fun</button>
-   <button class="chip" data-category="Sports & recreation"><img class="activity-chip-photo" src="images/duluth.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">Get active</button>
-   <button class="chip" data-category="Recovery community"><img class="activity-chip-photo" src="images/minneapolis.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">Recovery community</button>
    <button class="zero-toggle" id="zero">✦ I have $0 to spend</button>
   </div>
  </section>
 
  <section id="explore">
   <div class="section-head"><div><div class="kicker">Find your kind of fun</div><h2>Explore by experience</h2><p class="section-sub">A good day can be a quiet trail, a new skill, a laugh with friends or a place you have never been.</p></div></div>
-  <div class="feature-grid">
+  <details class="body-disclosure">
+   <summary>Browse activity ideas</summary>
+   <div class="feature-grid">
    <article class="feature"><div class="feature-icon">🌲</div><img class="feature-photo" src="images/minnehaha.jpg" alt="Minnehaha Falls in Minneapolis, a Minnesota outdoor destination." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><h3>Get outside</h3><p>Waterfalls, state parks, lakes, trails and fresh-air adventures.</p><a href="#directory" data-jump="Outdoors">Explore outdoor activities</a></article>
    <article class="feature"><div class="feature-icon">🎨</div><img class="feature-photo" src="images/statefair.jpg" alt="A crowd at the Minnesota State Fair in Falcon Heights." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><h3>Make and discover</h3><p>Museums, creative classes, local history and live experiences.</p><a href="#directory" data-jump="Arts & culture">Explore arts and culture</a></article>
    <article class="feature"><div class="feature-icon">🤝</div><img class="feature-photo" src="images/minneapolis.jpg" alt="The Minneapolis skyline across the Mississippi River." loading="lazy" onerror="this.onerror=null;this.style.display='none'"><h3>Find connection</h3><p>Peer support, recovery organizations and community activities.</p><a href="#directory" data-jump="Recovery community">Explore recovery resources</a></article>
-  </div>
+   </div>
+  </details>
  </section>
 
  <section id="recovery" style="margin-top:42px">
@@ -234,11 +228,6 @@ function render(){
   const hay=[x.activity,x.venue,x.city,x.region,x.category,x.description,x.recovery_connection,x.address].join(' ').toLowerCase();
   return terms.every(term=>hay.includes(term))&&(!r||x.region===r)&&(!c||x.category===c)&&(!k||x.cost===k)&&(!a||audienceMatch(x,a))&&(!zeroOnly||freeCost(x.cost));
  });
- document.querySelectorAll('.chip').forEach(button => {
-  const active = button.dataset.category === c;
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
  $('zero').setAttribute('aria-pressed',String(zeroOnly));
  $('pick').disabled = found.length === 0;
  $('count').textContent=found.length+' '+(found.length===1?'listing':'listings');
@@ -260,7 +249,6 @@ function render(){
 ['q','region','category','cost','audience'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
 $('reset').addEventListener('click',()=>{['q','region','category','cost','audience'].forEach(id=>$(id).value='');zeroOnly=false;render();});
 $('zero').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('zero').classList.toggle('active',zeroOnly);render();});
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const val=b.dataset.category;$('category').value=$('category').value===val?'':val;render();document.getElementById('directory').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{$('category').value=a.dataset.jump;render();}));
 let lastPick;
 $('pick').addEventListener('click', () => {

@@ -129,3 +129,35 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   }
   .photo-page-resources .hero .button-ghost { background: var(--hub-paper); }
 }
+
+.body-choice { width: min(100%, 36rem); }
+.body-choice label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .9rem;
+  font-weight: 750;
+}
+.body-choice select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #76897e;
+  border-radius: 9px;
+  background: #fff;
+  color: #162d27;
+  font: inherit;
+}
+.body-choice p { margin: 12px 0; }
+
+.body-disclosure > summary {
+  width: fit-content;
+  padding: 11px 16px;
+  border: 1px solid #76897e;
+  border-radius: 9px;
+  background: #fff;
+  color: #162d27;
+  font-weight: 750;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.body-disclosure[open] > summary { margin-bottom: 16px; }
