@@ -35,33 +35,53 @@
 .portal-home strong { font-size: .88rem; }
 .portal-home small { margin-top: 3px; color: #c2c7bb; font-size: .72rem; }
 
-.portal-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding: 15px;
-}
-
-.portal-links a {
-    text-decoration: none;
-    background: #172b40;
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    background: linear-gradient(180deg, #142b3c, #203f50);
     color: white;
-    padding: 12px 22px;
+    padding: 20px 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: 800;
+    padding: 15px 10px 30px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 14px 16px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
     border-radius: 10px;
-    font-weight: 600;
-    transition: all 0.25s ease;
+    transition: all 0.2s ease;
 }
 
-.portal-links a:hover {
+.sidebar-menu a:hover,
+.sidebar-menu a:focus-visible {
     background: #0d9488;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 12px #00000025;
+    transform: translateX(4px);
 }
 
-.portal-links a:focus-visible {
-    outline: 3px solid #0d9488;
-    outline-offset: 3px;
+.sidebar-menu a.active {
+    background: #0d9488;
+    font-weight: bold;
+}
 }
 .portal-links a + a { border-top: 1px solid #474f43; }
 .portal-links a:hover, .portal-links a:focus-visible { background: #333d2f; }
