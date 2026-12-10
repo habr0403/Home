@@ -34,7 +34,7 @@ body.photo-page-home {
   white-space: nowrap;
 }
 
-.hub-hero { padding: clamp(30px, 5vw, 72px) 0; }
+.hub-hero { container-type: inline-size; padding: clamp(30px, 5vw, 72px) 0; }
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -55,7 +55,7 @@ body.photo-page-home {
 .hub-eyebrow::before { content: ""; width: 24px; border-top: 1px solid currentColor; }
 .photo-page-home .hub-hero h1 {
   margin: 0;
-  font: 850 clamp(3.4rem, 7.9vw, 7.4rem)/.91 system-ui, sans-serif;
+  font: 850 clamp(3.4rem, 7.9cqi, 7.4rem)/.91 system-ui, sans-serif;
   letter-spacing: -.085em;
 }
 .hub-hero h1 em { color: var(--home-accent); font-style: normal; }
@@ -215,7 +215,3 @@ body.photo-page-home {
   .hero-photo { aspect-ratio: 1.55; }
 }
 
-.hero-copy .portal-dropdown { width: fit-content; margin-top: 14px; }
-.hero-copy .portal-dropdown .portal-links { left: 0; right: auto; }
-.hero-copy .portal-links a { color: var(--home-paper); text-decoration: none; }
-.hero-copy .portal-dropdown :focus-visible { outline-color: var(--home-accent); }

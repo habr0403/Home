@@ -92,23 +92,20 @@ body{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
 </style>
   <link rel="stylesheet" href="portal-nav.css">
   <link rel="stylesheet" href="hub-theme.css">
-  <script src="hub-navigation.js" defer></script>
 </head>
-<body class="combined-portal">
-<div class="portal-bar" role="navigation" aria-label="Minnesota Resource & Recovery Hub">
+<body class="hub-with-sidebar combined-portal">
+<nav class="portal-bar" aria-label="Hub navigation">
   <div class="portal-bar-inner">
-    <a class="portal-home" href="index.html"><span class="portal-mark">MN</span><span><strong>Resource & Recovery Hub</strong><small>One Minnesota support website</small></span></a>
-    <details class="portal-dropdown">
-      <summary>Explore resources</summary>
-      <nav class="portal-links" aria-label="Hub sections">
-        <a href="resources.html">Housing & Treatment</a>
-        <a href="benefits.html">Benefits</a>
-        <a href="meetings.html">Recovery Meetings</a>
-        <a href="minnesota_sober_activities.html">Sober Activities</a>
-      </nav>
-    </details>
+    <a class="portal-home" href="index.html"><span class="portal-mark" aria-hidden="true">MN</span><strong>Resource &amp; Recovery Hub</strong></a>
+    <div class="portal-links">
+      <a href="index.html" aria-current="location">Home</a>
+      <a href="resources.html">Housing &amp; Treatment</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="meetings.html">Recovery Meetings</a>
+      <a href="minnesota_sober_activities.html">Sober Activities</a>
+    </div>
   </div>
-</div>
+</nav>
 <div class="portalbar">
   <div class="portalbrand"><div class="portalmark">MN</div><div><strong>Minnesota Resource Portal</strong><small>Benefits • Housing • Treatment • Recovery</small></div></div>
   <div class="switcher" role="group" aria-label="Choose a resource tool">

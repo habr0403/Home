@@ -11,16 +11,22 @@
   <link rel="stylesheet" href="portal-nav.css">
   <link rel="stylesheet" href="hub-theme.css">
   <link rel="stylesheet" href="portal.css">
-  <script src="hub-navigation.js" defer></script>
 </head>
-<body class="photo-page-home">
+<body class="hub-with-sidebar photo-page-home">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-<div class="portal-bar" role="navigation" aria-label="Minnesota Resource &amp; Recovery Hub">
+<nav class="portal-bar" aria-label="Hub navigation">
   <div class="portal-bar-inner">
-    <a class="portal-home" href="index.html" aria-current="page"><span class="portal-mark">MN</span><span><strong>Resource &amp; Recovery Hub</strong><small>Minnesota</small></span></a>
+    <a class="portal-home" href="index.html"><span class="portal-mark" aria-hidden="true">MN</span><strong>Resource &amp; Recovery Hub</strong></a>
+    <div class="portal-links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="resources.html">Housing &amp; Treatment</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="meetings.html">Recovery Meetings</a>
+      <a href="minnesota_sober_activities.html">Sober Activities</a>
+    </div>
   </div>
-</div>
+</nav>
 
   <main id="main">
     <section class="hub-hero" aria-labelledby="home-heading">
@@ -35,20 +41,6 @@
             <input id="globalSearch" type="search" autocomplete="off" placeholder="Try “SNAP” or “hiking”">
             <button type="submit">Search</button>
           </form>
-            <summary>Explore resources</summary>
-         <aside class="sidebar">
-            <div class="sidebar-logo">
-                 Recovery Hub
-            </div>
-
-            <nav class="sidebar-menu">
-              <a href="resources.html">Housing &amp; Treatment</a>
-              <a href="benefits.html">Benefits</a>
-              <a href="meetings.html">Recovery Meetings</a>
-              <a href="minnesota_sober_activities.html">Sober Activities</a>
-            </nav>
-         </aside>
-          </details>
         </div>
         <figure class="hero-photo">
           <img src="images/duluth.jpg" alt="Aerial view of the Aerial Lift Bridge and harbor in Duluth">
