@@ -202,7 +202,6 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   .photo-page-meetings .finder-shell {
     border-top: 4px solid var(--section-accent);
   }
-  .photo-page-meetings .scene-grid figure:first-child { height: auto; min-height: 210px; }
   .photo-page-meetings .sidebar-card { background: #f3f8ff; }
 
   .photo-page-benefits:not(.plain) header::after { background: rgb(16 29 57 / 22%); }
@@ -218,6 +217,15 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   .photo-page-benefits .benefit-masthead-photo,
   .photo-page-meetings .scene-grid img { filter: saturate(1.18) contrast(1.07); }
   .photo-page-activities .feature { overflow: hidden; }
+  .photo-page-activities .feature-photo { object-fit: cover; }
+
+  .photo-page-resources .directory-section .resource-grid:not(.compact) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+  .photo-page-benefits:not(.plain) :is(#matcher, #documents) .section-title {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dcc6a9;
+  }
 
   .combined-portal .portalbar { background-color: #101d39; }
   .combined-portal .switcher .active { background: #bdf37c; color: #101d39; }
