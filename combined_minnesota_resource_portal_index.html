@@ -123,7 +123,10 @@ const hBtn=document.getElementById('housingBtn');
 const bBtn=document.getElementById('benefitsBtn');
 function openTool(which){
   const housing=which==='housing';
-  frame.srcdoc=housing?HOUSING:BENEFITS;
+  const layoutClass=housing?'embedded-resources':'embedded-benefits';
+  frame.srcdoc=(housing?HOUSING:BENEFITS)
+    .replace('</head>','<link rel="stylesheet" href="hub-theme.css"></head>')
+    .replace('<body>','<body class="'+layoutClass+'">');
   frame.title=housing?'Minnesota Housing and Recovery Resource Navigator':'Minnesota Benefits Navigator';
   hBtn.classList.toggle('active',housing); bBtn.classList.toggle('active',!housing);
   hBtn.setAttribute('aria-pressed',String(housing)); bBtn.setAttribute('aria-pressed',String(!housing));

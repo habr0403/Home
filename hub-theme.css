@@ -259,3 +259,128 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   .photo-page-activities .card-body { padding: 12px; }
   .photo-page-activities .cards { gap: 10px; }
 }
+
+/* Match the dashboard's dark mastheads, sharp controls and dense content surfaces. */
+@media screen {
+  :is(.photo-page-resources, .photo-page-meetings, .photo-page-benefits, .legacy-benefits,
+      .photo-page-activities, .embedded-resources, .embedded-benefits):not(.plain) {
+    --dashboard-ink: #17131d;
+    --dashboard-line: #d5c9da;
+    --dashboard-accent: #d9ff57;
+    --ink: #21192a;
+    --line: var(--dashboard-line);
+    --radius: 7px;
+    --radius-sm: 4px;
+    --shadow: 0 4px 12px rgb(23 19 29 / 9%);
+    --shadow-sm: 0 2px 6px rgb(23 19 29 / 8%);
+    background-color: #f7f3ed;
+  }
+  :is(.photo-page-meetings) { --dashboard-accent: #9ee9ff; }
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) { --dashboard-accent: #ffc080; }
+  .photo-page-activities { --dashboard-accent: #f5bcff; }
+
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header {
+    background: #17131d;
+    color: #faf5ff;
+    border-bottom: 1px solid #463850;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.brand, .primary-nav a, .main-nav a, .header-action, .menu-button) {
+    color: #faf5ff;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.brand-mark, .header-action, .menu-button) {
+    background: #32273d;
+    border-color: #665474;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.primary-nav, .main-nav) a:hover { color: #17131d; background: #d9ff57; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header :focus-visible {
+    outline-color: #d9ff57;
+  }
+
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
+  :is(.hero-panel, .filter-panel, .finder-shell, .sidebar-card, .resource-card, .path-card,
+      .category-card, .pathway-card, .stat-card, .tool-panel, .tracker-table-wrap),
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain)
+  :is(.panel, .card, .hero-card, .quick),
+  .photo-page-activities :is(.feature, .card, .search-panel, .recovery-band) {
+    border-radius: 4px 13px 4px 4px;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .resource-grid,
+  .photo-page-activities :is(.feature-grid, .cards) { gap: 9px; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .resource-card {
+    padding: 13px;
+    min-height: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .resource-card > h3 {
+    margin-block: 7px;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
+  :is(.filter-panel, .finder-shell, .sidebar-card, .hero-panel),
+  .photo-page-activities :is(.search-panel, .feature, .recovery-band) { padding: 13px; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
+  :is(.category-grid, .path-grid, .pathway-grid, .filter-grid) { gap: 9px; }
+  .photo-page-meetings .scene-grid { gap: 8px; }
+  .photo-page-meetings .scene-grid figure { border-radius: 4px 13px 4px 4px; }
+
+  :is(.photo-page-resources, .embedded-resources) .button-primary,
+  .photo-page-meetings .btn-primary,
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) .btn-primary {
+    background: var(--dashboard-accent);
+    color: var(--dashboard-ink);
+    border: 1px solid var(--dashboard-ink);
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  :is(.photo-page-resources, .embedded-resources) .button-primary:hover,
+  .photo-page-meetings .btn-primary:hover,
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) .btn-primary:hover {
+    background: var(--dashboard-ink);
+    color: white;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
+  :is(.button, .btn, .filter-grid select),
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) :is(.btn, select),
+  .photo-page-activities :is(.reset, select) { border-radius: 4px; }
+
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) > header {
+    padding-block: 14px 28px;
+  }
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) header .hero {
+    padding-top: 18px;
+    gap: 14px;
+  }
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) header .hero h1 {
+    font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+  }
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) .cards { gap: 8px; }
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain)
+  :is(.card-head, .card-body) { padding: 12px; }
+  .photo-page-activities > header { padding-block: 14px 40px; }
+  .photo-page-activities header .hero h1 { font-size: clamp(2.1rem, 5.4vw, 5rem); }
+  .photo-page-activities .feature-photo { height: clamp(100px, 13vw, 142px); }
+  .photo-page-activities .recovery-band { background: #271d32; }
+  .photo-page-activities .activity-pick { background: #f5bcff; color: #21192a; }
+
+  :is(.photo-page-resources, .photo-page-meetings, .photo-page-benefits, .legacy-benefits,
+      .photo-page-activities, .embedded-resources, .embedded-benefits):not(.plain) > footer {
+    background: #17131d;
+    color: #faf5ff;
+    padding-block: 20px;
+  }
+  .combined-portal .portalbar {
+    background-image: linear-gradient(110deg, #17131d, #39294a);
+    padding: 8px 12px;
+  }
+  .combined-portal :is(.portalmark, .switcher button, .switcher a) { border-radius: 4px; }
+
+  .embedded-resources .section { padding-block: clamp(20px, 4vw, 48px); }
+  .embedded-resources .hero { padding-block: clamp(22px, 5vw, 54px); }
+}
+
+@media screen and (max-width: 760px) {
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.primary-nav, .main-nav) { background: #17131d; }
+}
