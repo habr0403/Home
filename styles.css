@@ -186,8 +186,8 @@ p { margin-top: 0; color: var(--muted); }
 .resource-actions .button { flex: 1; min-height: 38px; padding: 8px 10px; font-size: .77rem; }
 .compare-check { display: inline-flex; align-items: center; gap: 6px; margin-top: 11px; color: var(--muted); font-size: .73rem; font-weight: 700; }
 .compare-check input { accent-color: var(--teal-800); }
-.resource-grid.compact { grid-template-columns: 1fr; gap: 9px; }
-.resource-grid.compact .resource-card { min-height: 0; display: grid; grid-template-columns: minmax(220px, 1.2fr) minmax(160px,.8fr) minmax(220px,1.4fr) auto; align-items: center; gap: 18px; padding: 14px 16px; }
+.resource-grid.compact { grid-template-columns: 1fr; gap: 5px; }
+.resource-grid.compact .resource-card { min-height: 0; display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(60px,.8fr) minmax(120px,1.4fr) auto; align-items: center; gap: 8px; padding: 14px 16px; }
 .resource-grid.compact .resource-topline { align-items: center; }
 .resource-grid.compact .resource-card h3 { margin: 5px 0 3px; }
 .resource-grid.compact .resource-summary { margin: 0; -webkit-line-clamp: 2; }
@@ -308,8 +308,8 @@ dialog::backdrop { background: rgba(8,33,38,.66); backdrop-filter: blur(4px); }
   .category-grid { grid-template-columns: repeat(3,1fr); }
   .resource-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .filter-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .hero-grid { gap: 38px; }
-  .resource-grid.compact .resource-card { grid-template-columns: minmax(220px,1fr) minmax(220px,1fr) auto; }
+  .hero-grid { gap: 28px; }
+  .resource-grid.compact .resource-card { grid-template-columns: minmax(120px,1fr) minmax(120px,1fr) auto; }
   .resource-grid.compact .resource-summary { display: none; }
 }
 
@@ -357,7 +357,7 @@ dialog::backdrop { background: rgba(8,33,38,.66); backdrop-filter: blur(4px); }
   .site-header, .hero, .category-grid, .directory-toolbar, .filter-panel, .view-toggle, .load-more-wrap,
   .path-section, .tools-section, .tracker-section, .site-footer, .compare-tray, dialog, .resource-actions,
   .icon-button, .compare-check, .active-filters { display: none !important; }
-  .section { padding: 12px 0; }
+  .section { padding: 8px 0; }
   .directory-section { background: white; border: 0; }
   .resource-grid { display: block; }
   .resource-card { break-inside: avoid; min-height: 0; margin-bottom: 10px; box-shadow: none; }
