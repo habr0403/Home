@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="One Minnesota website for housing, treatment, public benefits, recovery housing, reentry resources, and recovery meeting pathways.">
-  <meta name="theme-color" content="#151817">
+  <meta name="theme-color" content="#101d39">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>MN Resource &amp; Recovery Hub</title>
   <link rel="stylesheet" href="portal-nav.css">
@@ -33,12 +33,12 @@
       <div class="hub-container hero-layout">
         <div class="hero-copy">
           <p class="hub-eyebrow">Minnesota resource directory</p>
-          <h1 id="home-heading">Find your<br><em>next step.</em></h1>
+          <h1 id="home-heading">Find your <em>next step.</em></h1>
           <p class="hero-lead">Find housing, treatment, benefits, recovery meetings, and sober things to do across Minnesota.</p>
           <form class="global-search" id="globalSearchForm" role="search">
             <label class="sr-only" for="globalSearch">Search the entire hub</label>
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="globalSearch" type="search" autocomplete="off" placeholder="Try “SNAP” or “hiking”">
+            <input id="globalSearch" type="search" autocomplete="off" placeholder="Try SNAP or hiking">
             <button type="submit">Search</button>
           </form>
         </div>
@@ -65,6 +65,46 @@
         <p id="globalCount" class="global-count" aria-live="polite"></p>
         <div id="globalResults" class="global-results"></div>
         <button id="moreResults" type="button" hidden>Show more results</button>
+      </div>
+    </section>
+
+    <section class="hub-section dashboard-directory" aria-labelledby="dashboard-heading">
+      <div class="hub-container">
+        <h2 id="dashboard-heading">Explore resources</h2>
+        <div class="dashboard-grid">
+          <a class="dashboard-card dashboard-housing" href="resources.html">
+            <img src="images/minneapolis-downtown-skyline-in-minnesota-usa-free-photo.jpg" alt="" loading="lazy" decoding="async">
+            <span class="dashboard-card-copy">
+              <strong>Housing &amp; Treatment</strong>
+              <span>Explore housing, treatment, recovery housing, and reentry support.</span>
+            </span>
+            <span class="dashboard-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="dashboard-card dashboard-benefits" href="benefits.html">
+            <img src="images/istockphoto-905564030-170667a.jpg" alt="" loading="lazy" decoding="async">
+            <span class="dashboard-card-copy">
+              <strong>Benefits</strong>
+              <span>Find public programs, application steps, and document checklists.</span>
+            </span>
+            <span class="dashboard-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="dashboard-card dashboard-meetings" href="meetings.html">
+            <img src="images/duluth-large.jpg" alt="" loading="lazy" decoding="async">
+            <span class="dashboard-card-copy">
+              <strong>Recovery Meetings</strong>
+              <span>Explore peer support and find official meeting directories.</span>
+            </span>
+            <span class="dashboard-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="dashboard-card dashboard-activities" href="minnesota_sober_activities.html">
+            <img src="images/minnehaha.jpg" alt="" loading="lazy" decoding="async">
+            <span class="dashboard-card-copy">
+              <strong>Sober Activities</strong>
+              <span>Find alcohol-free outings and recovery-friendly community activities.</span>
+            </span>
+            <span class="dashboard-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
