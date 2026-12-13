@@ -61,10 +61,8 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header>
   <img class="benefit-masthead-photo" src="images/istockphoto-905564030-170667a.jpg" alt="Aerial view of the Minnesota State Capitol and Saint Paul" fetchpriority="high" onerror="this.onerror=null;this.style.display='none'">
-  <div class="topbar">
-    <div class="brand"><div class="logo">✓</div><span class="brand-text">Minnesota Benefits Navigator</span></div>
-    <div class="top-actions"><button onclick="setTextSize()">A+ Text</button><button onclick="togglePlain()">Plain View</button><button onclick="window.print()">Print</button></div>
-  </div>
+  
+  
   <div class="hero">
     <div>
       <h1>Find help. Get organized. Apply with confidence.</h1>
@@ -78,6 +76,19 @@
   </div>
 </header>
 <main id="main">
+  <aside class="directory-jump" aria-label="Benefits navigation and tools">
+    <details class="directory-page-tools">
+      <summary>Minnesota Benefits Navigator</summary>
+      <nav aria-label="Benefits page links and actions">
+        <a href="#matcher">Benefit matcher</a>
+        <a href="#programs">Browse programs</a>
+        <a href="#documents">Document checklist</a>
+        <button type="button" onclick="setTextSize()">A+ Text</button>
+        <button type="button" onclick="togglePlain()">Plain View</button>
+        <button type="button" onclick="window.print()">Print</button>
+      </nav>
+    </details>
+  </aside>
 <div class="wrap">
   <section class="panel notice emergency">
     <strong>Need help today?</strong> If you do not have food, shelter, medicine, safety, or transportation right now, call 2-1-1 or contact your county or Tribal Nation human services office. This website does not decide eligibility and is not an emergency service.

@@ -1,9 +1,7 @@
 /* Shared navigation for full directory lists, including cards behind pagination. */
 window.mountDirectoryJump = function ({ label, entries, grid, reveal }) {
   const main = document.querySelector('main');
-  const panel = document.createElement('aside');
-  panel.className = 'directory-jump';
-  panel.setAttribute('aria-label', label);
+  const panel = main.querySelector(':scope > .directory-jump');
 
   const fieldLabel = document.createElement('label');
   const select = document.createElement('select');
@@ -39,5 +37,5 @@ window.mountDirectoryJump = function ({ label, entries, grid, reveal }) {
   });
 
   panel.append(fieldLabel, select, button);
-  main.prepend(panel);
+
 };

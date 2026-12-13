@@ -143,11 +143,8 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
 <div class="topbar">A Minnesota guide to living well in recovery</div>
 <header>
  <img class="hero-photo" src="images/Minneapolis-Sunset.jpg" alt="Downtown Minneapolis beneath a cloudy sunset." fetchpriority="high">
- <nav class="nav">
-  <div class="brand"><span class="brand-mark">✳</span><span>MINNESOTA <span style="font-weight:500">SOBER LIVING GUIDE</span></span></div>
-  <div class="navlinks"><a href="#explore">Explore</a><a href="#recovery">Recovery community</a><a href="#directory">All activities</a><a href="minnesota_sober_activities.csv" download>Download directory</a></div>
- </nav>
- <div class="hero">
+ 
+  <div class="hero">
   <div class="eyebrow">Fresh air. New places. Real connection.</div>
   <h1>Your next chapter<br>is out there.</h1>
   <p>Discover ways to have fun, try something new and connect with your community—without alcohol or drugs. Explore destinations and recovery resources across Minnesota.</p>
@@ -155,6 +152,17 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
  </div>
 </header>
 <main>
+  <aside class="directory-jump" aria-label="Sober Activities navigation and tools">
+    <details class="directory-page-tools">
+      <summary>Minnesota Sober Living Guide</summary>
+      <nav aria-label="Sober Activities page links and actions">
+        <a href="#explore">Explore</a>
+        <a href="#recovery">Recovery community</a>
+        <a href="#directory">All activities</a>
+        <a href="minnesota_sober_activities.csv" download>Download directory</a>
+      </nav>
+    </details>
+  </aside>
  <section class="search-panel" aria-label="Search and filter activities">
   <div class="search-row">
    <div class="field"><label for="q">What sounds good?</label><input id="q" type="search" placeholder="Search hiking, museums, Duluth, art…"></div>
