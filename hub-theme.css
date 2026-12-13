@@ -231,8 +231,8 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   .combined-portal .switcher .active { background: #d9ff57; color: #17131d; }
   .combined-portal .toolframe { min-height: 0; }
 }
-@media screen and (min-width: 960px) {
-  .combined-portal { grid-template-rows: auto minmax(0, 1fr); }
+@media print {
+  .combined-portal { grid-template-rows: minmax(0, 1fr); }
 }
 @media screen and (min-width: 960px) and (max-width: 1160px) {
   .photo-page-resources .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(245px, .8fr); }
