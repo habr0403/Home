@@ -429,3 +429,33 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
 @media print {
   .directory-jump { display: none; }
 }
+
+
+.directory-page-tools { border-bottom: 1px solid #665474; padding-bottom: 8px; }
+.directory-page-tools summary {
+  cursor: pointer;
+  font-weight: 800;
+  min-height: 44px;
+  align-content: center;
+}
+.directory-page-tools nav { display: grid; gap: 4px; margin-top: 4px; }
+.directory-page-tools nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #665474;
+  border-radius: 4px;
+  background: #32273d;
+  color: #faf5ff;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.directory-page-tools nav :is(a, button):hover { background: #d9ff57; color: #17131d; }
+
+@media screen and (min-width: 1200px) and (min-height: 500px) {
+  .directory-jump { box-sizing: border-box; max-height: calc(100dvh - 5rem); overflow-y: auto; }
+}

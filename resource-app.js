@@ -189,11 +189,6 @@
   }
 
   function bindGlobalEvents() {
-    $('#menuButton').addEventListener('click', () => {
-      const open = $('#primaryNav').classList.toggle('open');
-      $('#menuButton').setAttribute('aria-expanded', String(open));
-    });
-    $$('#primaryNav a').forEach(a => a.addEventListener('click', () => $('#primaryNav').classList.remove('open')));
 
     $('#heroSearchForm').addEventListener('submit', e => {
       e.preventDefault();
