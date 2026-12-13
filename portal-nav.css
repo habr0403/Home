@@ -13,7 +13,7 @@
 
 .portal-bar * { box-sizing: border-box; }
 .portal-bar a { color: inherit; text-decoration: none; }
-.portal-bar-inner { display: grid; gap: 14px; padding: 14px 16px; }
+.portal-bar-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; max-width: 90rem; margin-inline: auto; padding: 4px 12px; }
 .portal-home { display: flex; align-items: center; gap: 10px; }
 .portal-home strong { font-size: .95rem; line-height: 1.2; }
 .portal-mark {
@@ -28,11 +28,12 @@
   font-weight: 900;
   letter-spacing: .06em;
 }
-.portal-links { display: grid; gap: 2px; }
+.portal-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
 .portal-links a {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  text-align: center;
   padding: 6px 8px;
   min-height: 44px;
   border-radius: 2px;
@@ -41,52 +42,35 @@
 .portal-links a[aria-current] {
   background: #39294a;
   color: var(--rail-accent);
-  box-shadow: inset 3px 0 var(--rail-accent);
+  box-shadow: inset 0 -3px var(--rail-accent);
   font-weight: 750;
 }
 .portal-bar a:focus-visible { outline: 2px solid var(--rail-accent); outline-offset: -2px; }
 
-@media screen and (min-width: 960px) {
-  body.hub-with-sidebar { padding-inline-start: 12rem; }
-  .portal-bar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: 12rem;
-    overflow-y: auto;
-    border-right: 1px solid #463850;
-    border-bottom: 0;
-  }
-  .portal-bar-inner { gap: 18px; padding: 18px 10px; }
-  .portal-links { border-top: 1px solid #463850; padding-top: 9px; }
-  .portal-links a::before {
-    content: "";
-    flex: 0 0 7px;
-    height: 7px;
-    border: 1px solid currentColor;
-    border-radius: 2px;
-    transform: rotate(45deg);
-  }
-  .portal-links a[aria-current]::before { background: currentColor; }
+@media screen {
+  html:has(.hub-with-sidebar) { scroll-padding-top: 4.5rem; }
+  .hub-with-sidebar .portal-bar { position: sticky; top: 0; }
+
+  /* Let the resource toolbar own the sticky position above section navigation. */
+  .photo-page-resources .site-header,
+  .photo-page-meetings .site-header,
+  .combined-portal .portalbar { position: relative; top: auto; }
 }
 
 @media screen and (max-width: 959px) {
-  html:has(.hub-with-sidebar) { scroll-padding-top: 108px; }
-  .hub-with-sidebar .portal-bar { position: sticky; top: 0; }
-  .portal-bar-inner { padding: 3px 9px; }
+  .portal-bar-inner { grid-template-columns: minmax(0, 1fr); padding: 3px 9px; }
   .portal-home { display: none; }
-  .portal-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .portal-links a { justify-content: center; text-align: center; padding: 6px; }
-  .portal-links a[aria-current] { box-shadow: inset 0 -3px var(--rail-accent); }
-  .photo-page-resources .site-header, .photo-page-meetings .site-header { position: static; }
+  .portal-links a { padding: 6px; }
 }
 
 @media screen and (max-width: 560px) {
-  .portal-links { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
+  html:has(.hub-with-sidebar) { scroll-padding-top: 7rem; }
+  .portal-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .portal-links a { grid-column: span 2; font-size: .79rem; }
   .portal-links a:nth-child(n+4) { grid-column: span 3; }
 }
 
-@media screen and (max-height: 400px) and (max-width: 959px) {
+@media screen and (max-height: 400px) {
   .hub-with-sidebar .portal-bar { position: relative; }
   html:has(.hub-with-sidebar) { scroll-padding-top: 0; }
 }
