@@ -197,8 +197,10 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
 <footer><div class="footer-inner"><div><strong>MINNESOTA SOBER LIVING GUIDE</strong><p>More connection. More experiences. More life.</p><small>Website created by Brandon Halloran</small></div><div><p>Always confirm current hours, admission, parking, accessibility and event schedules.</p><p><a href="minnesota_sober_activities.csv" download>Download the directory (CSV)</a></p></div><details class="photo-credits"><summary>Photo credits and licenses</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Duluth,_MN_-_Aerial_Lift_Bridge_and_harbor,_aerial,_August_2024.jpg" target="_blank" rel="noopener noreferrer">Duluth, MN - Aerial Lift Bridge and harbor, aerial, August 2024.jpg</a> — Bspor.88; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minn-State-Fair.jpg" target="_blank" rel="noopener noreferrer">Minn-State-Fair.jpg</a> — j. lindsay; <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minneapolis_on_Mississippi_River.jpg" target="_blank" rel="noopener noreferrer">Minneapolis on Mississippi River.jpg</a> — Jdkoenig; <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minnehaha_Falls,_Minneapolis.jpg" target="_blank" rel="noopener noreferrer">Minnehaha Falls, Minneapolis.jpg</a> — Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  None
 Mikael Häggström, M.D.; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li></ul><p>Images are scaled for responsive web display; crops can vary by layout. Source photos are otherwise unretouched.</p></details></div></footer>
 <script src="activity-data.js"></script>
-<script>
+<script src="directory-jump.js"></script>
+  <script>
 const items = window.HUB_ACTIVITIES;
+const jumpIds = new Map(items.map((item, index) => [item, String(index)]));
 
 function photoFor(x){
  const text=[x.venue,x.activity,x.description,x.city,x.region].join(' ').toLowerCase();
@@ -234,6 +236,7 @@ function render(){
   const recovery=String(x.recovery_connection).includes('Explicitly');
   const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.address);
   const card=document.createElement('article');card.className='card';card.dataset.kind=x.category;
+  card.dataset.jumpId = jumpIds.get(x);
   card.innerHTML=`<div class="card-top">${(()=>{const [key,label]=photoFor(x);return `<img class="card-photo" src="images/${key}.jpg" alt="Representative Minnesota scene: ${escapeHTML(label)}. This image illustrates the region and does not depict ${escapeHTML(x.venue)}." loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">`;})()}<span class="photo-tag">Minnesota scene · representative photo</span><span class="cost-pill">${escapeHTML(x.cost)}</span></div>
    <div class="card-body"><div class="card-labels"><span class="label">${escapeHTML(x.region)}</span><span class="label">${escapeHTML(x.category)}</span>${recovery?'<span class="label recovery">Recovery-focused</span>':''}</div>
    <div class="activity">${escapeHTML(x.activity)}</div><h3 tabindex="-1">${escapeHTML(x.venue)}</h3><p class="card-desc">${escapeHTML(x.description)}</p>
@@ -256,5 +259,14 @@ $('pick').addEventListener('click', () => {
 });
 $('q').value = new URLSearchParams(location.search).get('q') || '';
 render();
+window.mountDirectoryJump({
+  label: 'Jump to a sober activity',
+  entries: items.map(item => ({
+    id: jumpIds.get(item),
+    name: item.activity + ' — ' + item.venue
+  })),
+  grid: $('results'),
+  reveal() { $('reset').click(); }
+});
 </script>
 </body></html>

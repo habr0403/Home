@@ -156,7 +156,8 @@
 </main>
 <footer><div class="footer-inner"><strong>Minnesota Benefits Navigator</strong><p>Educational tool for clients and helping professionals. It does not provide legal advice, guarantee eligibility, or replace instructions from Minnesota agencies, counties, Tribal Nations, or federal programs.</p><p>Website Created by Brandon Halloran </p><p class="small">Last reviewed: August 6, 2026. Verify current rules on the official application page before submitting.</p></div></footer>
 <div class="toast" id="toast" role="status"></div>
-<script>
+<script src="directory-jump.js"></script>
+  <script>
 const programs=[
  {id:'snap',cat:'food',name:'SNAP Food Benefits',desc:'Monthly food benefits loaded to an EBT card for eligible households.',good:['Households with limited income','People working low-wage jobs','Adults and families'],need:['Identity','Income and expenses','Household information'],url:'https://mnbenefits.mn.gov/',apply:'Apply through MNbenefits'},
  {id:'wic',cat:'food family',name:'WIC',desc:'Nutrition support, healthy foods, breastfeeding support and referrals for pregnant/postpartum people, infants and young children.',good:['Pregnant people','Postpartum parents','Children under age 5'],need:['Identity and address','Income information','Pregnancy or child information'],url:'https://www.health.state.mn.us/people/wic/',apply:'Find Minnesota WIC'},
@@ -180,7 +181,7 @@ const programs=[
 ];
 const docs=['Photo ID or other identity proof','Social Security numbers or immigration documents when requested','Proof of Minnesota address or current living situation','Recent pay stubs or employer statement','Benefit award letters or other income proof','Bank statements or asset information when requested','Rent statement, lease, shelter letter or housing costs','Utility bills and shutoff notices','Child care provider and schedule information','Medical provider names and contact information','Medical records or disability paperwork','Court, child support or custody documents when relevant','Health insurance cards or termination notice','Case number, confirmation page and worker contact notes','A safe email address and phone number'];
 let saved=JSON.parse(localStorage.getItem('savedPrograms')||'[]');
-function renderCards(list=programs){const c=document.getElementById('cards');c.innerHTML=list.map(p=>`<article class="card" data-cat="${p.cat}" data-text="${(p.name+' '+p.desc+' '+p.cat).toLowerCase()}"><div class="card-head"><div><div class="category">${p.cat.split(' ')[0]}</div><h3>${p.name}</h3></div><button class="save ${saved.includes(p.id)?'saved':''}" onclick="toggleSave('${p.id}',this)">${saved.includes(p.id)?'✓ Saved':'☆ Save'}</button></div><div class="card-body"><p>${p.desc}</p><strong>May be useful for:</strong><ul>${p.good.map(x=>`<li>${x}</li>`).join('')}</ul><strong>Common information to gather:</strong><ul>${p.need.map(x=>`<li>${x}</li>`).join('')}</ul><div class="card-actions"><a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">${p.apply}</a></div></div></article>`).join('');document.getElementById('resultCount').textContent=`${list.length} program${list.length===1?'':'s'} shown`;}
+function renderCards(list=programs){const c=document.getElementById('cards');c.innerHTML=list.map(p=>`<article class="card" data-jump-id="${p.id}" data-cat="${p.cat}" data-text="${(p.name+' '+p.desc+' '+p.cat).toLowerCase()}"><div class="card-head"><div><div class="category">${p.cat.split(' ')[0]}</div><h3>${p.name}</h3></div><button class="save ${saved.includes(p.id)?'saved':''}" onclick="toggleSave('${p.id}',this)">${saved.includes(p.id)?'✓ Saved':'☆ Save'}</button></div><div class="card-body"><p>${p.desc}</p><strong>May be useful for:</strong><ul>${p.good.map(x=>`<li>${x}</li>`).join('')}</ul><strong>Common information to gather:</strong><ul>${p.need.map(x=>`<li>${x}</li>`).join('')}</ul><div class="card-actions"><a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">${p.apply}</a></div></div></article>`).join('');document.getElementById('resultCount').textContent=`${list.length} program${list.length===1?'':'s'} shown`;}
 function renderDocs(){const checks=JSON.parse(localStorage.getItem('docChecks')||'{}');document.getElementById('docGrid').innerHTML=docs.map((d,i)=>`<label class="doc"><input type="checkbox" ${checks[i]?'checked':''} onchange="saveCheck(${i},this.checked)"><span>${d}</span></label>`).join('')}
 function saveCheck(i,v){const x=JSON.parse(localStorage.getItem('docChecks')||'{}');x[i]=v;localStorage.setItem('docChecks',JSON.stringify(x))}
 function clearChecklist(){localStorage.removeItem('docChecks');renderDocs();toast('Checklist cleared')}
@@ -241,6 +242,15 @@ programSearch.value = new URLSearchParams(location.search).get('q') || '';
 setCategory('all');
 searchPrograms();
 renderDocs();
+window.mountDirectoryJump({
+  label: 'Jump to a benefit',
+  entries: programs,
+  grid: document.getElementById('cards'),
+  reveal() {
+    clearProgramFilters();
+    searchPrograms();
+  }
+});
 </script>
 </body>
 </html>

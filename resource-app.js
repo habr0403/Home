@@ -347,7 +347,7 @@
     const track = tracker[r.id] || {};
     const tags = [...new Set((r.tags || []).filter(nonempty))].slice(0, 4);
     const contactAvailable = r.phone || r.email || validUrl(r.website);
-    return `<article class="resource-card" data-resource-id="${r.id}">
+    return `<article class="resource-card" data-resource-id="${r.id}" data-jump-id="${r.id}">
       ${photoHTML(r.type, "listing-photo")}
       <div class="resource-topline">
         <span class="type-badge type-${r.type}">${TYPE_INFO[r.type]?.icon || '•'} ${escapeHTML(TYPE_INFO[r.type]?.short || r.typeLabel)}</span>
@@ -625,4 +625,16 @@
   }
 
   init();
+  window.mountDirectoryJump({
+    label: 'Jump to a housing or treatment resource',
+    entries: resources.map(r => ({ id: r.id, name: r.name + ' — ' + locationLabel(r) })),
+    grid: $('#resourceGrid'),
+    reveal(id) {
+      if (!filteredResources.some(resource => String(resource.id) === id)) resetFilters();
+      const index = filteredResources.findIndex(resource => String(resource.id) === id);
+      if (index < 0) return;
+      state.visible = Math.max(state.visible, Math.ceil((index + 1) / 24) * 24);
+      renderResults();
+    }
+  });
 })();
