@@ -63,7 +63,7 @@
     const more = r.concerns.length > 3 ? `<span class="tag">+${r.concerns.length - 3} more</span>` : '';
     const saved = state.saved.has(r.id);
     return `
-      <article class="resource-card" data-id="${r.id}">
+      <article class="resource-card" data-id="${r.id}" data-jump-id="${r.id}">
         <div class="card-top">
           <span class="abbr">${escapeHtml(r.abbreviation)}</span>
           <div class="card-title">
@@ -226,4 +226,10 @@
   if (portalQuery) { state.search = portalQuery; el('searchInput').value = portalQuery; }
   if (portalConcern && [...el('concernFilter').options].some(o => o.value === portalConcern)) { state.concern = portalConcern; el('concernFilter').value = portalConcern; }
   render();
+  window.mountDirectoryJump({
+    label: 'Jump to a recovery meeting',
+    entries: resources,
+    grid: resourceGrid,
+    reveal: clearAll
+  });
 })();
