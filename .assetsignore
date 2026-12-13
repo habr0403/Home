@@ -1,0 +1,6 @@
+/.git/
+/.github/
+/wrangler.jsonc
+/netlify.toml
+/README*
+/minnesota_sober_activities_README.txt
