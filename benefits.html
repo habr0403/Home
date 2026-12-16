@@ -72,6 +72,8 @@
   <link rel="stylesheet" href="site-photography.css">
   <link rel="stylesheet" href="hub-theme.css">
   <link rel="stylesheet" href="mn-expansion.css">
+  <link rel="stylesheet" href="page-sections.css">
+  <script defer src="page-sections.js"></script>
 </head>
 <body class="hub-with-sidebar photo-page-benefits">
 <nav class="portal-bar" aria-label="Hub navigation">
@@ -132,7 +134,7 @@
     <strong>Need help today?</strong> If you do not have food, shelter, medicine, safety, or transportation right now, call 2-1-1 or contact your county or Tribal Nation human services office. This website does not decide eligibility and is not an emergency service.
   </section>
 
-  <section class="panel">
+  <section class="panel" id="benefit-search">
     <div class="section-title"><div><h2>What do you need help with?</h2><p>Search by need, program name, or keyword.</p></div></div>
     <div class="search-row"><input id="search" type="search" placeholder="Try: food, rent, disability, child care, health insurance..." aria-label="Search benefit programs"><button class="btn btn-primary" onclick="runSearch()">Search benefits</button></div>
   </section>
@@ -174,7 +176,7 @@
     <div class="doc-grid" id="docGrid"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="roadmap">
     <div class="section-title"><div><h2>Application roadmap</h2><p>Four steps that reduce delays.</p></div></div>
     <div class="steps">
       <div class="step"><div class="step-num">1</div><h3>Apply</h3><p>Use MNbenefits for food, cash, emergency help, child care and Housing Support. Health coverage may use a separate application.</p></div>
@@ -188,7 +190,7 @@
     <strong>Protect yourself from scams:</strong> Government agencies do not charge a fee just to submit a standard public-benefit application. Do not share passwords, EBT PINs, verification codes, or banking credentials with strangers. Check that a website ends in <strong>.gov</strong> or belongs to a verified agency.
   </section>
 
-  <section class="panel">
+  <section class="panel" id="faq">
     <div class="section-title"><div><h2>Frequently asked questions</h2></div></div>
     <div class="accordion">
       <details><summary>Can I apply while in residential or outpatient treatment?</summary><p>Often, yes. Eligibility depends on the specific program, household arrangement, income, and other rules. Ask your county worker how treatment placement affects household and shelter information.</p></details>
