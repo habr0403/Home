@@ -24,6 +24,7 @@
       <a href="benefits.html">Benefits</a>
       <a href="meetings.html">Recovery Meetings</a>
       <a href="minnesota_sober_activities.html">Sober Activities</a>
+      <a href="second-chance.html">Employment</a>
     </div>
   </div>
 </nav>
@@ -34,11 +35,11 @@
         <div class="hero-copy">
           <p class="hub-eyebrow">Minnesota resource hub</p>
           <h1 id="home-heading">Find your <em>next step.</em></h1>
-          <p class="hero-lead">Housing, treatment, benefits, recovery meetings, and sober activities across Minnesota.</p>
+          <p class="hero-lead">Housing, treatment, benefits, employment, recovery meetings, and sober activities across Minnesota.</p>
           <form class="global-search" id="globalSearchForm" role="search">
             <label class="sr-only" for="globalSearch">Search the entire hub</label>
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="globalSearch" type="search" autocomplete="off" placeholder="Try SNAP or hiking">
+            <input id="globalSearch" type="search" autocomplete="off" placeholder="Try SNAP, warehouse jobs, or hiking">
             <button type="submit">Search</button>
           </form>
         </div>
@@ -60,6 +61,7 @@
             <option value="benefits">Benefits</option>
             <option value="meetings">Recovery Meetings</option>
             <option value="minnesota_sober_activities">Sober Activities</option>
+            <option value="second-chance">Employment</option>
           </select>
         </div>
         <p id="globalCount" class="global-count" aria-live="polite"></p>
@@ -72,6 +74,14 @@
       <div class="hub-container">
         <h2 id="dashboard-heading">Explore resources</h2>
         <div class="dashboard-grid">
+          <a class="dashboard-card dashboard-employment" href="second-chance.html">
+            <img src="images/downtown.jpg" alt="" loading="lazy" decoding="async">
+            <span class="dashboard-card-copy">
+              <strong>Second-Chance Employment</strong>
+              <span>Search employers, job leads, staffing agencies, and vocational programs.</span>
+            </span>
+            <span class="dashboard-arrow" aria-hidden="true">↗</span>
+          </a>
           <a class="dashboard-card dashboard-housing" href="resources.html">
             <img src="images/minneapolis-downtown-skyline-in-minnesota-usa-free-photo.jpg" alt="" loading="lazy" decoding="async">
             <span class="dashboard-card-copy">
@@ -126,6 +136,7 @@
   </footer>
   <script src="portal-search-data.js"></script>
   <script src="activity-data.js"></script>
+  <script src="employment-data.js"></script>
   <script src="portal.js"></script>
 </body>
 </html>

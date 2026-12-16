@@ -28,7 +28,7 @@
   font-weight: 900;
   letter-spacing: .06em;
 }
-.portal-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+.portal-links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
 .portal-links a {
   display: flex;
   align-items: center;
@@ -67,7 +67,7 @@
   html:has(.hub-with-sidebar) { scroll-padding-top: 7rem; }
   .portal-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .portal-links a { grid-column: span 2; font-size: .79rem; }
-  .portal-links a:nth-child(n+4) { grid-column: span 3; }
+  .portal-links a:nth-child(n+4) { grid-column: span 2; }
 }
 
 @media screen and (max-height: 400px) {

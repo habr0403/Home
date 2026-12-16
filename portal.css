@@ -318,3 +318,6 @@ body.photo-page-home { background: var(--home-paper); color: var(--home-night); 
   .dashboard-card { grid-template-columns: minmax(0, 1fr); padding-right: 38px; }
   .dashboard-arrow { position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; font-size: .95rem; }
 }
+
+.dashboard-employment { --card-accent: #b9f5dd; }
+@media (min-width: 1200px) { .dashboard-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

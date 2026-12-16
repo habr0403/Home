@@ -20,7 +20,24 @@
     keywords: [item.description, item.region, item.recovery_connection, item.cost].join(' '),
     q: item.venue
   }));
-  const data = [...window.PORTAL_SEARCH_DATA, ...activities].map(item => ({
+  const employmentGroups = {
+    employers: ['Employer', 'Job examples', 'City / service area', 'Industry'],
+    jobs: ['Employer', 'Position', 'City', 'Hiring evidence'],
+    staffing: ['Agency', 'Placement focus', 'Service area', 'Evidence level'],
+    resources: ['Program / resource', 'Services', 'Location', 'Resource classification'],
+    cities: ['City', 'Reminder', 'City', ''],
+    titles: ['Job title', 'Qualification cautions', 'Industry', 'Industry'],
+    sources: ['Source / topic', 'Interpretation / limitation', '', '']
+  };
+  const employment = Object.entries(employmentGroups).flatMap(([tab, fields]) =>
+    (window.MN_EMPLOYMENT_DATA?.[tab] || []).map(item => ({
+      section: 'second-chance', tab, kind: 'Employment · ' + (item[fields[3]] || tab),
+      name: item[fields[0]], summary: item[fields[1]], meta: item[fields[2]],
+      keywords: ['second chance', 'felony friendly', 'jobs', ...Object.values(item)].join(' '),
+      q: item[fields[0]]
+    }))
+  );
+  const data = [...window.PORTAL_SEARCH_DATA, ...activities, ...employment].map(item => ({
     ...item,
     haystack: [item.name, item.summary, item.meta, item.kind, item.keywords].join(' ').toLowerCase()
   }));
@@ -44,7 +61,7 @@
       details.append(meta);
     }
     const link = document.createElement('a');
-    link.href = item.section + '.html?q=' + encodeURIComponent(item.q || item.name);
+    link.href = item.section + '.html?q=' + encodeURIComponent(item.q || item.name) + (item.tab ? '&tab=' + encodeURIComponent(item.tab) : '');
     link.textContent = 'Open';
     link.setAttribute('aria-label', 'Open ' + item.name);
     card.append(details, link);

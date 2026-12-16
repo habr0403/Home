@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search Minnesota second-chance employers, job leads, staffing agencies and vocational resources.">
+<title>Minnesota Second-Chance Employment Directory</title>
+<meta name="theme-color" content="#17131d">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portal-nav.css">
+<link rel="stylesheet" href="hub-theme.css">
+<link rel="stylesheet" href="employment.css">
+<script defer src="employment-data.js"></script>
+<script defer src="employment.js"></script>
+</head>
+<body class="hub-with-sidebar photo-page-employment">
+<nav class="portal-bar" aria-label="Hub navigation">
+  <div class="portal-bar-inner">
+    <a class="portal-home" href="index.html"><span class="portal-mark" aria-hidden="true">MN</span><strong>Resource &amp; Recovery Hub</strong></a>
+    <div class="portal-links">
+      <a href="index.html">Home</a>
+      <a href="resources.html">Housing &amp; Treatment</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="meetings.html">Recovery Meetings</a>
+      <a href="minnesota_sober_activities.html">Sober Activities</a>
+      <a href="second-chance.html" aria-current="page">Employment</a>
+    </div>
+  </div>
+</nav>
+
+<a class="skip" href="#results">Skip to results</a>
+<main class="sc-directory">
+<header class="hero"><div class="eyebrow">MINNESOTA · EMPLOYMENT &amp; REENTRY</div><h1>Second-Chance Employment<br><span>&amp; Vocational Resources</span></h1><p>Find your next opportunity. Explore employers, job leads, career training and support across Minnesota.</p><div class="hero-meta">Directory source review: December 15, 2026 · Statewide coverage</div><a class="workbook-link" href="Minnesota_Second_Chance_Employment_and_Vocational_Resource_Directory.xlsx" download>Download full Excel directory (.xlsx)</a></header>
+<section class="stats" id="stats" aria-label="Directory totals"></section>
+<div class="notice"><strong>Know before you apply.</strong> Hiring evidence is not a guarantee. Confirm conviction-specific eligibility, current vacancies, wages, transportation and treatment schedule fit directly with the employer. Listings are a snapshot, not a live job feed.</div>
+<nav class="tabs" id="tabs" aria-label="Directory sections"></nav>
+<section class="panel" id="directory-panel" aria-labelledby="section-title">
+<div class="panel-heading"><div><div class="eyebrow dark">EXPLORE THE DIRECTORY</div><h2 id="section-title">Employer directory</h2><p id="section-description"></p></div><button type="button" id="export" class="secondary">Export filtered CSV</button></div>
+<div class="filters" id="filters"><label class="search-label">Search<input type="search" id="search" placeholder="Employer, city, job title, keyword…"></label><div id="filter-fields" class="filter-fields"></div><button id="reset" type="button" class="secondary">Clear filters</button></div>
+<div class="results-bar"><span id="count" role="status" aria-live="polite"></span><label>Sort <select id="sort"><option value="original">Original order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+<div id="results" tabindex="-1" class="results"></div><div class="pager" id="pager"></div>
+</section>
+<section class="panel" id="tracker" hidden><div class="panel-heading"><div><div class="eyebrow dark">PERSONAL WORKSPACE</div><h2>Application tracker</h2><p>Track your own job search on this device.</p></div><button id="export-tracker" class="secondary" type="button">Export tracker CSV</button></div><div class="notice">Saved only in this browser, not on a server. Do not enter client names, health information, criminal history, or other confidential details. Avoid saving information on shared computers. Anyone using the same browser may see saved entries.</div><form id="tracker-form" class="tracker-form"><label>Employer<input name="employer" required maxlength="120"></label><label>Position<input name="position" required maxlength="120"></label><label>City<input name="city" maxlength="100"></label><label>Application date<input type="date" name="applied"></label><label>Status<select name="status"><option>Not started</option><option>Applied</option><option>Interview scheduled</option><option>Offer received</option><option>Hired</option><option>Declined</option><option>Withdrawn</option></select></label><label>Follow-up date<input type="date" name="followup"></label><button class="primary" type="submit">Add application</button></form><div id="tracker-list"></div><button id="clear-tracker" class="secondary danger" type="button">Clear all saved applications</button></section>
+<footer>Employment information is a starting point, not an eligibility determination. Review original sources and contact employers before applying.</footer>
+</main><noscript>This directory requires JavaScript to search and display records.</noscript>
+</body></html>
