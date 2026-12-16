@@ -15,9 +15,9 @@
   margin:-25px -25px 20px;object-fit:cover;object-position:center;
   background:#e1eae6;
 }
-.photo-page-home .portal-card:hover .portal-card-photo {filter:saturate(1.12)}
+.photo-page-home .portal-card:hover .portal-card-photo {filter:saturate(.9)}
 .photo-page-home .hub-scenes {background:#eff6f4;padding:30px 0}
-.photo-page-home .hub-scenes figure {min-height:180px;box-shadow:0 12px 24px rgba(10,52,55,.79)}
+.photo-page-home .hub-scenes figure {min-height:180px;box-shadow:0 12px 24px rgba(53,67,62,.12)}
 .photo-page-home .hub-scenes img {min-height:180px}
 
 .photo-page-resources .hero {
@@ -33,7 +33,7 @@
 .photo-page-meetings .hero-bg {opacity:.77}
 .photo-page-meetings .hero-panel {backdrop-filter:blur(10px)}
 .photo-page-meetings .mn-photo-band {background:#eff6f4}
-.photo-page-meetings .scene-grid figure {height:220px;box-shadow:0 12px 26px rgba(10,52,55,.79)}
+.photo-page-meetings .scene-grid figure {height:220px;box-shadow:0 12px 26px rgba(53,67,62,.12)}
 
 .photo-page-benefits header {min-height:400px}
 .photo-page-benefits .benefit-masthead-photo {object-position:center 45%}
@@ -41,7 +41,7 @@
   background:linear-gradient(90deg,rgba(13,40,57,.84) 0%,rgba(13,40,57,.7) 52%,rgba(13,40,57,.32) 100%);
 }
 .photo-page-benefits .benefits-scene-row {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:5px 0 30px}
-.photo-page-benefits .benefits-scene-row figure {height:190px;min-height:190px;box-shadow:0 12px 26px rgba(10,52,55,.70)}
+.photo-page-benefits .benefits-scene-row figure {height:190px;min-height:190px;box-shadow:0 12px 26px rgba(53,67,62,.12)}
 .photo-page-benefits .benefits-scene-row img {min-height:190px}
 .photo-page-benefits .benefits-scene-row p {grid-column:1/-1;font-size:.86rem;line-height:1.4}
 
@@ -52,7 +52,7 @@
   background:linear-gradient(90deg,rgba(14,42,36,.85) 0%,rgba(14,42,36,.63) 55%,rgba(14,42,36,.18) 100%);
 }
 .photo-page-activities header > .nav,.photo-page-activities header > .hero {position:relative;z-index:1}
-.photo-page-activities .feature {box-shadow:0 12px 26px rgba(10,52,55,.78)}
+.photo-page-activities .feature {box-shadow:0 12px 26px rgba(53,67,62,.12)}
 .photo-page-activities .feature-photo {height:190px}
 .photo-page-activities .card-photo {height:190px}
 

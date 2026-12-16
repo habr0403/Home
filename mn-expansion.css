@@ -4,20 +4,20 @@
 @media screen {
   .photo-page-home .hub-hero {
     min-height: 0;
-    background: #f7f3ed;
+    background: #f4f3ef;
   }
   .photo-page-home .hero-photo img,
-  .photo-page-home .dashboard-card img { filter: saturate(1.22) contrast(1.08); }
+  .photo-page-home .dashboard-card img { filter: saturate(.88) contrast(.96); }
 
   .photo-page-resources .hero {
     background:
-      linear-gradient(90deg, rgb(23 19 29 / 54%), rgb(23 19 29 / 18%)),
-      #17131d url("images/mn-scenes/saint-paul-river.webp") center 48% / cover no-repeat;
+      linear-gradient(90deg, rgb(53 67 62 / 54%), rgb(53 67 62 / 18%)),
+      #35433e url("images/mn-scenes/saint-paul-river.webp") center 48% / cover no-repeat;
   }
   .photo-page-meetings .hero {
     background:
-      linear-gradient(90deg, rgb(23 19 29 / 60%), rgb(23 19 29 / 15%)),
-      #17131d url("images/mn-scenes/aurora-north-shore.webp") center 48% / cover no-repeat;
+      linear-gradient(90deg, rgb(53 67 62 / 60%), rgb(53 67 62 / 15%)),
+      #35433e url("images/mn-scenes/aurora-north-shore.webp") center 48% / cover no-repeat;
   }
   .photo-page-employment .sc-directory .hero {
     min-height: 440px;
@@ -25,17 +25,17 @@
     flex-direction: column;
     justify-content: center;
     background:
-      linear-gradient(90deg, rgb(23 19 29 / 96%) 0%, rgb(23 19 29 / 77%) 52%, rgb(23 19 29 / 22%) 100%),
-      #17131d url("images/mn-scenes/downtown-gold.webp") center 45% / cover no-repeat;
-    border-inline-start: 6px solid #d9ff57;
+      linear-gradient(90deg, rgb(53 67 62 / 96%) 0%, rgb(53 67 62 / 77%) 52%, rgb(53 67 62 / 22%) 100%),
+      #35433e url("images/mn-scenes/downtown-gold.webp") center 45% / cover no-repeat;
+    border-inline-start: 6px solid #c7d8bd;
   }
   .photo-page-employment .sc-directory .hero > * { position: relative; z-index: 1; }
   .photo-page-benefits .benefit-masthead-photo,
-  .photo-page-activities .hero-photo { filter: saturate(1.2) contrast(1.08); }
+  .photo-page-activities .hero-photo { filter: saturate(.88) contrast(.96); }
 
   .mn-photo-story {
-    background: #17131d;
-    color: #f7f3ed;
+    background: #35433e;
+    color: #f4f3ef;
     padding: clamp(24px, 4vw, 48px) 0;
   }
   .mn-photo-story__inner {
@@ -52,25 +52,25 @@
   .mn-photo-story__heading h2 {
     max-width: 18ch;
     margin: 0;
-    color: #f7f3ed;
+    color: #f4f3ef;
     font-size: clamp(1.8rem, 4vw, 3.7rem);
     line-height: .98;
     letter-spacing: -.065em;
   }
   .mn-photo-story__eyebrow {
     margin: 0;
-    color: #d9ff57;
+    color: #c7d8bd;
     font-size: .72rem;
     font-weight: 850;
     letter-spacing: .16em;
     text-transform: uppercase;
   }
   .mn-photo-story__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .mn-photo-story figure { position: relative; min-height: 210px; margin: 0; overflow: hidden; background: #2b2334; }
+  .mn-photo-story figure { position: relative; min-height: 210px; margin: 0; overflow: hidden; background: #43534b; }
   .mn-photo-story figure:nth-child(2) { transform: translateY(12px); }
-  .mn-photo-story img { display: block; width: 100%; height: 100%; min-height: 210px; object-fit: cover; filter: saturate(1.18) contrast(1.08); transition: transform .24s ease; }
+  .mn-photo-story img { display: block; width: 100%; height: 100%; min-height: 210px; object-fit: cover; filter: saturate(.88) contrast(.96); transition: transform .24s ease; }
   .mn-photo-story figure:hover img { transform: scale(1.025); }
-  .mn-photo-story figcaption { position: absolute; inset: auto 0 0; padding: 11px 13px; background: linear-gradient(transparent, rgb(23 19 29 / 95%)); color: #fff; font-weight: 800; }
+  .mn-photo-story figcaption { position: absolute; inset: auto 0 0; padding: 11px 13px; background: linear-gradient(transparent, rgb(53 67 62 / 95%)); color: #fff; font-weight: 800; }
 
   .photo-page-home .mn-photo-story { margin-top: 2px; }
   .photo-page-resources .mn-photo-story { margin-top: clamp(8px, 1.4vw, 18px); }
@@ -82,13 +82,13 @@
 
   .photo-page-benefits .benefits-scene-row {
     padding: 16px;
-    background: #17131d;
-    color: #f7f3ed;
+    background: #35433e;
+    color: #f4f3ef;
     border-radius: 4px 18px 4px 4px;
   }
   .photo-page-benefits .benefits-scene-row figure { position: relative; overflow: hidden; margin: 0; }
-  .photo-page-benefits .benefits-scene-row figcaption { position: absolute; inset: auto 0 0; padding: 8px 10px; background: linear-gradient(transparent, rgb(23 19 29 / 94%)); color: #fff; font-weight: 800; }
-  .photo-page-benefits .benefits-scene-row p { color: #e4dae8; }
+  .photo-page-benefits .benefits-scene-row figcaption { position: absolute; inset: auto 0 0; padding: 8px 10px; background: linear-gradient(transparent, rgb(53 67 62 / 94%)); color: #fff; font-weight: 800; }
+  .photo-page-benefits .benefits-scene-row p { color: #e0e6dd; }
 
   .featured-doc-card {
     display: grid;
@@ -108,12 +108,12 @@
     justify-content: flex-end;
     padding: clamp(22px, 4vw, 38px);
     background:
-      linear-gradient(180deg, rgb(23 19 29 / 16%), rgb(23 19 29 / 94%)),
-      #17131d url("images/mn-scenes/saint-paul-river.webp") center / cover no-repeat;
+      linear-gradient(180deg, rgb(53 67 62 / 16%), rgb(53 67 62 / 94%)),
+      #35433e url("images/mn-scenes/saint-paul-river.webp") center / cover no-repeat;
     color: #fff;
   }
   .featured-doc-card__visual > span {
-    color: #d9ff57;
+    color: #c7d8bd;
     font-size: .72rem;
     font-weight: 900;
     letter-spacing: .15em;
@@ -124,19 +124,19 @@
     line-height: .82;
     letter-spacing: -.08em;
   }
-  .featured-doc-card__visual small { margin-top: 12px; color: #e5ddea; font-weight: 750; }
+  .featured-doc-card__visual small { margin-top: 12px; color: #e0e6dd; font-weight: 750; }
   .featured-doc-card__body { padding: clamp(22px, 4vw, 38px); }
   .tools-section .featured-doc-card__body .eyebrow { color: #35645a; }
   .tools-section .featured-doc-card h3 {
     margin: 7px 0 10px;
-    color: #17131d;
+    color: #35433e;
     font-size: clamp(1.8rem, 3.4vw, 3rem);
     line-height: 1;
     letter-spacing: -.055em;
   }
   .featured-doc-card__body > p { margin: 0; color: #52656b; }
   .featured-doc-card__facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
-  .featured-doc-card__facts span { padding: 6px 9px; border: 1px solid #d5c9da; background: #f4eff6; color: #463850; font-size: .74rem; font-weight: 800; }
+  .featured-doc-card__facts span { padding: 6px 9px; border: 1px solid #d4d9d2; background: #edf0eb; color: #63756a; font-size: .74rem; font-weight: 800; }
   .featured-doc-card__actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0; }
   .featured-doc-card__actions .button { min-height: 44px; }
   .featured-doc-card__warning { padding: 13px 15px; border-inline-start: 4px solid #b96b22; background: #fff5e8; color: #5c431f !important; font-size: .83rem; }
@@ -162,4 +162,18 @@
 @media print {
   .mn-photo-story, .next-journey { display: none !important; }
   .photo-page-employment .sc-directory .hero { min-height: 0; background: #fff !important; color: #111; }
+}
+
+@media screen {
+  .mn-photo-story { background: #e6ebe4; color: #35433e; }
+  .mn-photo-story__heading h2 { color: #35433e; font-weight: 720; letter-spacing: -.04em; }
+  .mn-photo-story__eyebrow { color: #496b55; }
+  .mn-photo-story__grid { gap: 12px; }
+  .mn-photo-story figure { border-radius: 12px; }
+  .mn-photo-story figure:nth-child(2) { transform: none; }
+  .photo-page-benefits .benefits-scene-row { background: #e6ebe4; color: #35433e; border-radius: 12px; }
+  .photo-page-benefits .benefits-scene-row figure { border-radius: 10px; }
+  .photo-page-benefits .benefits-scene-row p { color: #52645a; }
+  .featured-doc-card { border-color: #cbd6ca; border-radius: 14px; box-shadow: 0 6px 20px rgb(53 67 62 / 8%); }
+  .photo-page-employment .sc-directory .hero { border-inline-start-width: 3px; border-radius: 16px; }
 }

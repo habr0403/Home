@@ -1,14 +1,14 @@
 /* Shared typography, surfaces, navigation and keyboard affordances. */
 :root {
-  --hub-ink: #162d27;
-  --hub-muted: #394e43;
-  --hub-green: #205441;
-  --hub-lime: #d8f17c;
-  --hub-canvas: #f7f3ed;
-  --hub-band: #eee6f1;
+  --hub-ink: #35433e;
+  --hub-muted: #52645a;
+  --hub-green: #426553;
+  --hub-lime: #c7d8bd;
+  --hub-canvas: #f4f3ef;
+  --hub-band: #e8ece6;
   --hub-paper: #fff;
-  --hub-line: #d5c9da;
-  --hero-scrim: rgb(23 19 29 / 96%);
+  --hub-line: #d4d9d2;
+  --hero-scrim: rgb(53 67 62 / 91%);
 }
 
 @media screen {
@@ -25,8 +25,8 @@ body:not(.plain, .photo-page-home) h1 {
   text-wrap: balance;
 }
 [hidden] { display: none !important; }
-body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
-.portal-bar :focus-visible { outline-color: #dafa75; }
+body :focus-visible { outline: 3px solid #426553; outline-offset: 3px; }
+.portal-bar :focus-visible { outline-color: #c7d8bd; }
 
 .photo-page-resources .hero, .photo-page-meetings .hero { border-bottom: 1px solid var(--hub-line); }
 .photo-page-resources .hero-panel, .photo-page-meetings .hero-panel { border-radius: 4px 18px 4px 4px; }
@@ -43,7 +43,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   pointer-events: none;
 }
 .legacy-benefits header > :not(.benefit-masthead-photo) { position: relative; z-index: 1; }
-.portalbar { background: #234637; }
+.portalbar { background: #40564a; }
 .switcher .active { background: var(--hub-lime); color: var(--hub-ink); }
 .combined-portal { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
 .combined-portal .toolframe { min-height: 0; }
@@ -57,7 +57,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
 
 .activity-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .activity-actions button { min-height: 44px; }
-.activity-actions .activity-pick { background: #ece3f8; color: #342049; border-color: #bdabcf; }
+.activity-actions .activity-pick { background: #e7eae4; color: #3e5446; border-color: #c3cec5; }
 .activity-actions .activity-pick:disabled { opacity: .45; cursor: default; }
 
 @media screen {
@@ -88,7 +88,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   :is(.photo-page-resources, .photo-page-meetings) .hero-bg { display: none; }
   .combined-portal .portalbar {
     background: linear-gradient(rgb(12 33 26 / 82%), rgb(12 33 26 / 82%)),
-                #234637 url("images/duluth-large.jpg") center 50% / cover no-repeat;
+                #40564a url("images/duluth-large.jpg") center 50% / cover no-repeat;
   }
   .legacy-benefits header::after {
     content: "";
@@ -155,7 +155,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   border: 1px solid #76897e;
   border-radius: 9px;
   background: #fff;
-  color: #162d27;
+  color: #35433e;
   font: inherit;
 }
 .body-choice p { margin: 12px 0; }
@@ -166,7 +166,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   border: 1px solid #76897e;
   border-radius: 9px;
   background: #fff;
-  color: #162d27;
+  color: #35433e;
   font-weight: 750;
   cursor: pointer;
   list-style-position: inside;
@@ -176,10 +176,10 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
 
 @media screen {
   .hub-with-sidebar:not(.plain) :is(h2, h3) { letter-spacing: -.025em; }
-  .photo-page-resources { --section-accent: #15725d; }
-  .photo-page-benefits, .legacy-benefits { --section-accent: #935116; }
-  .photo-page-meetings { --section-accent: #285d9e; }
-  .photo-page-activities { --section-accent: #763d94; }
+  .photo-page-resources { --section-accent: #527564; }
+  .photo-page-benefits, .legacy-benefits { --section-accent: #856b4e; }
+  .photo-page-meetings { --section-accent: #526f79; }
+  .photo-page-activities { --section-accent: #796b7c; }
 
   :is(.photo-page-resources, .photo-page-meetings) .hero {
     margin: clamp(8px, 1.4vw, 18px) clamp(8px, 1.8vw, 22px) 0;
@@ -192,9 +192,9 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
     line-height: 1.02;
   }
   :is(.photo-page-resources, .photo-page-meetings) .hero-copy {
-    border-inline-start: 5px solid #d9ff57;
+    border-inline-start: 5px solid #c7d8bd;
   }
-  .photo-page-meetings .hero-copy { border-color: #9ee9ff; }
+  .photo-page-meetings .hero-copy { border-color: #c5d8dc; }
   .photo-page-resources .category-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -202,20 +202,20 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   .photo-page-meetings .finder-shell {
     border-top: 4px solid var(--section-accent);
   }
-  .photo-page-meetings .sidebar-card { background: #f3f8ff; }
+  .photo-page-meetings .sidebar-card { background: #eef2f3; }
 
   .photo-page-benefits:not(.plain) header::after { background: rgb(16 29 57 / 22%); }
   .photo-page-benefits:not(.plain) :is(#matcher, #documents),
   .legacy-benefits:not(.plain) :is(#matcher, #documents) {
     border-inline-start: 5px solid var(--section-accent);
-    background: #fff8e9;
+    background: #f5f0e7;
   }
   .photo-page-benefits:not(.plain) #programs .card { border-radius: 13px; }
-  .photo-page-activities header .hero { border-inline-start: 5px solid #f5bcff; }
+  .photo-page-activities header .hero { border-inline-start: 5px solid #d8cdd9; }
   .photo-page-activities .search-panel { border-top: 4px solid var(--section-accent); }
   .photo-page-activities :is(.hero-photo, .feature-photo, .card-photo),
   .photo-page-benefits .benefit-masthead-photo,
-  .photo-page-meetings .scene-grid img { filter: saturate(1.18) contrast(1.07); }
+  .photo-page-meetings .scene-grid img { filter: saturate(.88) contrast(.96); }
   .photo-page-activities .feature { overflow: hidden; }
   .photo-page-activities .feature-photo { object-fit: cover; }
 
@@ -227,8 +227,8 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
     border-bottom: 1px solid #dcc6a9;
   }
 
-  .combined-portal .portalbar { background-color: #17131d; }
-  .combined-portal .switcher .active { background: #d9ff57; color: #17131d; }
+  .combined-portal .portalbar { background-color: #35433e; }
+  .combined-portal .switcher .active { background: #c7d8bd; color: #35433e; }
   .combined-portal .toolframe { min-height: 0; }
 }
 @media print {
@@ -264,39 +264,39 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
 @media screen {
   :is(.photo-page-resources, .photo-page-meetings, .photo-page-benefits, .legacy-benefits,
       .photo-page-activities, .embedded-resources, .embedded-benefits):not(.plain) {
-    --dashboard-ink: #17131d;
-    --dashboard-line: #d5c9da;
-    --dashboard-accent: #d9ff57;
-    --ink: #21192a;
+    --dashboard-ink: #35433e;
+    --dashboard-line: #d4d9d2;
+    --dashboard-accent: #c7d8bd;
+    --ink: #35433e;
     --line: var(--dashboard-line);
     --radius: 7px;
     --radius-sm: 4px;
-    --shadow: 0 4px 12px rgb(23 19 29 / 9%);
-    --shadow-sm: 0 2px 6px rgb(23 19 29 / 8%);
-    background-color: #f7f3ed;
+    --shadow: 0 4px 12px rgb(53 67 62 / 9%);
+    --shadow-sm: 0 2px 6px rgb(53 67 62 / 8%);
+    background-color: #f4f3ef;
   }
-  :is(.photo-page-meetings) { --dashboard-accent: #9ee9ff; }
-  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) { --dashboard-accent: #ffc080; }
-  .photo-page-activities { --dashboard-accent: #f5bcff; }
+  :is(.photo-page-meetings) { --dashboard-accent: #c5d8dc; }
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) { --dashboard-accent: #e4d1b8; }
+  .photo-page-activities { --dashboard-accent: #d8cdd9; }
 
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header {
-    background: #17131d;
-    color: #faf5ff;
-    border-bottom: 1px solid #463850;
+    background: #35433e;
+    color: #f5f6f3;
+    border-bottom: 1px solid #63756a;
   }
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
   :is(.brand, .primary-nav a, .main-nav a, .header-action, .menu-button) {
-    color: #faf5ff;
+    color: #f5f6f3;
   }
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
   :is(.brand-mark, .header-action, .menu-button) {
-    background: #32273d;
-    border-color: #665474;
+    background: #44564c;
+    border-color: #73847a;
   }
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
-  :is(.primary-nav, .main-nav) a:hover { color: #17131d; background: #d9ff57; }
+  :is(.primary-nav, .main-nav) a:hover { color: #35433e; background: #c7d8bd; }
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header :focus-visible {
-    outline-color: #d9ff57;
+    outline-color: #c7d8bd;
   }
 
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
@@ -361,17 +361,17 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   .photo-page-activities > header { padding-block: 14px 40px; }
   .photo-page-activities header .hero h1 { font-size: clamp(2.1rem, 5.4vw, 5rem); }
   .photo-page-activities .feature-photo { height: clamp(100px, 13vw, 142px); }
-  .photo-page-activities .recovery-band { background: #271d32; }
-  .photo-page-activities .activity-pick { background: #f5bcff; color: #21192a; }
+  .photo-page-activities .recovery-band { background: #40534a; }
+  .photo-page-activities .activity-pick { background: #d8cdd9; color: #35433e; }
 
   :is(.photo-page-resources, .photo-page-meetings, .photo-page-benefits, .legacy-benefits,
       .photo-page-activities, .embedded-resources, .embedded-benefits):not(.plain) > footer {
-    background: #17131d;
-    color: #faf5ff;
+    background: #35433e;
+    color: #f5f6f3;
     padding-block: 20px;
   }
   .combined-portal .portalbar {
-    background-image: linear-gradient(110deg, #17131d, #39294a);
+    background-image: linear-gradient(110deg, #35433e, #4b5e53);
     padding: 8px 12px;
   }
   .combined-portal :is(.portalmark, .switcher button, .switcher a) { border-radius: 4px; }
@@ -382,7 +382,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
 
 @media screen and (max-width: 760px) {
   :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
-  :is(.primary-nav, .main-nav) { background: #17131d; }
+  :is(.primary-nav, .main-nav) { background: #35433e; }
 }
 
 
@@ -391,11 +391,11 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   gap: 8px;
   padding: 12px;
   margin: 12px;
-  border: 1px solid #665474;
-  border-top: 3px solid #d9ff57;
+  border: 1px solid #73847a;
+  border-top: 3px solid #c7d8bd;
   border-radius: 4px 13px 4px 4px;
-  background: #17131d;
-  color: #faf5ff;
+  background: #35433e;
+  color: #f5f6f3;
 }
 .directory-jump label { font-weight: 800; }
 .directory-jump :is(select, button) {
@@ -403,15 +403,15 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   width: 100%;
   min-height: 44px;
   padding: 6px 8px;
-  border: 1px solid #82708d;
+  border: 1px solid #89988e;
   border-radius: 4px;
-  background: #faf5ff;
-  color: #17131d;
+  background: #f5f6f3;
+  color: #35433e;
   font: inherit;
 }
-.directory-jump button { background: #d9ff57; font-weight: 750; cursor: pointer; }
-.directory-jump button:disabled { background: #d7d1df; cursor: default; }
-.directory-jump :focus-visible { outline-color: #d9ff57; }
+.directory-jump button { background: #c7d8bd; font-weight: 750; cursor: pointer; }
+.directory-jump button:disabled { background: #dce0db; cursor: default; }
+.directory-jump :focus-visible { outline-color: #c7d8bd; }
 [data-jump-id] { scroll-margin-top: .75rem; }
 
 @media screen and (min-width: 1200px) and (min-height: 500px) {
@@ -431,7 +431,7 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
 }
 
 
-.directory-page-tools { border-bottom: 1px solid #665474; padding-bottom: 8px; }
+.directory-page-tools { border-bottom: 1px solid #73847a; padding-bottom: 8px; }
 .directory-page-tools summary {
   cursor: pointer;
   font-weight: 800;
@@ -445,17 +445,97 @@ body :focus-visible { outline: 3px solid #205441; outline-offset: 3px; }
   gap: 6px;
   min-height: 44px;
   padding: 6px 8px;
-  border: 1px solid #665474;
+  border: 1px solid #73847a;
   border-radius: 4px;
-  background: #32273d;
-  color: #faf5ff;
+  background: #44564c;
+  color: #f5f6f3;
   font: inherit;
   text-align: start;
   text-decoration: none;
   cursor: pointer;
 }
-.directory-page-tools nav :is(a, button):hover { background: #d9ff57; color: #17131d; }
+.directory-page-tools nav :is(a, button):hover { background: #c7d8bd; color: #35433e; }
 
 @media screen and (min-width: 1200px) and (min-height: 500px) {
   .directory-jump { box-sizing: border-box; max-height: calc(100dvh - 5rem); overflow-y: auto; }
+}
+
+/* Consistent, low-saturation directory surfaces and understated controls. */
+@media screen {
+  body:not(.plain, .photo-page-home) h1 { font-weight: 730; letter-spacing: -.045em; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header {
+    background: #f5f6f3; color: #35433e; border-color: #d4d9d2;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.brand, .primary-nav a, .main-nav a, .header-action, .menu-button) { color: #35433e; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.brand-mark, .header-action, .menu-button) { background: #e3ebe0; border-color: #c6d2c4; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.primary-nav, .main-nav) a:hover { color: #365743; background: #e0e9de; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header :focus-visible { outline-color: #496b55; }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
+  :is(.hero-panel, .filter-panel, .finder-shell, .sidebar-card, .resource-card, .path-card,
+      .category-card, .pathway-card, .stat-card, .tool-panel, .tracker-table-wrap),
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain)
+  :is(.panel, .card, .hero-card, .quick),
+  .photo-page-activities :is(.feature, .card, .search-panel, .recovery-band) { border-radius: 12px; }
+  :is(.photo-page-resources, .embedded-resources) .button-primary,
+  .photo-page-meetings .btn-primary,
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) .btn-primary {
+    background: #486c56; color: white; border-color: #486c56; border-radius: 8px;
+  }
+  :is(.photo-page-resources, .embedded-resources) .button-primary:hover,
+  .photo-page-meetings .btn-primary:hover,
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) .btn-primary:hover {
+    background: #3b5c48; color: white;
+  }
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources)
+  :is(.button, .btn, .filter-grid select),
+  :is(.photo-page-benefits, .legacy-benefits, .embedded-benefits):not(.plain) :is(.btn, select),
+  .photo-page-activities :is(.reset, select) { border-radius: 8px; }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy { border-inline-start-width: 3px; border-radius: 14px; }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy .eyebrow { color: #dbe8d6; }
+  :is(.photo-page-resources, .photo-page-meetings, .photo-page-benefits, .legacy-benefits,
+      .photo-page-activities, .embedded-resources, .embedded-benefits):not(.plain) > footer {
+    background: #40534a; color: #f5f6f3;
+  }
+  .directory-jump { background: #e9ede7; color: #35433e; border: 1px solid #cbd6ca; border-radius: 10px; }
+  .directory-jump :is(select,button) { background: #f5f6f3; color: #35433e; border-color: #a8b6aa; border-radius: 7px; }
+  .directory-jump button { background: #d5e3d3; }
+  .directory-jump :focus-visible { outline-color: #496b55; }
+  .directory-page-tools { border-color: #cbd6ca; }
+  .directory-page-tools nav :is(a, button) { background: #f5f6f3; color: #40534a; border-color: #cbd6ca; border-radius: 7px; }
+  .directory-page-tools nav :is(a, button):hover { background: #d5e3d3; color: #304e3c; }
+}
+@media screen and (max-width:760px) {
+  :is(.photo-page-resources, .photo-page-meetings, .embedded-resources) .site-header
+  :is(.primary-nav, .main-nav) { background: #f5f6f3; }
+}
+@media screen { .portal-bar :focus-visible { outline-color: #496b55; } }
+
+@media screen {
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy,
+  .photo-page-benefits:not(.plain) header .hero > div,
+  .photo-page-activities header .hero {
+    background: rgb(244 246 240 / 96%);
+    color: #35433e;
+    border-inline-start: 3px solid #a2b49e;
+    border-radius: 14px;
+  }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy :is(h1,p,.trust-row),
+  .photo-page-benefits:not(.plain) header .hero > div p,
+  .photo-page-activities header .hero :is(p,.hero-note) { color: #40534a; }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy .eyebrow,
+  .photo-page-activities header .hero .eyebrow { color: #496b55; }
+  :is(.photo-page-resources, .photo-page-meetings) .hero-copy :focus-visible { outline-color: #496b55; }
+  .photo-page-benefits:not(.plain) header .hero > div .badge {
+    background: #e4ebe0; border-color: #c8d5c5; color: #40534a;
+  }
+  .photo-page-benefits:not(.plain), .legacy-benefits:not(.plain), .embedded-benefits:not(.plain) {
+    --navy: #405b50; --blue: #496b55; --teal: #527764; --sky: #e5ece5;
+    --green: #4e745b; --gold: #ba9867; --line: #d4d9d2;
+  }
+  .photo-page-activities .recovery-band { background: #e4ebe3; color: #35433e; }
+  .photo-page-activities .recovery-band :is(.kicker,p) { color: #52645a; }
+  .photo-page-activities .recovery-point { background: #f5f6f3; border-color: #cbd6ca; }
 }

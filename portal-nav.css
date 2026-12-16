@@ -1,13 +1,13 @@
 .portal-bar {
-  --rail-bg: #17131d;
-  --rail-ink: #faf5ff;
-  --rail-accent: #d9ff57;
+  --rail-bg: #35433e;
+  --rail-ink: #f5f6f3;
+  --rail-accent: #c7d8bd;
   position: relative;
   z-index: 120;
   box-sizing: border-box;
   background: var(--rail-bg);
   color: var(--rail-ink);
-  border-bottom: 1px solid #463850;
+  border-bottom: 1px solid #63756a;
   font: 600 .875rem/1.25 system-ui, sans-serif;
 }
 
@@ -35,7 +35,7 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: #5d4a69 transparent;
+  scrollbar-color: #77877c transparent;
 }
 .portal-links a {
   display: flex;
@@ -49,9 +49,9 @@
   border-radius: 2px;
   white-space: nowrap;
 }
-.portal-links a:hover, .portal-links a:focus-visible { background: #32273d; }
+.portal-links a:hover, .portal-links a:focus-visible { background: #44564c; }
 .portal-links a[aria-current] {
-  background: #39294a;
+  background: #4b5e53;
   color: var(--rail-accent);
   box-shadow: inset 0 -3px var(--rail-accent);
   font-weight: 750;
@@ -89,3 +89,19 @@
   .portal-bar { display: none !important; }
 }
 
+
+/* Quiet, light navigation; retain a clearly identifiable current page. */
+@media screen {
+  .portal-bar {
+    --rail-bg: #f5f6f3;
+    --rail-ink: #35433e;
+    --rail-accent: #496b55;
+    border-bottom-color: #d5dcd4;
+  }
+  .portal-mark { background: #dce7d9; color: #3c5c48; border-radius: 9px; }
+  .portal-links { gap: 4px; scrollbar-color: #a9b7ac transparent; }
+  .portal-links a { border-radius: 7px; }
+  .portal-links a:hover, .portal-links a:focus-visible { background: #e8ede6; }
+  .portal-links a[aria-current] { background: #e0e9de; color: #365743; box-shadow: inset 0 -2px #79917c; }
+  .portal-bar :focus-visible { outline-color: #496b55; }
+}

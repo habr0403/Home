@@ -1,11 +1,11 @@
 :root {
-  --ink: #102a2b;
-  --ink-soft: #4b6161;
-  --forest: #0f3d3e;
-  --forest-2: #176566;
-  --mint: #dff4ea;
-  --mint-2: #effaf5;
-  --gold: #f2b95f;
+  --ink: #35433e;
+  --ink-soft: #53675e;
+  --forest: #405b50;
+  --forest-2: #4b7161;
+  --mint: #e2ebe4;
+  --mint-2: #f0f4ef;
+  --gold: #ceb084;
   --gold-soft: #fff3d9;
   --sky: #dceef4;
   --rose: #f7e5df;
@@ -160,7 +160,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .first-card h3:not(:first-child) { margin-top: 26px; }
 .check-list { list-style: none; padding: 0; margin: 0; }
 .check-list li { position: relative; padding-left: 26px; margin: 11px 0; color: #d8ece6; font-size: .88rem; }
-.check-list li::before { content: '✓'; position: absolute; left: 0; color: #f3c979; font-weight: 900; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; color: #d7bd92; font-weight: 900; }
 .safety-box { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 16px; margin-top: 24px; }
 .safety-box p { color: #d8ece6; margin: 6px 0 0; font-size: .84rem; }
 
@@ -171,7 +171,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .site-footer { background: #0b292a; color: #d7e9e4; padding: 50px 0; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr .7fr .7fr; gap: 36px; }
-.footer-brand .brand-mark { background: #dff4ea; color: var(--forest); }
+.footer-brand .brand-mark { background: #e2ebe4; color: var(--forest); }
 .footer-brand small { color: #a7c7be; }
 .footer-grid p { color: #a7c7be; font-size: .83rem; max-width: 450px; }
 .footer-grid > div:not(:first-child) { display: flex; flex-direction: column; gap: 8px; }
