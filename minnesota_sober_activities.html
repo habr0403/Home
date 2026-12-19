@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Find alcohol-free things to do and recovery community connections across Minnesota. Explore outdoor adventures, arts, family activities and more.">
-<title>Sober Activities | MN Resource &amp; Recovery Hub</title>
+<title>Minnesota Sober Living Guide | Find Your Next Adventure</title>
 <link rel="stylesheet" href="portal-nav.css?v=20261216-sage">
 <style>
 :root{
@@ -128,9 +128,8 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
   <link rel="stylesheet" href="hub-theme.css?v=20261216-sage">
   <link rel="stylesheet" href="mn-expansion.css?v=20261216-sage">
   <link rel="stylesheet" href="page-sections.css?v=20261216-sage">
-  <script defer src="page-sections.js?v=20261219-directory"></script>
+  <script defer src="page-sections.js"></script>
   <link rel="stylesheet" href="navigation-contrast.css?v=20261219-vivid">
-  <link rel="stylesheet" href="directory-layout.css?v=20261219-directory-v2">
 </head>
 <body class="hub-with-sidebar photo-page-activities">
 <nav class="portal-bar" aria-label="Hub navigation">
@@ -147,13 +146,14 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
     </div>
   </div>
 </nav>
-
+<div class="topbar">A Minnesota guide to living well in recovery</div>
 <header>
- 
+ <img class="hero-photo" src="images/mn-scenes/state-fair-night.webp" alt="Minnesota State Fair midway glowing at night" fetchpriority="high">
  
   <div class="hero">
-  <h1>Sober Activities &amp; Community Resources</h1>
-  <p>Search local activities by location, cost, interests and audience. Plan supportive, substance-free ways to spend time and connect with others.</p>
+  <div class="eyebrow">Fresh air. New places. Real connection.</div>
+  <h1>Your next chapter<br>is out there.</h1>
+  <p>Discover ways to have fun, try something new and connect with your community—without alcohol or drugs. Explore destinations and recovery resources across Minnesota.</p>
   <div class="hero-note"><span></span> 100 activity ideas and community resources • Across Minnesota</div>
  </div>
 </header>
@@ -171,11 +171,11 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
   </aside>
  <section class="search-panel" aria-label="Search and filter activities">
   <div class="search-row">
-   <div class="field"><label for="q">Search activities</label><input id="q" type="search" placeholder="Search hiking, museums, Duluth, art…"></div>
-   <div class="field"><label for="region">Region</label><select id="region"><option value="">All Minnesota</option></select></div>
+   <div class="field"><label for="q">What sounds good?</label><input id="q" type="search" placeholder="Search hiking, museums, Duluth, art…"></div>
+   <div class="field"><label for="region">Where?</label><select id="region"><option value="">All Minnesota</option></select></div>
    <div class="field"><label for="category">Activity type</label><select id="category"><option value="">All activities</option></select></div>
    <div class="field"><label for="cost">Budget</label><select id="cost"><option value="">Any budget</option></select></div>
-   <div class="field"><label for="audience">Audience</label><select id="audience"><option value="">Everyone</option><option>Adults</option><option>Families</option><option>Children</option><option>Teens</option></select></div>
+   <div class="field"><label for="audience">Who is it for?</label><select id="audience"><option value="">Everyone</option><option>Adults</option><option>Families</option><option>Children</option><option>Teens</option></select></div>
   </div>
   <div class="quickrow">
    <button class="zero-toggle" id="zero">✦ I have $0 to spend</button>
@@ -183,32 +183,32 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
  </section>
 
  <section id="explore">
-  <div class="section-head"><div><h2>Browse by activity type</h2><p class="section-sub">Select an activity type to filter the directory.</p></div></div>
+  <div class="section-head"><div><div class="kicker">Find your kind of fun</div><h2>Explore by experience</h2><p class="section-sub">A good day can be a quiet trail, a new skill, a laugh with friends or a place you have never been.</p></div></div>
   <details class="body-disclosure">
    <summary>Browse activity ideas</summary>
    <div class="feature-grid">
-   <article class="feature"><div class="feature-icon">🌲</div><h3>Get outside</h3><p>Waterfalls, state parks, lakes, trails and fresh-air adventures.</p><a href="#directory" data-jump="Outdoors">Explore outdoor activities</a></article>
-   <article class="feature"><div class="feature-icon">🎨</div><h3>Make and discover</h3><p>Museums, creative classes, local history and live experiences.</p><a href="#directory" data-jump="Arts & culture">Explore arts and culture</a></article>
-   <article class="feature"><div class="feature-icon">🤝</div><h3>Find connection</h3><p>Peer support, recovery organizations and community activities.</p><a href="#directory" data-jump="Recovery community">Explore recovery resources</a></article>
+   <article class="feature"><div class="feature-icon">🌲</div><img class="feature-photo" src="images/mn-scenes/gooseberry-falls.webp" alt="Water cascading over rock ledges at a Minnesota state park" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><h3>Get outside</h3><p>Waterfalls, state parks, lakes, trails and fresh-air adventures.</p><a href="#directory" data-jump="Outdoors">Explore outdoor activities</a></article>
+   <article class="feature"><div class="feature-icon">🎨</div><img class="feature-photo" src="images/mn-scenes/allianz-field.webp" alt="Allianz Field illuminated blue at dusk" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><h3>Make and discover</h3><p>Museums, creative classes, local history and live experiences.</p><a href="#directory" data-jump="Arts & culture">Explore arts and culture</a></article>
+   <article class="feature"><div class="feature-icon">🤝</div><img class="feature-photo" src="images/mn-scenes/forest-stairs.webp" alt="Wooden trail steps winding through a Minnesota forest" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><h3>Find connection</h3><p>Peer support, recovery organizations and community activities.</p><a href="#directory" data-jump="Recovery community">Explore recovery resources</a></article>
    </div>
   </details>
  </section>
 
- <section id="recovery" style="margin-top:16px">
+ <section id="recovery" style="margin-top:42px">
   <div class="recovery-band">
-   <div><h2>Recovery community</h2><p>Explore organizations that focus specifically on recovery support and community. Contact each organization to confirm current locations, eligibility, meeting times and public events before visiting.</p></div>
+   <div><div class="kicker">You don't have to do it alone</div><h2>Connection is part of recovery.</h2><p>Explore organizations that focus specifically on recovery support and community. Contact each organization to confirm current locations, eligibility, meeting times and public events before visiting.</p></div>
    <div class="recovery-points"><div class="recovery-point">Peer support & coaching</div><div class="recovery-point">Sober social connection</div><div class="recovery-point">Family & community support</div><div class="recovery-point">Volunteer opportunities</div></div>
   </div>
  </section>
 
  <section id="directory" class="directory-head">
-  <div class="section-head"><div><h2>Activity directory</h2><p class="section-sub">Browse the full collection or narrow it down to what fits your budget, location and interests.</p></div><a class="small-link" href="minnesota_sober_activities.csv" download>Download all listings ↓</a></div>
+  <div class="section-head"><div><div class="kicker">The directory</div><h2>Find something to do</h2><p class="section-sub">Browse the full collection or narrow it down to what fits your budget, location and interests.</p></div><a class="small-link" href="minnesota_sober_activities.csv" download>Download all listings ↓</a></div>
   <div class="results-meta"><div><strong id="count" role="status">100 listings</strong> <span>to explore</span></div><div class="activity-actions"><button class="reset activity-pick" type="button" id="pick">Surprise me <span aria-hidden="true">✦</span></button><button class="reset" type="button" id="reset">Reset filters ↺</button></div></div>
   <div class="cards" id="results" aria-live="polite"></div>
  </section>
  <div class="note"><strong>A thoughtful note about recovery:</strong> Many attractions listed here are general public places where you can enjoy alcohol-free activities. That does not mean the venue is alcohol-free or specifically designed for people in recovery. Listings identified as “Recovery community” are explicitly recovery-oriented organizations. Check the setting and event details to decide what feels supportive for your recovery.</div>
 </main>
-<footer><div class="footer-inner"><div><strong>MINNESOTA SOBER LIVING GUIDE</strong><small>Website created by Brandon Halloran</small></div><div><p>Always confirm current hours, admission, parking, accessibility and event schedules.</p><p><a href="minnesota_sober_activities.csv" download>Download the directory (CSV)</a></p></div><details class="photo-credits"><summary>Photo credits and licenses</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Duluth,_MN_-_Aerial_Lift_Bridge_and_harbor,_aerial,_August_2024.jpg" target="_blank" rel="noopener noreferrer">Duluth, MN - Aerial Lift Bridge and harbor, aerial, August 2024.jpg</a> — Bspor.88; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minn-State-Fair.jpg" target="_blank" rel="noopener noreferrer">Minn-State-Fair.jpg</a> — j. lindsay; <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minneapolis_on_Mississippi_River.jpg" target="_blank" rel="noopener noreferrer">Minneapolis on Mississippi River.jpg</a> — Jdkoenig; <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minnehaha_Falls,_Minneapolis.jpg" target="_blank" rel="noopener noreferrer">Minnehaha Falls, Minneapolis.jpg</a> — Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  None
+<footer><div class="footer-inner"><div><strong>MINNESOTA SOBER LIVING GUIDE</strong><p>More connection. More experiences. More life.</p><small>Website created by Brandon Halloran</small></div><div><p>Always confirm current hours, admission, parking, accessibility and event schedules.</p><p><a href="minnesota_sober_activities.csv" download>Download the directory (CSV)</a></p></div><details class="photo-credits"><summary>Photo credits and licenses</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Duluth,_MN_-_Aerial_Lift_Bridge_and_harbor,_aerial,_August_2024.jpg" target="_blank" rel="noopener noreferrer">Duluth, MN - Aerial Lift Bridge and harbor, aerial, August 2024.jpg</a> — Bspor.88; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minn-State-Fair.jpg" target="_blank" rel="noopener noreferrer">Minn-State-Fair.jpg</a> — j. lindsay; <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minneapolis_on_Mississippi_River.jpg" target="_blank" rel="noopener noreferrer">Minneapolis on Mississippi River.jpg</a> — Jdkoenig; <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minnehaha_Falls,_Minneapolis.jpg" target="_blank" rel="noopener noreferrer">Minnehaha Falls, Minneapolis.jpg</a> — Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  None
 Mikael Häggström, M.D.; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li></ul><p>Images are scaled for responsive web display; crops can vary by layout. Source photos are otherwise unretouched.</p></details></div></footer>
 <script src="activity-data.js"></script>
 <script src="directory-jump.js"></script>
@@ -251,7 +251,7 @@ function render(){
   const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.address);
   const card=document.createElement('article');card.className='card';card.dataset.kind=x.category;
   card.dataset.jumpId = jumpIds.get(x);
-  card.innerHTML=`<div class="card-top"><span class="cost-pill ${freeCost(x.cost)?"cost-free":""}">${escapeHTML(x.cost)}</span></div>
+  card.innerHTML=`<div class="card-top">${(()=>{const [key,label]=photoFor(x);return `<img class="card-photo" src="images/${key}.jpg" alt="Representative Minnesota scene: ${escapeHTML(label)}. This image illustrates the region and does not depict ${escapeHTML(x.venue)}." loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">`;})()}<span class="photo-tag">Minnesota scene · representative photo</span><span class="cost-pill">${escapeHTML(x.cost)}</span></div>
    <div class="card-body"><div class="card-labels"><span class="label">${escapeHTML(x.region)}</span><span class="label">${escapeHTML(x.category)}</span>${recovery?'<span class="label recovery">Recovery-focused</span>':''}</div>
    <div class="activity">${escapeHTML(x.activity)}</div><h3 tabindex="-1">${escapeHTML(x.venue)}</h3><p class="card-desc">${escapeHTML(x.description)}</p>
    <div class="address"><strong>${escapeHTML(x.city)}</strong><br>${escapeHTML(x.address)}</div>

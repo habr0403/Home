@@ -8,14 +8,14 @@
   }).find(name => document.body.classList.contains('photo-page-' + name));
   const sections = {
     home: [['globalSearchForm','Search the hub'], ['dashboard-heading','Explore resources'],
-      ['verify-heading','Verify information']],
+      ['home-scenes-heading','Across Minnesota'], ['verify-heading','Verify information']],
     resources: [['category-heading','Choose a category'], ['directory','Find resources'],
       ['guided-start','Where to start'], ['tools','Housing directory PDF'], ['tracker','My tracker']],
     benefits: [['benefit-search','Search by need'], ['matcher','Benefit matcher'],
       ['programs','Browse programs'], ['documents','Document checklist'], ['roadmap','Application roadmap'], ['faq','Common questions']],
     meetings: [['approaches','Meeting types','.intro-section'], ['directory','Find a meeting'],
       ['pathways','Compare pathways'], ['first-meeting','First meeting guide'], ['sources','Official sources']],
-    activities: [['activity-search','Search & filters','.search-panel'], ['explore','Browse by activity type'],
+    activities: [['activity-search','Search & filters','.search-panel'], ['explore','Explore by experience'],
       ['recovery','Recovery community'], ['directory','All activities']],
     employment: [['stats','Directory totals']],
     next: [['tool-deck-heading','Choose a tool']]

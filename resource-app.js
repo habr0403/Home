@@ -343,6 +343,7 @@
     const tags = [...new Set((r.tags || []).filter(nonempty))].slice(0, 4);
     const contactAvailable = r.phone || r.email || validUrl(r.website);
     return `<article class="resource-card" data-resource-id="${r.id}" data-jump-id="${r.id}">
+      ${photoHTML(r.type, "listing-photo")}
       <div class="resource-topline">
         <span class="type-badge type-${r.type}">${TYPE_INFO[r.type]?.icon || '•'} ${escapeHTML(TYPE_INFO[r.type]?.short || r.typeLabel)}</span>
         <button class="icon-button ${track.favorite ? 'saved' : ''}" type="button" data-favorite="${r.id}" aria-label="${track.favorite ? 'Remove from' : 'Add to'} favorites" title="Save to tracker">${track.favorite ? '♥' : '♡'}</button>
