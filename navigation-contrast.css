@@ -1,0 +1,148 @@
+/* Stronger link and tab contrast without changing the site's muted sage palette. */
+@media screen {
+  :root {
+    --nav-ink: #263f32;
+    --nav-fill: #496657;
+    --nav-hover: #385447;
+    --nav-selected: #293f34;
+    --nav-soft: #d1ded1;
+    --nav-soft-hover: #becfbe;
+    --nav-border: #879d8b;
+    --nav-light: #f7faf5;
+  }
+
+  /* Main page navigation */
+  .portal-bar { --rail-ink: var(--nav-ink); border-bottom-color: #a8baaa; }
+  .portal-bar .portal-mark { background: var(--nav-fill); color: var(--nav-light); }
+  .portal-bar .portal-links a {
+    background: var(--nav-fill);
+    color: var(--nav-light);
+    font-weight: 680;
+  }
+  .portal-bar .portal-links a:hover,
+  .portal-bar .portal-links a:focus-visible {
+    background: var(--nav-hover);
+    color: var(--nav-light);
+  }
+  .portal-bar .portal-links a[aria-current] {
+    background: var(--nav-selected);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: inset 0 -3px #c7d8bd;
+  }
+  .portal-bar .portal-links a:focus-visible { outline: 2px solid #e3eedc; outline-offset: -3px; }
+
+  /* Page-section sidebar, including its compact/mobile menu. */
+  .section-rail .rail-title,
+  .section-rail .rail-toggle { color: var(--nav-ink); }
+  .section-rail nav a,
+  .section-rail .rail-actions :is(a,button:not(:disabled)),
+  .directory-page-tools nav :is(a,button:not(:disabled)) {
+    background: var(--nav-soft);
+    color: var(--nav-ink);
+    border: 1px solid var(--nav-border);
+    font-weight: 680;
+  }
+  .section-rail nav a:hover,
+  .section-rail .rail-actions :is(a,button:not(:disabled)):hover,
+  .directory-page-tools nav :is(a,button:not(:disabled)):hover {
+    background: var(--nav-soft-hover);
+    color: var(--nav-ink);
+  }
+  .section-rail nav a[aria-current] {
+    background: var(--nav-selected);
+    color: #fff;
+    border-color: var(--nav-selected);
+    box-shadow: inset 3px 0 #c7d8bd;
+  }
+  .section-rail .rail-actions button:last-child:not(:disabled) {
+    background: var(--nav-fill);
+    border-color: var(--nav-fill);
+    color: #fff;
+  }
+  .section-rail .rail-actions button:last-child:not(:disabled):hover {
+    background: var(--nav-hover);
+    color: #fff;
+  }
+  .section-rail nav a[aria-current]:focus-visible,
+  .section-rail .rail-actions button:last-child:not(:disabled):focus-visible {
+    outline: 2px solid #e3eedc;
+    outline-offset: -3px;
+  }
+
+  /* Directory tabs and tool switches. */
+  .tool-tabs button,
+  .sc-directory .tabs .tab,
+  .tool-switcher a,
+  .view-toggle button {
+    background: var(--nav-soft);
+    color: var(--nav-ink);
+    border: 1px solid var(--nav-border);
+  }
+  .tool-tabs button:hover,
+  .sc-directory .tabs .tab:hover,
+  .tool-switcher a:hover,
+  .view-toggle button:hover {
+    background: var(--nav-soft-hover);
+    color: var(--nav-ink);
+  }
+  .tool-tabs button[aria-selected="true"],
+  .sc-directory .tabs .tab[aria-pressed="true"],
+  .tool-switcher a[aria-current],
+  .view-toggle button.active,
+  .view-toggle button[aria-pressed="true"] {
+    background: var(--nav-selected);
+    color: #fff;
+    border-color: var(--nav-selected);
+    box-shadow: inset 0 -3px #c7d8bd;
+  }
+  .tool-tabs button:focus-visible { outline: 2px solid #e3eedc; outline-offset: -3px; }
+
+  /* More visible dashboard destination links and card arrows. */
+  .photo-page-home .dashboard-card { border-color: #a8bbaa; }
+  .photo-page-home .dashboard-card-copy strong { color: var(--nav-ink); font-weight: 800; }
+  .photo-page-home .dashboard-arrow { background: var(--nav-fill); color: #fff; }
+  .photo-page-home .dashboard-card:hover { border-color: var(--nav-fill); }
+  .photo-page-home .dashboard-card:hover .dashboard-arrow { background: var(--nav-selected); }
+
+  /* Primary action links: deep sage against the surrounding light surfaces. */
+  body.hub-with-sidebar:not(.plain) :is(.button-primary, .btn-primary, .btn-green),
+  .photo-page-home :is(.global-search button, #moreResults),
+  .photo-page-next .next-hero .primary,
+  .sc-directory :is(.primary,.workbook-link),
+  .sc-directory .actions a:first-child {
+    background: var(--nav-selected);
+    border-color: var(--nav-selected);
+    color: #fff;
+  }
+  body.hub-with-sidebar:not(.plain) :is(.button-primary, .btn-primary, .btn-green):hover,
+  .photo-page-home :is(.global-search button, #moreResults):hover,
+  .photo-page-next .next-hero .primary:hover,
+  .sc-directory :is(.primary,.workbook-link):hover,
+  .sc-directory .actions a:first-child:hover {
+    background: var(--nav-hover);
+    border-color: var(--nav-hover);
+    color: #fff;
+  }
+
+  /* Secondary and inline links remain distinct from surrounding body text. */
+  body.hub-with-sidebar:not(.plain) :is(.button-light,.button-ghost,.btn-outline,.btn-ghost),
+  .sc-directory .actions a:not(:first-child) {
+    background: var(--nav-soft);
+    border-color: var(--nav-border);
+    color: var(--nav-ink);
+  }
+  body.hub-with-sidebar:not(.plain) :is(.button-light,.button-ghost,.btn-outline,.btn-ghost):hover,
+  .sc-directory .actions a:not(:first-child):hover {
+    background: var(--nav-soft-hover);
+    color: var(--nav-ink);
+  }
+  body.hub-with-sidebar:not(.plain) :is(.text-button,.path-card button,.search-result a,.small-link),
+  .photo-page-activities .card-footer a,
+  .photo-page-next .card a:not(.primary,.secondary),
+  .sc-directory .actions a:not(:first-child) {
+    color: var(--nav-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
