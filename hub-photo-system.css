@@ -1,0 +1,243 @@
+/* Shared photo-forward, high-contrast visual system. Loaded after page styles.
+   Keep the original content, photos, actions and accessible plain/print modes. */
+@media screen {
+  :root {
+    --site-navy: #102638;
+    --site-rail: #1e4058;
+    --site-teal: #00576d;
+    --site-teal-hover: #003e50;
+    --site-gold: #ffca4b;
+    --site-paper: #f2f6fa;
+    --site-text: #132c40;
+    --site-muted: #40566a;
+    --site-line: #8199ab;
+    --site-pale: #e2edf6;
+  }
+  body.hub-with-sidebar:not(.plain) {
+    --hc-night: var(--site-navy);
+    --hc-night-2: var(--site-rail);
+    --hc-gold: var(--site-gold);
+    --hc-ink: var(--site-text);
+    --hc-muted: var(--site-muted);
+    --hc-bg: var(--site-paper);
+    --hc-band: var(--site-pale);
+    --hc-line: var(--site-line);
+    --hc-accent: var(--site-teal);
+    --hc-accent-hover: var(--site-teal-hover);
+    --hc-soft: #deeff4;
+    --section-accent: var(--site-teal);
+    --gold: var(--site-gold);
+    --cream: var(--site-paper);
+    --bg: var(--site-paper);
+    background: var(--site-paper);
+    color: var(--site-text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body.hub-with-sidebar:not(.plain) img { filter: none; opacity: 1; }
+  /* Keep the same palette for every action. Category badges retain distinct colors. */
+  body.hub-with-sidebar:not(.plain) :is(.button-primary,.btn-primary,.btn-green,.hero-search button,.details-btn,.sc-directory .primary,.sc-directory .workbook-link,.sc-directory .actions a:first-child,.next-content .primary) {
+    background: var(--site-teal);
+    color: #fff;
+    border: 1px solid var(--site-teal);
+    font-weight: 750;
+  }
+  body.hub-with-sidebar:not(.plain) :is(.button-primary,.btn-primary,.btn-green,.hero-search button,.details-btn,.sc-directory .primary,.sc-directory .workbook-link,.sc-directory .actions a:first-child,.next-content .primary):hover {
+    background: var(--site-teal-hover); color: #fff; border-color: var(--site-teal-hover);
+  }
+  body.hub-with-sidebar:not(.plain) :is(.btn,.button,.primary,.secondary,.workbook-link,.actions a,.view-toggle button,.tool-tabs button,.save,.tab,.reset,.body-disclosure summary) { min-height: 44px; }
+  body.hub-with-sidebar:not(.plain) :is(.filter-grid,.search-row,.filter-fields,.question,.next-content,.body-choice) :is(input:not([type=checkbox]),select,textarea) {
+    min-height: 44px; background-color: white; color: var(--site-text); border-color: var(--site-line);
+  }
+  body.hub-with-sidebar:not(.plain) :is(.filter-grid,.search-row,.filter-fields,.question,.next-content,.body-choice) label { color: var(--site-text); }
+  body.hub-with-sidebar:not(.plain) :is(.card-footer a,.small-link,.text-button,.search-result a,.sc-directory summary,.hero-card li a) {
+    color: var(--site-teal-hover); text-decoration: underline; text-underline-offset: 3px; font-weight: 750;
+  }
+  body.hub-with-sidebar:not(.plain) :is(.search-row,.filter-grid,.global-search) input::placeholder { color: var(--site-muted); opacity: 1; }
+  body.hub-with-sidebar:not(.plain) :is(.section-title,.section-heading,.section-head) h2 { color: var(--site-text); }
+  body.hub-with-sidebar:not(.plain) :is(.section-title,.section-heading,.section-head) :is(p,.section-sub) { color: var(--site-muted); }
+  body.hub-with-sidebar:not(.plain) :is(.section-heading,.section-head) :is(.kicker,.eyebrow) { color: var(--site-teal); }
+  body.hub-with-sidebar:not(.plain) :is(.tool-panel,.finder-shell,.search-panel,.sc-directory .panel,.next-content) {
+    border-top: 4px solid var(--site-teal);
+  }
+  body.hub-with-sidebar:not(.plain) :is(.resource-card,.category-card,.path-card,.pathway-card,.card,.feature,.sc-directory .record) {
+    border-color: var(--site-line);
+    color: var(--site-text);
+    background-color: #fff;
+  }
+  body.hub-with-sidebar:not(.plain) :is(.hero,.hero-layout,.next-hero) :focus-visible { outline: 3px solid var(--site-gold); outline-offset: 3px; }
+  body.hub-with-sidebar:not(.plain) :is(main,header) :is(input,select,textarea):focus-visible { outline: 3px solid var(--site-teal); outline-offset: 2px; }
+  .portal-bar .portal-links a { border-radius: 7px; }
+  .portal-bar .portal-links a:hover { background: var(--site-teal); }
+  .portal-bar .portal-links a[aria-current] { background: var(--site-gold); color: var(--site-navy); }
+  .section-rail .rail-toggle { color: var(--site-gold); }
+  .section-rail .rail-actions .hub-gallery-button,
+  .section-rail .rail-actions .hub-gallery-button:last-child:not(:disabled) {
+    background: var(--site-rail); color: white; border: 1px solid #82a1b7; box-shadow: none; font-weight: 750;
+  }
+  .section-rail .rail-actions .hub-gallery-button:hover,
+  .section-rail .rail-actions .hub-gallery-button:last-child:not(:disabled):hover {
+    background: var(--site-teal); color: white; border-color: #b9dce8;
+  }
+
+  /* Photo-led but compact headers: reserve space for actual navigation and search. */
+  .photo-page-home .hero-layout { border-radius: 12px; }
+  .photo-page-home .hub-hero h1 { font-size: clamp(2.25rem,4.6cqi,4rem); }
+  .photo-page-home .dashboard-card { border-radius: 10px; align-content: start; }
+  .photo-page-home .dashboard-card-copy { padding-top: 12px; }
+  .photo-page-home .dashboard-card-copy strong { font-size: 1.12rem; }
+  .photo-page-home .dashboard-card img { height: 148px; }
+  .photo-page-home .dashboard-card { grid-template-rows: 148px 1fr; }
+  .photo-page-home .dashboard-arrow { top: 158px; }
+  .photo-page-home .global-search { color-scheme: light; }
+  .photo-page-home .global-search button { background: var(--site-gold); color: var(--site-navy); }
+  .photo-page-home .global-search button:hover { background: #ffe08d; color: var(--site-navy); }
+  :is(.photo-page-resources,.photo-page-meetings) .hero-grid { align-items: center; }
+  :is(.photo-page-resources,.photo-page-meetings) .hero-copy {
+    background: rgb(16 38 56 / 95%);
+    border-color: var(--site-gold);
+    border-radius: 12px;
+  }
+  :is(.photo-page-resources,.photo-page-meetings) .hero h1 { font-size: clamp(1.95rem,2.9vw,3.15rem); }
+  .photo-page-resources .hero { background: linear-gradient(90deg,#10263838,#10263805),url("images/mn-scenes/saint-paul-river.webp") center 48% / cover no-repeat; }
+  .photo-page-meetings .hero { background: linear-gradient(90deg,#10263838,#10263805),url("images/mn-scenes/aurora-north-shore.webp") center 48% / cover no-repeat; }
+  .photo-page-resources .resource-card { padding: 16px; }
+  .photo-page-resources .resource-card .listing-photo {
+    width: calc(100% + 32px); max-width: none; margin: -16px -16px 12px; height: clamp(128px,14vw,180px);
+  }
+  .photo-page-resources .tools-section .section-heading :is(h2,.eyebrow) { color: var(--site-gold); }
+  .photo-page-resources .tools-section .section-heading p { color: #e4eef5; }
+
+  .photo-page-benefits:not(.plain) > header, .photo-page-activities > header {
+    min-height: 0;
+    padding: clamp(16px,2.2vw,28px) clamp(12px,2.2vw,24px) 32px;
+  }
+  .photo-page-benefits:not(.plain) header::after, .photo-page-activities header::after { background: rgb(16 38 56 / 8%); }
+  .photo-page-benefits:not(.plain) header .hero { padding-top: 0; gap: 14px; }
+  .photo-page-benefits:not(.plain) header .hero h1 { font-size: clamp(1.85rem,3.2vw,3.2rem); }
+  .photo-page-benefits:not(.plain) header .hero > div {
+    background: rgb(16 38 56 / 95%); border: 1px solid var(--site-gold); border-left-width: 4px;
+  }
+  .photo-page-benefits:not(.plain) header .hero > div p { margin: 10px 0; font-size: 1rem; }
+  .photo-page-benefits:not(.plain) .hero-card { border-left: 4px solid var(--site-gold); }
+  .photo-page-benefits:not(.plain) main { margin-top: 0; }
+  .photo-page-benefits:not(.plain) .benefits-scene-row { margin-top: 12px; padding: 10px; gap: 10px; }
+  .photo-page-benefits:not(.plain) .benefits-scene-row :is(figure,img) { height: 148px; min-height: 148px; }
+  .photo-page-benefits:not(.plain) .card-head { background: var(--site-pale); color: var(--site-text); }
+  .photo-page-benefits:not(.plain) .card .category { color: var(--site-teal-hover); }
+  .photo-page-benefits:not(.plain) .card-actions .btn { min-height: 44px; }
+  .photo-page-benefits:not(.plain) .benefit-program-photo { object-fit: cover; }
+  .photo-page-benefits:not(.plain) .card:has(.benefit-program-photo) {
+    grid-template-rows: 148px auto;
+  }
+  .photo-page-benefits:not(.plain) .card:has(.benefit-program-photo) .benefit-program-photo { height: 148px; }
+  .photo-page-benefits:not(.plain) .save.saved { background: #e2f2e9; border-color: #146143; color: #115036; }
+  .photo-page-activities header .hero {
+    background: rgb(16 38 56 / 95%); border-color: var(--site-gold);
+    padding: 20px; margin: 0; max-width: min(680px,85%);
+  }
+  body.photo-page-activities > header .hero h1 { color: #fff; font-size: clamp(2.1rem,4.6vw,4.25rem); margin: 8px 0 12px; }
+  .photo-page-activities header .hero .hero-note { margin-top: 16px; }
+  .photo-page-activities main { margin-top: 12px; }
+  .photo-page-activities .card-photo { height: clamp(130px,15vw,180px); }
+  .photo-page-activities .zero-toggle { border: 2px solid var(--site-teal); background: #e2f1f7; color: var(--site-teal-hover); min-height: 44px; }
+  .photo-page-activities .zero-toggle.active { border-color: #a16700; background: var(--site-gold); color: var(--site-navy); }
+  .photo-page-activities .recovery-band :is(.kicker,p) { color: var(--site-text); }
+
+  .photo-page-employment .sc-directory {
+    --ink: var(--site-text); --muted: var(--site-muted); --line: var(--site-line); --bg: var(--site-paper);
+  }
+  .photo-page-employment .sc-directory .hero {
+    min-height: 320px; padding: clamp(18px,3vw,36px);
+    border-inline-start: 4px solid var(--site-gold);
+    background: linear-gradient(90deg,#102638f7 0%,#102638db 45%,#10263835 100%),url("images/mn-scenes/downtown-gold.webp") center 45% / cover no-repeat;
+  }
+  .photo-page-employment .sc-directory .hero h1 { font-size: clamp(2rem,3.8vw,3.2rem); color: white; }
+  .photo-page-employment .sc-directory .hero :is(h1 span,.eyebrow) { color: var(--site-gold); }
+  .photo-page-employment .sc-directory .hero :is(p,.hero-meta) { color: white; }
+  .photo-page-employment .sc-directory .hero .workbook-link { color: var(--site-navy); background: var(--site-gold); border-color: var(--site-gold); }
+  .photo-page-employment .sc-directory .hero .workbook-link:hover { color: var(--site-navy); background: #ffdf87; }
+  .photo-page-employment .sc-directory .stat strong { color: var(--site-teal); }
+  .photo-page-employment .mn-photo-story--compact { padding: 14px 0; }
+  .photo-page-employment .mn-photo-story--compact h2 { font-size: clamp(1.4rem,2.5vw,2rem); max-width: none; }
+  .photo-page-employment .mn-photo-story--compact :is(figure,img) { min-height: 140px; height: 140px; }
+  .photo-page-next .next-hero { min-height: 320px; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); border-radius: 12px; }
+  .photo-page-next .next-hero__copy { padding: clamp(20px,3.4vw,42px); }
+  .photo-page-next .next-hero h1 { max-width: 16ch; font-size: clamp(2.4rem,4.7vw,4.2rem); }
+  .photo-page-next .next-hero__image { min-height: 260px; }
+  .photo-page-next .next-tool-deck { margin-top: 22px; }
+  .photo-page-next .next-tool-deck__heading h2 { font-size: clamp(1.6rem,2.8vw,2.2rem); }
+  .photo-page-next .next-journey { margin: 14px 0 24px; }
+  .photo-page-next .next-journey :is(figure,img) { min-height: 138px; height: 138px; }
+  .photo-page-next .notice { background: var(--site-navy); border-color: var(--site-gold); color: white; }
+  .photo-page-next .notice a { color: var(--site-gold); text-decoration: underline; }
+  .photo-page-next .next-footer a { color: var(--site-teal-hover); }
+  .photo-page-next .tool-switcher a[aria-current] { box-shadow: inset 0 -3px #b57a06; }
+
+  .mn-photo-story__heading { grid-template-columns: minmax(0,1fr); gap: 5px; align-items: start; }
+  .mn-photo-story__heading h2 { max-width: none; font-size: clamp(1.45rem,2.7vw,2.25rem); }
+  :is(.mn-photo-story,.next-journey,.benefits-scene-row,.scene-grid) figure { border-radius: 10px; overflow: hidden; }
+  :is(.mn-photo-story,.next-journey,.benefits-scene-row,.scene-grid) figcaption {
+    color: #fff; background: linear-gradient(transparent,#102638f5); font-weight: 750;
+  }
+
+  /* The original combined portal is retained with its two working embedded tools. */
+  .combined-portal .portalbar {
+    background: linear-gradient(90deg,#102638ed,#102638ba),url("images/mn-scenes/saint-paul-river.webp") center / cover no-repeat;
+    color: white;
+  }
+  .combined-portal .portalmark, .combined-portal .switcher button.active { background: var(--site-gold); color: var(--site-navy); }
+  .combined-portal .toolframe { min-height: 0; }
+  .combined-portal .switcher :is(button,a):not(.active) { background: var(--site-rail); color: #fff; border-color: #82a1b7; }
+  .combined-portal .switcher :is(button,a):not(.active):hover { background: var(--site-teal); color: #fff; }
+  :is(.embedded-benefits,.embedded-resources):not(.plain) { --hub-ink: var(--site-text); --hub-green: var(--site-teal); --hub-canvas: var(--site-paper); --ink: var(--site-text); --line: var(--site-line); background: var(--site-paper); }
+  .embedded-resources:not(.plain) .hero { background: linear-gradient(90deg,#102638f5,#102638db 55%,#10263830),url("images/mn-scenes/saint-paul-river.webp") center / cover no-repeat; }
+  .embedded-resources:not(.plain) .hero-copy :is(h1,p,.trust-row) { color: #fff; }
+  .embedded-resources:not(.plain) .hero-copy .eyebrow { color: var(--site-gold); }
+  .embedded-benefits:not(.plain) > header { background: linear-gradient(90deg,#102638fa,#102638d5 58%,#10263835),url("images/mn-scenes/first-bank-view.webp") center / cover no-repeat; }
+  :is(.embedded-benefits,.embedded-resources):not(.plain) :is(.btn-primary,.button-primary) { background: var(--site-teal); color: #fff; border-color: var(--site-teal); }
+
+  /* Open the complete photo collection on demand, not on every initial page load. */
+  .hub-photo-dialog {
+    box-sizing: border-box; position: fixed; inset: 0; margin: auto; padding: 0;
+    width: min(1050px,calc(100% - 24px)); max-height: calc(100dvh - 28px); overflow: auto;
+    border: 2px solid var(--site-gold); border-radius: 14px; background: var(--site-navy); color: #fff;
+    box-shadow: 0 18px 60px #0008; font: 16px/1.5 system-ui,sans-serif; z-index: 500;
+  }
+  .hub-photo-dialog:not([open]) { display: none; }
+  .hub-photo-dialog::backdrop { background: rgb(6 18 28 / 80%); }
+  .hub-photo-header {
+    position: sticky; top: 0; z-index: 1; background: var(--site-navy); color: #fff;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px;
+    border-bottom: 1px solid #63849b;
+  }
+  .hub-photo-header h2 { font: 800 clamp(1.3rem,3vw,1.8rem)/1.15 system-ui,sans-serif; margin: 0 0 5px; color: white; }
+  .hub-photo-header p { margin: 0; font-size: .86rem; color: #e5eef6; }
+  .hub-photo-dialog button.hub-photo-close {
+    flex: 0 0 auto; min-height: 44px; padding: 8px 12px; border: 1px solid var(--site-gold); border-radius: 7px;
+    background: var(--site-gold); color: var(--site-navy); font: 750 .9rem/1.2 system-ui,sans-serif; cursor: pointer;
+  }
+  .hub-photo-dialog button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+  .hub-photo-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,220px),1fr)); gap: 12px; padding: 14px; }
+  .hub-photo-grid img { display: block; width: 100%; height: clamp(150px,19vw,205px); object-fit: contain; background: #061721; border-radius: 7px; border: 1px solid #486779; }
+}
+
+@media screen and (max-width: 959px) {
+  .portal-bar .portal-links { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); overflow: visible; gap: 4px; }
+  .portal-bar .portal-links a { min-width: 0; padding: 5px 4px; white-space: normal; font-size: .78rem; min-height: 44px; overflow-wrap: anywhere; }
+  .portal-bar .portal-links a:last-child { grid-column: span 2; }
+  .photo-page-next .next-hero { grid-template-columns: minmax(0,1fr); }
+  .photo-page-next .next-hero__image { min-height: 190px; max-height: 260px; }
+}
+@media screen and (max-width: 560px) {
+  .portal-bar .portal-links a { font-size: .7rem; }
+  .photo-page-activities header .hero { max-width: 100%; }
+  .photo-page-benefits:not(.plain) .benefits-scene-row :is(figure,img) { height: 138px; min-height: 138px; }
+  .photo-page-benefits:not(.plain) .benefit-program-photo { height: 148px; }
+  .photo-page-home .dashboard-card { grid-template-rows: 138px 1fr; }
+  .photo-page-home .dashboard-card img { height: 138px; }
+  .photo-page-home .dashboard-arrow { top: 148px; }
+  .hub-photo-header { padding: 12px; }
+  .hub-photo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 8px; }
+  .hub-photo-grid img { height: 120px; }
+}
+@media print { .hub-photo-dialog,.hub-gallery-button { display: none !important; } }

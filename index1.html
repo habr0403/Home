@@ -44,9 +44,15 @@
   </style>
   <link rel="stylesheet" href="portal-nav.css?v=20261216-sage">
   <link rel="stylesheet" href="hub-theme.css?v=20261216-sage">
+  <link rel="stylesheet" href="site-photography.css?v=20261216-sage">
+  <link rel="stylesheet" href="mn-expansion.css?v=20261216-sage">
+  <link rel="stylesheet" href="page-sections.css?v=20261216-sage">
+  <script defer src="page-sections.js?v=20261219-photo-system-v1"></script>
   <link rel="stylesheet" href="navigation-contrast.css?v=20261219-vivid">
+  <link rel="stylesheet" href="hub-photo-system.css?v=20261219-photo-system-v1">
+  <script defer src="hub-photo-gallery.js?v=20261219-photo-system-v1"></script>
 </head>
-<body class="hub-with-sidebar legacy-benefits">
+<body class="hub-with-sidebar legacy-benefits photo-page-benefits">
 <nav class="portal-bar" aria-label="Hub navigation">
   <div class="portal-bar-inner">
     <a class="portal-home" href="index.html"><span class="portal-mark" aria-hidden="true">MN</span><strong>Resource &amp; Recovery Hub</strong></a>
@@ -57,7 +63,7 @@
       <a href="meetings.html">Recovery Meetings</a>
       <a href="minnesota_sober_activities.html">Sober Activities</a>
       <a href="second-chance.html">Employment</a>
-      <a href="next-chapter.html">Find My Resources &amp; Tools</a>
+      <a href="next-chapter.html">Next Chapter Tools</a>
     </div>
   </div>
 </nav>
@@ -74,7 +80,7 @@
     </div>
     <aside class="hero-card" aria-label="How to use this website">
       <h2>Start here</h2>
-      <ol><li>Use the benefit matcher.</li><li>Open programs that fit your needs.</li><li>Check off documents you have.</li><li>Apply only through official websites.</li></ol>
+      <ol><li><a href="#matcher">Use the benefit matcher.</a></li><li><a href="#programs">Open programs that fit your needs.</a></li><li><a href="#documents">Check off documents you have.</a></li><li>Apply only through official websites.</li></ol>
     </aside>
   </div>
 </header>
@@ -93,11 +99,17 @@
     </details>
   </aside>
 <div class="wrap">
+  <div class="benefits-scene-row" aria-label="Representative Minnesota scenes">
+    <figure><img src="images/mn-scenes/morning-lake.webp" alt="Sunlit Minnesota lake with mist over the water" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>A steadier morning</figcaption></figure>
+    <figure><img src="images/mn-scenes/misty-lake-sunrise.webp" alt="Tree-covered islands reflected in a misty lake at sunrise" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Room to breathe</figcaption></figure>
+    <figure><img src="images/mn-scenes/lift-bridge.webp" alt="Historic lift bridge crossing a Minnesota river" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Connecting to support</figcaption></figure>
+    <p>Photos show Minnesota places for context; they are not images of individual programs or offices.</p>
+  </div>
   <section class="panel notice emergency">
     <strong>Need help today?</strong> If you do not have food, shelter, medicine, safety, or transportation right now, call 2-1-1 or contact your county or Tribal Nation human services office. This website does not decide eligibility and is not an emergency service.
   </section>
 
-  <section class="panel">
+  <section class="panel" id="benefit-search">
     <div class="section-title"><div><h2>What do you need help with?</h2><p>Search by need, program name, or keyword.</p></div></div>
     <div class="search-row"><input id="search" type="search" placeholder="Try: food, rent, disability, child care, health insurance..." aria-label="Search benefit programs"><button class="btn btn-primary" onclick="runSearch()">Search benefits</button></div>
   </section>
@@ -142,7 +154,7 @@
     <div class="doc-grid" id="docGrid"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="roadmap">
     <div class="section-title"><div><h2>Application roadmap</h2><p>Four steps that reduce delays.</p></div></div>
     <div class="steps">
       <div class="step"><div class="step-num">1</div><h3>Apply</h3><p>Use MNbenefits for food, cash, emergency help, child care and Housing Support. Health coverage may use a separate application.</p></div>
@@ -156,7 +168,7 @@
     <strong>Protect yourself from scams:</strong> Government agencies do not charge a fee just to submit a standard public-benefit application. Do not share passwords, EBT PINs, verification codes, or banking credentials with strangers. Check that a website ends in <strong>.gov</strong> or belongs to a verified agency.
   </section>
 
-  <section class="panel">
+  <section class="panel" id="faq">
     <div class="section-title"><div><h2>Frequently asked questions</h2></div></div>
     <div class="accordion">
       <details><summary>Can I apply while in residential or outpatient treatment?</summary><p>Often, yes. Eligibility depends on the specific program, household arrangement, income, and other rules. Ask your county worker how treatment placement affects household and shelter information.</p></details>

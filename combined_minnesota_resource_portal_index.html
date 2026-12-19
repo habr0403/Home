@@ -92,6 +92,9 @@ body{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
 </style>
   <link rel="stylesheet" href="portal-nav.css">
   <link rel="stylesheet" href="hub-theme.css">
+  <link rel="stylesheet" href="navigation-contrast.css?v=20261219-vivid">
+  <link rel="stylesheet" href="hub-photo-system.css?v=20261219-photo-system-v1">
+  <script defer src="hub-photo-gallery.js?v=20261219-photo-system-v1"></script>
 </head>
 <body class="hub-with-sidebar combined-portal">
 <nav class="portal-bar" aria-label="Hub navigation">
@@ -104,6 +107,7 @@ body{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
       <a href="meetings.html">Recovery Meetings</a>
       <a href="minnesota_sober_activities.html">Sober Activities</a>
       <a href="second-chance.html">Employment</a>
+      <a href="next-chapter.html">Next Chapter Tools</a>
     </div>
   </div>
 </nav>
@@ -126,7 +130,7 @@ function openTool(which){
   const housing=which==='housing';
   const layoutClass=housing?'embedded-resources':'embedded-benefits';
   frame.srcdoc=(housing?HOUSING:BENEFITS)
-    .replace('</head>','<link rel="stylesheet" href="hub-theme.css"><script src="directory-jump.js"><\/script></head>')
+    .replace('</head>','<link rel="stylesheet" href="hub-theme.css"><link rel="stylesheet" href="hub-photo-system.css?v=20261219-photo-system-v1"><script src="directory-jump.js"><\/script></head>')
     .replace('<body>','<body class="'+layoutClass+'">');
   frame.title=housing?'Minnesota Housing and Recovery Resource Navigator':'Minnesota Benefits Navigator';
   hBtn.classList.toggle('active',housing); bBtn.classList.toggle('active',!housing);
