@@ -241,3 +241,27 @@
   .hub-photo-grid img { height: 120px; }
 }
 @media print { .hub-photo-dialog,.hub-gallery-button { display: none !important; } }
+
+/* Final visual verification: protect text contrast on dark photo surfaces. */
+@media screen {
+  body.photo-page-next:not(.plain) .next-hero .eyebrow { color: var(--site-gold); }
+  .photo-page-activities > .topbar { background: var(--site-navy); color: var(--site-gold); }
+  body.photo-page-employment:not(.plain) .sc-directory .hero .workbook-link { background: var(--site-gold); border-color: var(--site-gold); color: var(--site-navy); }
+  body.photo-page-employment:not(.plain) .sc-directory .hero .workbook-link:hover { background: #ffe08d; color: var(--site-navy); }
+  body:is(.embedded-benefits,.embedded-resources) .directory-jump {
+    background: var(--site-navy); color: white; border: 1px solid #64859d;
+  }
+  body:is(.embedded-benefits,.embedded-resources) .directory-page-tools { border-color: #64859d; }
+  body:is(.embedded-benefits,.embedded-resources) .directory-jump nav :is(a,button) {
+    background: var(--site-rail); color: white; border: 1px solid #82a1b7;
+  }
+  body:is(.embedded-benefits,.embedded-resources) .directory-jump nav :is(a,button):hover { background: var(--site-teal); color: white; }
+  body:is(.embedded-benefits,.embedded-resources) .directory-jump select { background: white; color: var(--site-text); border-color: #82a1b7; }
+  body:is(.embedded-benefits,.embedded-resources) .directory-jump > button:not(:disabled) { background: var(--site-gold); color: var(--site-navy); }
+  body:is(.embedded-benefits,.embedded-resources) .directory-jump > button:disabled { background: #c2d0dc; color: var(--site-muted); }
+  body.embedded-resources:not(.plain) .hero h1 { font-size: clamp(2rem,3.6vw,3.3rem); line-height: 1.08; }
+  body.embedded-resources:not(.plain) .hero { padding-block: 28px; }
+  body.embedded-benefits:not(.plain) header .hero h1 { color: white; font-size: clamp(2rem,3.5vw,3.3rem); }
+  body.embedded-benefits:not(.plain) header .hero > div p { color: white; }
+  body.embedded-benefits:not(.plain) header .hero > div .badge { background: var(--site-gold); color: var(--site-navy); border-color: var(--site-gold); }
+}
