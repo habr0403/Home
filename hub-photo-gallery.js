@@ -196,12 +196,82 @@
     if (opener?.getClientRects().length) opener.focus();
     else document.querySelector('.rail-toggle')?.focus();
   });
+  // Always render every old and new image directly in the page, without requiring a modal.
+  const originalPhotos = photos.filter(photo => !photo.path.startsWith('images/mn-programs/'));
+  const newPhotos = photos.filter(photo => photo.path.startsWith('images/mn-programs/'));
+  const collection = document.createElement('section');
+  collection.className = 'hub-photo-collection';
+  collection.id = 'minnesota-photo-collection';
+  collection.setAttribute('aria-labelledby', 'minnesota-photo-title');
+  const collectionHeading = document.createElement('div');
+  collectionHeading.className = 'hub-photo-collection-heading';
+  const headingText = document.createElement('div');
+  const heading = document.createElement('h2');
+  heading.id = 'minnesota-photo-title';
+  heading.tabIndex = -1;
+  heading.textContent = 'Minnesota image collection';
+  const summary = document.createElement('p');
+  summary.textContent = 'All original site photos and new Minnesota-inspired images. Select any picture to view it at full size.';
+  headingText.append(heading, summary);
+  const viewerButton = document.createElement('button');
+  viewerButton.type = 'button';
+  viewerButton.className = 'hub-photo-viewer-button';
+  viewerButton.textContent = 'Open gallery viewer';
+  viewerButton.setAttribute('aria-haspopup', 'dialog');
+  viewerButton.addEventListener('click', open);
+  collectionHeading.append(headingText, viewerButton);
+  collection.append(collectionHeading);
+
+  function appendPhotoGroup(title, items) {
+    const section = document.createElement('section');
+    section.className = 'hub-photo-collection-group';
+    const groupTitle = document.createElement('h3');
+    groupTitle.textContent = title + ' (' + items.length + ')';
+    const grid = document.createElement('div');
+    grid.className = 'hub-photo-collection-grid';
+    for (const photo of items) {
+      const figure = document.createElement('figure');
+      const link = document.createElement('a');
+      link.href = photo.path;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'View full-size image: ' + photo.alt);
+      const img = document.createElement('img');
+      img.src = photo.path;
+      img.alt = photo.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const caption = document.createElement('figcaption');
+      caption.textContent = photo.alt.replace(/^Illustration inspired by /, '').replace(/^Illustrative /, '');
+      link.append(img);
+      figure.append(link, caption);
+      grid.append(figure);
+    }
+    section.append(groupTitle, grid);
+    collection.append(section);
+  }
+
+  appendPhotoGroup('Original Minnesota photos', originalPhotos);
+  appendPhotoGroup('New Minnesota-inspired images', newPhotos);
+  const disclosure = document.createElement('p');
+  disclosure.className = 'hub-photo-collection-note';
+  disclosure.textContent = 'New images are original illustrations; neither collection identifies specific treatment providers, clients or meeting locations.';
+  collection.append(disclosure);
+  const homeAnchor = document.querySelector('.photo-page-home .mn-photo-story--home');
+  const footer = document.querySelector('.hub-footer, .site-footer, .senior-footer, .next-footer, main > footer, body > footer');
+  if (homeAnchor) homeAnchor.after(collection);
+  else if (footer) footer.before(collection);
+  else (document.querySelector('main') || document.body).append(collection);
+
+  // The sidebar button navigates to the visible collection instead of hiding it behind a dialog.
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'hub-gallery-button';
-  button.textContent = 'View image gallery';
-  button.setAttribute('aria-haspopup','dialog');
-  button.addEventListener('click',open);
+  button.textContent = 'View all Minnesota images';
+  button.addEventListener('click', () => {
+    collection.scrollIntoView({block:'start'});
+    heading.focus({preventScroll:true});
+  });
   const rail = document.querySelector('.section-rail #rail-body');
   if (rail) {
     let actions = rail.querySelector('.rail-actions');
