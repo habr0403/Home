@@ -37,7 +37,7 @@
       q: item[fields[0]]
     }))
   );
-  const data = [...window.PORTAL_SEARCH_DATA, ...activities, ...employment].map(item => ({
+  const data = [...window.PORTAL_SEARCH_DATA, ...(window.SENIOR_RECOVERY_SEARCH || []), ...activities, ...employment].map(item => ({
     ...item,
     haystack: [item.name, item.summary, item.meta, item.kind, item.keywords].join(' ').toLowerCase()
   }));

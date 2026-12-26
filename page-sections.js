@@ -4,7 +4,7 @@
   const bar = find('.portal-bar');
   const desktop = matchMedia('(min-width: 1150px) and (min-height: 500px)');
   const page = Object.keys({
-    home:1, resources:1, benefits:1, meetings:1, activities:1, employment:1, next:1
+    home:1, resources:1, benefits:1, meetings:1, activities:1, employment:1, next:1, senior:1
   }).find(name => document.body.classList.contains('photo-page-' + name));
   const sections = {
     home: [['globalSearchForm','Search the hub'], ['dashboard-heading','Explore resources'],
@@ -18,7 +18,8 @@
     activities: [['activity-search','Search & filters','.search-panel'], ['explore','Explore by experience'],
       ['recovery','Recovery community'], ['directory','All activities']],
     employment: [['stats','Directory totals']],
-    next: [['tool-deck-heading','Choose a tool']]
+    next: [['tool-deck-heading','Choose a tool']],
+    senior: [['senior-start','Choose a starting point'], ['senior-directory','Resource directory'], ['senior-funding','Paying for housing & care'], ['senior-planning','Plan the transition'], ['senior-checklist','Placement checklist']]
   };
   if (!bar || !page) return;
   const old = find('.directory-jump');
