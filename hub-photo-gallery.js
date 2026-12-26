@@ -1,6 +1,17 @@
 /* Shared photo collection: one copy of every distinct photo supplied with the site. */
 (() => {
   const photos = [
+  {"path":"images/mn-programs/home.jpg","alt":"Illustration inspired by Minneapolis and Stone Arch Bridge at sunrise"},
+  {"path":"images/mn-programs/housing.jpg","alt":"Illustrative Minnesota bungalow and accessible porch"},
+  {"path":"images/mn-programs/senior.jpg","alt":"Illustration of older adults on an accessible Minnesota lakeside walking trail"},
+  {"path":"images/mn-programs/benefits.jpg","alt":"Illustration inspired by the Minnesota State Capitol in Saint Paul"},
+  {"path":"images/mn-programs/meetings.jpg","alt":"Illustrative Minnesota community conversation room"},
+  {"path":"images/mn-programs/activities.jpg","alt":"Illustration inspired by Minnehaha Falls"},
+  {"path":"images/mn-programs/employment.jpg","alt":"Illustrative Minnesota vocational training workshop"},
+  {"path":"images/mn-programs/next.jpg","alt":"Illustration inspired by Twin Cities public transit"},
+  {"path":"images/mn-programs/food.jpg","alt":"Illustrative Minnesota food shelf and fresh produce"},
+  {"path":"images/mn-programs/arts.jpg","alt":"Illustrative Minnesota community pottery studio"},
+  {"path":"images/mn-programs/family.jpg","alt":"Illustration inspired by Como Park Conservatory"},
   {
     "path": "images/mn-scenes/allianz-field.webp",
     "alt": "Allianz Field at dusk"
@@ -157,7 +168,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'hub-photo-dialog';
   dialog.setAttribute('aria-labelledby','hub-photo-heading');
-  dialog.innerHTML = '<div class="hub-photo-header"><div><h2 id="hub-photo-heading">Minnesota photo gallery</h2><p>Representative scenery from the hub. These photos do not identify individual providers or meeting locations.</p></div><button type="button" class="hub-photo-close" aria-label="Close photo gallery">Close ×</button></div><div class="hub-photo-grid"></div>';
+  dialog.innerHTML = '<div class="hub-photo-header"><div><h2 id="hub-photo-heading">Minnesota image gallery</h2><p>Original Minnesota-inspired illustrations and representative scenery. These images do not show specific providers, clients or meeting locations.</p></div><button type="button" class="hub-photo-close" aria-label="Close photo gallery">Close ×</button></div><div class="hub-photo-grid"></div>';
   document.body.append(dialog);
   const gallery = dialog.querySelector('.hub-photo-grid');
   const close = dialog.querySelector('.hub-photo-close');
@@ -188,7 +199,7 @@
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'hub-gallery-button';
-  button.textContent = 'View all site photos';
+  button.textContent = 'View image gallery';
   button.setAttribute('aria-haspopup','dialog');
   button.addEventListener('click',open);
   const rail = document.querySelector('.section-rail #rail-body');

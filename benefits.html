@@ -75,8 +75,8 @@
   <link rel="stylesheet" href="page-sections.css?v=20261216-sage">
   <script defer src="page-sections.js?v=20261226"></script>
   <link rel="stylesheet" href="navigation-contrast.css?v=20261219-vivid">
-  <link rel="stylesheet" href="hub-photo-system.css?v=20261219-welcoming-v1">
-  <script defer src="hub-photo-gallery.js?v=20261219-photo-system-v1"></script>
+  <link rel="stylesheet" href="hub-photo-system.css?v=20261226-program-photos-v1">
+  <script defer src="hub-photo-gallery.js?v=20261226-program-photos-v1"></script>
 </head>
 <body class="hub-with-sidebar photo-page-benefits">
 <nav class="portal-bar" aria-label="Hub navigation">
@@ -97,7 +97,7 @@
 
 <a class="skip" href="#main">Skip to main content</a>
 <header>
-  <img class="benefit-masthead-photo" src="images/mn-scenes/first-bank-view.webp" alt="Downtown Minnesota buildings glowing after sunset" fetchpriority="high" onerror="this.onerror=null;this.style.display='none'">
+  <img class="benefit-masthead-photo" src="images/mn-programs/benefits.jpg" alt="Illustration inspired by the Minnesota State Capitol in Saint Paul" fetchpriority="high" onerror="this.onerror=null;this.style.display='none'">
   
   
   <div class="hero">
@@ -138,10 +138,10 @@
     <div class="search-row"><input id="search" type="search" placeholder="Try: food, rent, disability, child care, health insurance..." aria-label="Search benefit programs"><button class="btn btn-primary" onclick="runSearch()">Search benefits</button></div>
   </section>
   <div class="benefits-scene-row" aria-label="Representative Minnesota scenes">
-    <figure><img src="images/mn-scenes/morning-lake.webp" alt="Sunlit Minnesota lake with mist over the water" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>A steadier morning</figcaption></figure>
-    <figure><img src="images/mn-scenes/misty-lake-sunrise.webp" alt="Tree-covered islands reflected in a misty lake at sunrise" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Room to breathe</figcaption></figure>
-    <figure><img src="images/mn-scenes/lift-bridge.webp" alt="Historic lift bridge crossing a Minnesota river" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Connecting to support</figcaption></figure>
-    <p>Photos show Minnesota places for context; they are not images of individual programs or offices.</p>
+    <figure><img src="images/mn-programs/food.jpg" alt="Illustrative community food shelf with fresh produce" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Food and essentials</figcaption></figure>
+    <figure><img src="images/mn-programs/housing.jpg" alt="Illustrative Minnesota house with an accessible entrance" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Housing stability</figcaption></figure>
+    <figure><img src="images/mn-programs/next.jpg" alt="Illustration of an accessible Twin Cities light rail platform" loading="lazy" onerror="this.onerror=null;this.style.display='none'"><figcaption>Connecting to support</figcaption></figure>
+    <p>These Minnesota-inspired illustrations represent common needs; they do not depict individual programs or offices.</p>
   </div>
 
   <section class="panel" id="matcher">
@@ -241,9 +241,9 @@ const programs=[
 ];
 const docs=['Photo ID or other identity proof','Social Security numbers or immigration documents when requested','Proof of Minnesota address or current living situation','Recent pay stubs or employer statement','Benefit award letters or other income proof','Bank statements or asset information when requested','Rent statement, lease, shelter letter or housing costs','Utility bills and shutoff notices','Child care provider and schedule information','Medical provider names and contact information','Medical records or disability paperwork','Court, child support or custody documents when relevant','Health insurance cards or termination notice','Case number, confirmation page and worker contact notes','A safe email address and phone number'];
 let saved=JSON.parse(localStorage.getItem('savedPrograms')||'[]');
-const benefitPhotos = {"food":"statefair","cash":"capitol","health":"minnehaha","housing":"duluth","family":"statefair","disability":"lighthouse","work":"downtown","other":"minneapolis"};
+const benefitPhotos = {"food":"mn-programs/food","cash":"mn-programs/benefits","health":"mn-programs/senior","housing":"mn-programs/housing","family":"mn-programs/family","disability":"mn-programs/senior","work":"mn-programs/employment","other":"mn-programs/benefits"};
 function photoForBenefit(program){return benefitPhotos[program.cat.split(' ')[0]] || 'capitol';}
-function renderCards(list=programs){const c=document.getElementById('cards');c.innerHTML=list.map(p=>`<article class="card" data-jump-id="${p.id}" data-cat="${p.cat}" data-text="${(p.name+' '+p.desc+' '+p.cat).toLowerCase()}"><img class="benefit-program-photo" src="images/${photoForBenefit(p)}.jpg" alt="Representative Minnesota scenery, not an image of the benefit provider" loading="lazy" decoding="async"><div class="card-head"><div><div class="category">${p.cat.split(' ')[0]}</div><h3>${p.name}</h3></div><button class="save ${saved.includes(p.id)?'saved':''}" onclick="toggleSave('${p.id}',this)">${saved.includes(p.id)?'✓ Saved':'☆ Save'}</button></div><div class="card-body"><p>${p.desc}</p><strong>May be useful for:</strong><ul>${p.good.map(x=>`<li>${x}</li>`).join('')}</ul><strong>Common information to gather:</strong><ul>${p.need.map(x=>`<li>${x}</li>`).join('')}</ul><div class="card-actions"><a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">${p.apply}</a></div></div></article>`).join('');document.getElementById('resultCount').textContent=`${list.length} program${list.length===1?'':'s'} shown`;}
+function renderCards(list=programs){const c=document.getElementById('cards');c.innerHTML=list.map(p=>`<article class="card" data-jump-id="${p.id}" data-cat="${p.cat}" data-text="${(p.name+' '+p.desc+' '+p.cat).toLowerCase()}"><img class="benefit-program-photo" src="images/${photoForBenefit(p)}.jpg" alt="Illustrative Minnesota scene, not an image of the benefit provider" loading="lazy" decoding="async"><div class="card-head"><div><div class="category">${p.cat.split(' ')[0]}</div><h3>${p.name}</h3></div><button class="save ${saved.includes(p.id)?'saved':''}" onclick="toggleSave('${p.id}',this)">${saved.includes(p.id)?'✓ Saved':'☆ Save'}</button></div><div class="card-body"><p>${p.desc}</p><strong>May be useful for:</strong><ul>${p.good.map(x=>`<li>${x}</li>`).join('')}</ul><strong>Common information to gather:</strong><ul>${p.need.map(x=>`<li>${x}</li>`).join('')}</ul><div class="card-actions"><a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">${p.apply}</a></div></div></article>`).join('');document.getElementById('resultCount').textContent=`${list.length} program${list.length===1?'':'s'} shown`;}
 function renderDocs(){const checks=JSON.parse(localStorage.getItem('docChecks')||'{}');document.getElementById('docGrid').innerHTML=docs.map((d,i)=>`<label class="doc"><input type="checkbox" ${checks[i]?'checked':''} onchange="saveCheck(${i},this.checked)"><span>${d}</span></label>`).join('')}
 function saveCheck(i,v){const x=JSON.parse(localStorage.getItem('docChecks')||'{}');x[i]=v;localStorage.setItem('docChecks',JSON.stringify(x))}
 function clearChecklist(){localStorage.removeItem('docChecks');renderDocs();toast('Checklist cleared')}

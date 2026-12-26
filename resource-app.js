@@ -120,8 +120,8 @@
     `).join('');
   }
 
-  // Representative Minnesota scenery, not photographs of listed facilities.
-  const categoryPhotos = {"housing":["duluth","Duluth waterfront, representative Minnesota scenery"],"treatment":["minnehaha","Minnehaha Falls, representative Minnesota scenery"],"iop":["downtown","Downtown Minneapolis, representative Minnesota scenery"],"sober":["lighthouse","Lake Superior lighthouse, representative Minnesota scenery"],"reentry":["minneapolis","Minneapolis riverfront, representative Minnesota scenery"],"access":["capitol","Minnesota State Capitol, representative Minnesota scenery"],"all":["statefair","Minnesota State Fair, representative Minnesota scenery"],"tools":["downtown","Downtown Minneapolis, representative Minnesota scenery"]};
+  // Illustrative Minnesota resource imagery; not photographs of listed facilities.
+  const categoryPhotos = {"housing":["mn-programs/housing","Illustrative Minnesota home"],"treatment":["mn-programs/meetings","Illustrative conversation room"],"iop":["mn-programs/meetings","Illustrative conversation room"],"sober":["mn-programs/housing","Illustrative Minnesota residence"],"reentry":["mn-programs/employment","Illustrative vocational training workshop"],"access":["mn-programs/benefits","Illustration inspired by the Minnesota State Capitol"],"all":["mn-programs/home","Illustration inspired by Minneapolis and the Mississippi River"],"tools":["mn-programs/next","Illustration inspired by Twin Cities public transit"]};
   const photoForType = type => categoryPhotos[type] || categoryPhotos.access;
   function photoHTML(type, cssClass = 'choice-photo') {
     const [name, alt] = photoForType(type);

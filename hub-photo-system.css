@@ -98,8 +98,8 @@
     border-radius: 12px;
   }
   :is(.photo-page-resources,.photo-page-meetings) .hero h1 { font-size: clamp(1.95rem,2.9vw,3.15rem); }
-  .photo-page-resources .hero { background: linear-gradient(90deg,#10263838,#10263805),url("images/mn-scenes/saint-paul-river.webp") center 48% / cover no-repeat; }
-  .photo-page-meetings .hero { background: linear-gradient(90deg,#10263838,#10263805),url("images/mn-scenes/aurora-north-shore.webp") center 48% / cover no-repeat; }
+  .photo-page-resources .hero { background: linear-gradient(90deg,#10263838,#10263805),url("images/mn-programs/housing.jpg") center 48% / cover no-repeat; }
+  .photo-page-meetings .hero { background: linear-gradient(90deg,#10263838,#10263805),url("images/mn-programs/meetings.jpg") center 48% / cover no-repeat; }
   .photo-page-resources .resource-card { padding: 16px; }
   .photo-page-resources .resource-card .listing-photo {
     width: calc(100% + 32px); max-width: none; margin: -16px -16px 12px; height: clamp(128px,14vw,180px);
@@ -149,7 +149,7 @@
   .photo-page-employment .sc-directory .hero {
     min-height: 320px; padding: clamp(18px,3vw,36px);
     border-inline-start: 4px solid var(--site-gold);
-    background: linear-gradient(90deg,#102638f7 0%,#102638db 45%,#10263835 100%),url("images/mn-scenes/downtown-gold.webp") center 45% / cover no-repeat;
+    background: linear-gradient(90deg,#102638f7 0%,#102638db 45%,#10263835 100%),url("images/mn-programs/employment.jpg") center 45% / cover no-repeat;
   }
   .photo-page-employment .sc-directory .hero h1 { font-size: clamp(2rem,3.8vw,3.2rem); color: white; }
   .photo-page-employment .sc-directory .hero :is(h1 span,.eyebrow) { color: var(--site-gold); }
@@ -190,10 +190,10 @@
   .combined-portal .switcher :is(button,a):not(.active) { background: var(--site-rail); color: #fff; border-color: #82a1b7; }
   .combined-portal .switcher :is(button,a):not(.active):hover { background: var(--site-teal); color: #fff; }
   :is(.embedded-benefits,.embedded-resources):not(.plain) { --hub-ink: var(--site-text); --hub-green: var(--site-teal); --hub-canvas: var(--site-paper); --ink: var(--site-text); --line: var(--site-line); background: var(--site-paper); }
-  .embedded-resources:not(.plain) .hero { background: linear-gradient(90deg,#102638f5,#102638db 55%,#10263830),url("images/mn-scenes/saint-paul-river.webp") center / cover no-repeat; }
+  .embedded-resources:not(.plain) .hero { background: linear-gradient(90deg,#102638f5,#102638db 55%,#10263830),url("images/mn-programs/housing.jpg") center / cover no-repeat; }
   .embedded-resources:not(.plain) .hero-copy :is(h1,p,.trust-row) { color: #fff; }
   .embedded-resources:not(.plain) .hero-copy .eyebrow { color: var(--site-gold); }
-  .embedded-benefits:not(.plain) > header { background: linear-gradient(90deg,#102638fa,#102638d5 58%,#10263835),url("images/mn-scenes/first-bank-view.webp") center / cover no-repeat; }
+  .embedded-benefits:not(.plain) > header { background: linear-gradient(90deg,#102638fa,#102638d5 58%,#10263835),url("images/mn-programs/benefits.jpg") center / cover no-repeat; }
   :is(.embedded-benefits,.embedded-resources):not(.plain) :is(.btn-primary,.button-primary) { background: var(--site-teal); color: #fff; border-color: var(--site-teal); }
 
   /* Open the complete photo collection on demand, not on every initial page load. */
