@@ -2,9 +2,9 @@
 
 A single static Minnesota support website combining three uploaded tools:
 
-- **Housing & Treatment Navigator** — 309 records across housing, residential treatment, IOP/outpatient, recovery housing, reentry, and access points.
-- **Minnesota Benefits Navigator** — 19 benefit/support programs, matcher, saved programs, and document checklist.
-- **55+ Recovery & Housing** — 50 age-focused and general-adult recovery, sober living, supportive housing, senior apartment, disability and referral resources; searchable directory, funding guide and placement checklist.
+- **Housing & Treatment Navigator** — 317 records across housing, residential treatment, IOP/outpatient, recovery housing, reentry, and access points.
+- **Minnesota Benefits Navigator** — 27 benefit/support programs, matcher, saved programs, and document checklist.
+- **55+ Recovery & Housing** — 53 age-focused and general-adult recovery, sober living, supportive housing, senior apartment, disability and referral resources; searchable directory, funding guide and placement checklist.
 - **Recovery Meeting Finder** — 37 fellowships/pathways with filters, saved options, and official meeting-finder links.
 
 ## Open locally
@@ -36,3 +36,7 @@ The site is static. Existing browser-storage features remain local to the device
 ## Minnesota photography
 
 The meeting and hub pages include locally bundled Minnesota landscape photos. They are representative context, not depictions of meeting groups or service locations. Keep the included `images/` folder with the HTML pages; footer credits identify each source and license.
+
+## Resource accuracy review — December 27, 2026
+
+All eight active portal pages now include current official source links with practical next steps. See [RESOURCE_REVIEW.md](RESOURCE_REVIEW.md) for scope, corrections, and ongoing verification guidance. The existing employment Excel file is retained as its December 15 snapshot; the web directory includes targeted Dec. 27 additions. The older housing/treatment workbook baseline was August 1, 2026; individual availability has not been independently confirmed.

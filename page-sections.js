@@ -44,6 +44,7 @@
   const start = find('body > header') || find('main');
   if (!start.id) start.id = 'overview';
   add(start.id,'Overview',start);
+  add('current-sources','Current official sources',find('#current-sources'));
   for (const [id,label,selector] of sections[page]) {
     const target = find(selector || '#' + id);
     if (selector && target) target.id = id;

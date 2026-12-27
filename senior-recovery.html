@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="navigation-contrast.css?v=20261219-vivid">
   <link rel="stylesheet" href="hub-photo-system.css?v=20261226-all-photos-v2">
   <link rel="stylesheet" href="senior-recovery.css?v=20261226">
-  <script defer src="page-sections.js?v=20261226"></script>
+  <script defer src="page-sections.js?v=20261227"></script>
   <script defer src="hub-photo-gallery.js?v=20261226-all-photos-v2"></script>
-  <script defer src="senior-recovery.js?v=20261226"></script>
+  <script defer src="senior-recovery.js?v=20261227"></script>
+  <link rel="stylesheet" href="resource-review.css?v=20261227">
 </head>
 <body class="hub-with-sidebar photo-page-senior">
 <a class="senior-skip" href="#main">Skip to main content</a>
@@ -55,8 +56,18 @@
       <a href="#senior-directory" data-path="assisted"><strong>Need help with daily living</strong><span>Assisted living and disability-related supports</span></a>
     </div>
   </section>
-  <aside class="senior-alert" role="note"><strong>Before making a referral:</strong> Directory reviewed December 26, 2026. Ages, insurance, rent, vacancies, eligibility and accessibility can change. No sober house in this review was verified as exclusively 55+. A senior apartment or supportive housing program is not necessarily a sober residence; confirm its substance use policy. Contact providers directly before relying on any listing.</aside>
-  <section id="senior-directory" aria-labelledby="senior-directory-heading">
+  <aside class="senior-alert" role="note"><strong>Before making a referral:</strong> Baseline directory reviewed December 26, 2026; additional official resources checked December 27, 2026. Ages, insurance, rent, vacancies, eligibility and accessibility can change. No sober house in this review was verified as exclusively 55+. A senior apartment or supportive housing program is not necessarily a sober residence; confirm its substance use policy. Contact providers directly before relying on any listing.</aside>
+  <section class="hub-source-review" id="current-sources" aria-labelledby="current-sources-title">
+<h2 id="current-sources-title">55+ accessibility, benefits and placement tools</h2><p>Additional official resources reviewed December 27, 2026. A 55+ label does not necessarily mean a program is exclusive to older adults; ask about age and disability criteria.</p><aside class="review-alert" role="note"><strong>MA Housing Stabilization Services ended October 31, 2025. The separate Housing Support program, county services and disability benefits may still be options, subject to their own eligibility.</strong></aside>
+<div class="review-grid"><article class="review-card" id="source-aging"><span class="review-meta">Statewide · aging and Medicare</span><h3>Minnesota Aging Pathways</h3><p>Call 800-333-2433 for information about housing choices, Medicare, transportation, caregiver support and help living safely at home.</p><a class="review-link" href="https://mn.gov/aging-pathways/" target="_blank" rel="noopener noreferrer">Minnesota Aging Pathways · Official source</a></article>
+<article class="review-card" id="source-disability"><span class="review-meta">Statewide · disability navigation</span><h3>Disability Hub MN</h3><p>Call 866-333-2466 for options and benefits counseling, employment, housing and community supports. Discuss accessibility and service needs.</p><a class="review-link" href="https://disabilityhubmn.org/" target="_blank" rel="noopener noreferrer">Disability Hub MN · Official source</a></article>
+<article class="review-card" id="source-report"><span class="review-meta">Care and housing comparison</span><h3>Assisted Living Report Card</h3><p>Compare assisted living information; ask the residence about accessibility, walker/wheelchair access, care staffing, medication procedures, costs and SUD policies.</p><a class="review-link" href="https://alreportcard.dhs.mn.gov/ContactUs" target="_blank" rel="noopener noreferrer">Minnesota DHS · Official source</a></article>
+<article class="review-card" id="source-medicare"><span class="review-meta">Health benefit navigation</span><h3>Medicare cost assistance</h3><p>Ask about QMB, SLMB, QI and other help with Medicare costs. Income/resource criteria and coverage vary; call Aging Pathways for guidance.</p><a class="review-link" href="https://www.health.mn.gov/facilities/insurance/clearinghouse/question.html" target="_blank" rel="noopener noreferrer">Minnesota Department of Health · Official source</a></article>
+<article class="review-card" id="source-scsep"><span class="review-meta">55+ employment</span><h3>SCSEP — work experience for older adults</h3><p>Qualifying low-income unemployed adults aged 55+ may access paid work experience and job-search support. Enrollment is not guaranteed.</p><a class="review-link" href="https://careerforce.mn.gov/SCSEP" target="_blank" rel="noopener noreferrer">CareerForce · Official source</a></article>
+<article class="review-card" id="source-hss"><span class="review-meta">Housing navigation</span><h3>Alternatives after HSS</h3><p>Review HB101&#39;s alternative housing and support information; coordinate with a county or Tribal worker when disability, care or housing supports are needed.</p><a class="review-link" href="https://mn.hb101.org/a/47/" target="_blank" rel="noopener noreferrer">Housing Benefits 101 · Official source</a></article></div>
+</section>
+
+<section id="senior-directory" aria-labelledby="senior-directory-heading">
     <div class="senior-section-heading"><h2 id="senior-directory-heading">Resource directory</h2><p>Search by program, city, age, funding, or need. All entries link to a provider or resource directory.</p></div>
     <div class="senior-filters" id="senior-filters" hidden>
       <div class="senior-fields">
@@ -64,7 +75,7 @@
         <label for="senior-category">Resource type<select id="senior-category"><option value="">All types</option><option value="aftercare">Age-focused aftercare &amp; recovery</option><option value="sober">Sober living &amp; recovery housing</option><option value="lodging">Board &amp; lodge / treatment with housing</option><option value="supportive">Permanent supportive housing</option><option value="apartments">Affordable senior apartments</option><option value="assisted">Assisted living &amp; disability housing</option><option value="navigation">Referral &amp; housing navigation</option></select></label>
         <label for="senior-population">Population<select id="senior-population"><option value="">All populations</option><option value="women">Women / inclusive options</option><option value="men">Men / inclusive options</option><option value="older">Age-targeted services</option></select></label>
       </div>
-      <div class="senior-toolbar"><p id="senior-count" role="status" aria-live="polite">50 resources</p><div><button id="senior-reset" type="button">Clear filters</button><button id="senior-print" type="button">Print results</button><button id="senior-export" type="button">Export CSV</button></div></div>
+      <div class="senior-toolbar"><p id="senior-count" role="status" aria-live="polite">53 resources</p><div><button id="senior-reset" type="button">Clear filters</button><button id="senior-print" type="button">Print results</button><button id="senior-export" type="button">Export CSV</button></div></div>
     </div>
     <p id="senior-empty" class="senior-alert" hidden>No matches. Clear filters or try a different keyword.</p>
     <section class="senior-group" data-group="aftercare" aria-labelledby="heading-aftercare"><h3 id="heading-aftercare">Age-focused aftercare &amp; recovery</h3><div class="senior-grid"><article class="senior-card" data-category="aftercare" data-population="All adults" data-older="true" data-index="0" id="listing-1">
@@ -716,6 +727,24 @@
   <p>Community referrals, emergency shelter, food and housing navigation.</p>
   <dl><dt>Cost / funding</dt><dd>Free information and referral.</dd><dt>Eligibility / confirm</dt><dd>Call directly to ask about local options and current availability.</dd></dl>
   <div class="senior-card-actions"><a href="tel:211" class="senior-call">Call 211</a><a href="https://search.211unitedway.org/" target="_blank" rel="noopener noreferrer">Provider information <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="senior-card" data-category="navigation" data-population="All adults" data-older="true" data-index="50" data-reviewed="2026-12-27" id="listing-51">
+  <div class="senior-card-top"><span class="senior-age">Older adults / care needs</span><span>All adults</span></div>
+  <h3>Minnesota Assisted Living Report Card</h3><p class="senior-location">Statewide</p>
+  <p>State comparison tool for assisted living communities; review public ratings and information, and verify current license, care capacity and accessibility.</p><dl><dt>Cost / funding</dt><dd>Free online report card; residence charges vary.</dd><dt>Eligibility / confirm</dt><dd>Confirm actual needs, room availability, funding, recent inspection/quality information and admission criteria.</dd></dl>
+  <div class="senior-card-actions"><a href="tel:8003332433" class="senior-call">Call 800-333-2433</a><a href="https://alreportcard.dhs.mn.gov/ContactUs" target="_blank" rel="noopener noreferrer">Official information <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="senior-card" data-category="navigation" data-population="All adults" data-older="true" data-index="51" data-reviewed="2026-12-27" id="listing-52">
+  <div class="senior-card-top"><span class="senior-age">55+</span><span>All adults</span></div>
+  <h3>Senior Community Service Employment Program (SCSEP)</h3><p class="senior-location">Statewide</p>
+  <p>CareerForce program offering qualifying older adults paid part-time community work experience, job-search and employment assistance.</p><dl><dt>Cost / funding</dt><dd>Eligibility-based public program; ask about local enrollment.</dd><dt>Eligibility / confirm</dt><dd>Age 55+, unemployed and low income; program staff determine eligibility and local availability.</dd></dl>
+  <div class="senior-card-actions"><a href="tel:6512597500" class="senior-call">Call 651-259-7500</a><a href="https://careerforce.mn.gov/programs-services/senior-community-service-employment-program-scsep" target="_blank" rel="noopener noreferrer">Official information <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="senior-card" data-category="navigation" data-population="All adults" data-older="true" data-index="52" data-reviewed="2026-12-27" id="listing-53">
+  <div class="senior-card-top"><span class="senior-age">Medicare beneficiaries</span><span>All adults</span></div>
+  <h3>Medicare Savings Programs — Minnesota Aging Pathways</h3><p class="senior-location">Statewide</p>
+  <p>Support for qualifying Medicare beneficiaries with limited income and resources; some programs help with premiums, others may help with covered cost sharing.</p><dl><dt>Cost / funding</dt><dd>Eligibility-based public benefits; free counseling from Aging Pathways.</dd><dt>Eligibility / confirm</dt><dd>Call to discuss income/resource rules, Medicare coverage and the appropriate application.</dd></dl>
+  <div class="senior-card-actions"><a href="tel:8003332433" class="senior-call">Call 800-333-2433</a><a href="https://www.health.mn.gov/facilities/insurance/clearinghouse/question.html" target="_blank" rel="noopener noreferrer">Official information <span aria-hidden="true">↗</span></a></div>
 </article></div></section>
   </section>
   <section id="senior-funding" class="senior-info" aria-labelledby="senior-funding-heading">

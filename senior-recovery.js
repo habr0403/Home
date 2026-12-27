@@ -43,7 +43,7 @@
       const details=card.querySelectorAll('dd');
       const tags=card.querySelectorAll('.senior-card-top span');
       const links=card.querySelectorAll('.senior-card-actions a');
-      rows.push([card.querySelector('h3').textContent,card.closest('.senior-group').querySelector('h3').textContent,card.querySelector('.senior-location').textContent,tags[0].textContent,tags[1].textContent,card.querySelectorAll('p')[1].textContent,details[0].textContent,details[1].textContent,card.querySelector('.senior-call')?.textContent.replace('Call ','')||'',links[links.length-1].href,'2026-12-26']);
+      rows.push([card.querySelector('h3').textContent,card.closest('.senior-group').querySelector('h3').textContent,card.querySelector('.senior-location').textContent,tags[0].textContent,tags[1].textContent,card.querySelectorAll('p')[1].textContent,details[0].textContent,details[1].textContent,card.querySelector('.senior-call')?.textContent.replace('Call ','')||'',links[links.length-1].href,card.dataset.reviewed || '2026-12-26']);
     }
     const file = new Blob(['\uFEFF'+rows.map(row=>row.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
     const url=URL.createObjectURL(file), link=document.createElement('a');

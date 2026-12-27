@@ -107,7 +107,7 @@
     if (portalType && TYPE_INFO[portalType]) { state.type = portalType; $('#typeFilter').value = portalType; }
     applyFilters();
     renderTracker();
-    $('#footerDataDate').textContent = `${DATA.meta.generated || 'Workbook data'} • ${DATA.meta.total || resources.length} directory records`;
+    $('#footerDataDate').textContent = `Workbook baseline ${DATA.meta.generated || 'date unknown'} • targeted update ${DATA.meta.lastTargetedReview || 'not recorded'} • ${DATA.meta.total || resources.length} directory records`;
   }
 
   function renderHeroStats() {

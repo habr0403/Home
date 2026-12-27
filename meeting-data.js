@@ -7,7 +7,7 @@ window.RECOVERY_RESOURCES = [
     fit: 'Best known for a large meeting network, sponsorship, step work, speaker meetings, discussion groups, Big Book studies, and many identity-specific formats.',
     spirituality: 'Spiritual but not affiliated with a specific religion; individual groups vary in tone.',
     localStatus: 'Strong Minnesota in-person network',
-    url: 'https://aaminnesota.org/meetings/', sourceLabel: 'AA Minnesota (Areas 35 & 36)'
+    url: 'https://aaminnesota.org/locations/', sourceLabel: 'AA Minnesota (Areas 35 & 36)'
   },
   {
     id: 'na', name: 'Narcotics Anonymous', abbreviation: 'NA',
@@ -86,7 +86,7 @@ window.RECOVERY_RESOURCES = [
     summary: 'Minnesota-based peer meetings that intentionally welcome many recovery pathways, including 12-Step, medication-assisted recovery, harm reduction, SMART, and other approaches.',
     fit: 'Excellent when someone does not want to choose a single recovery philosophy or is still exploring what works.',
     spirituality: 'Pathway-neutral; no single belief system required.',
-    localStatus: 'Minnesota organization; current meetings operate online',
+    localStatus: 'Minnesota organization; free virtual meetings, see current schedule',
     url: 'https://www.minnesotarecovery.org/all-recovery-meetings/', sourceLabel: 'Minnesota Recovery Connection'
   },
   {
@@ -126,7 +126,7 @@ window.RECOVERY_RESOURCES = [
     summary: 'Women-centered recovery program based on the New Life Program and 13 Acceptance Statements, with peer connection and positive identity development.',
     fit: 'For women who want a recovery setting built specifically around women’s experiences and growth.',
     spirituality: 'Not a 12-Step program; no required religious belief.',
-    localStatus: 'Nationwide/online access; Minnesota resource listing available',
+    localStatus: 'Official directory includes Twin Cities options; verify specific format and schedule',
     url: 'https://meetings.womenforsobriety.org/meetings/', sourceLabel: 'Women for Sobriety'
   },
   {

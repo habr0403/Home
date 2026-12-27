@@ -1,4 +1,4 @@
-/* Age-focused resource directory search entries. Reviewed 2026-12-26. */
+/* Age-focused searchable directory. Baseline 2026-12-26; targeted additions 2026-12-27. */
 window.SENIOR_RECOVERY_SEARCH = [
   {
     "section": "senior-recovery",
@@ -449,5 +449,32 @@ window.SENIOR_RECOVERY_SEARCH = [
     "meta": "Statewide • All ages • All adults",
     "keywords": "senior older adult 55+ recovery aging retirement housing aftercare Free information and referral. Call directly to ask about local options and current availability. All ages All adults",
     "q": "United Way 211"
+  },
+  {
+    "section": "senior-recovery",
+    "kind": "Referral & housing navigation",
+    "name": "Minnesota Assisted Living Report Card",
+    "summary": "State comparison tool for assisted living communities; review public ratings and information, and verify current license, care capacity and accessibility.",
+    "meta": "Statewide • Older adults / care needs",
+    "keywords": "Free online report card; residence charges vary. Confirm actual needs, room availability, funding, recent inspection/quality information and admission criteria. 800-333-2433 senior older adult 55+ recovery housing benefits",
+    "q": "Minnesota Assisted Living Report Card"
+  },
+  {
+    "section": "senior-recovery",
+    "kind": "Referral & housing navigation",
+    "name": "Senior Community Service Employment Program (SCSEP)",
+    "summary": "CareerForce program offering qualifying older adults paid part-time community work experience, job-search and employment assistance.",
+    "meta": "Statewide • 55+",
+    "keywords": "Eligibility-based public program; ask about local enrollment. Age 55+, unemployed and low income; program staff determine eligibility and local availability. 651-259-7500 senior older adult 55+ recovery housing benefits",
+    "q": "Senior Community Service Employment Program (SCSEP)"
+  },
+  {
+    "section": "senior-recovery",
+    "kind": "Referral & housing navigation",
+    "name": "Medicare Savings Programs — Minnesota Aging Pathways",
+    "summary": "Support for qualifying Medicare beneficiaries with limited income and resources; some programs help with premiums, others may help with covered cost sharing.",
+    "meta": "Statewide • Medicare beneficiaries",
+    "keywords": "Eligibility-based public benefits; free counseling from Aging Pathways. Call to discuss income/resource rules, Medicare coverage and the appropriate application. 800-333-2433 senior older adult 55+ recovery housing benefits",
+    "q": "Medicare Savings Programs — Minnesota Aging Pathways"
   }
 ];

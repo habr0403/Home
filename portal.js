@@ -61,7 +61,7 @@
       details.append(meta);
     }
     const link = document.createElement('a');
-    link.href = item.section + '.html?q=' + encodeURIComponent(item.q || item.name) + (item.tab ? '&tab=' + encodeURIComponent(item.tab) : '');
+    link.href = item.href || (item.section + '.html?q=' + encodeURIComponent(item.q || item.name) + (item.tab ? '&tab=' + encodeURIComponent(item.tab) : ''));
     link.textContent = 'Open';
     link.setAttribute('aria-label', 'Open ' + item.name);
     card.append(details, link);

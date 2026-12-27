@@ -128,10 +128,11 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
   <link rel="stylesheet" href="hub-theme.css?v=20261216-sage">
   <link rel="stylesheet" href="mn-expansion.css?v=20261216-sage">
   <link rel="stylesheet" href="page-sections.css?v=20261216-sage">
-  <script defer src="page-sections.js?v=20261226"></script>
+  <script defer src="page-sections.js?v=20261227"></script>
   <link rel="stylesheet" href="navigation-contrast.css?v=20261219-vivid">
   <link rel="stylesheet" href="hub-photo-system.css?v=20261226-all-photos-v2">
   <script defer src="hub-photo-gallery.js?v=20261226-all-photos-v2"></script>
+  <link rel="stylesheet" href="resource-review.css?v=20261227">
 </head>
 <body class="hub-with-sidebar photo-page-activities">
 <nav class="portal-bar" aria-label="Hub navigation">
@@ -206,7 +207,17 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
   </div>
  </section>
 
- <section id="directory" class="directory-head">
+ <section class="hub-source-review" id="current-sources" aria-labelledby="current-sources-title">
+<h2 id="current-sources-title">New free, low-cost and accessible experiences</h2><p>Reviewed December 27, 2026. Check the operator site for weather, accessibility, hours, reservation requirements and any alcohol-serving events.</p>
+<div class="review-grid"><article class="review-card" id="source-free-days"><span class="review-meta">Statewide · free vehicle entrance</span><h3>2027 Minnesota free state park days</h3><p>January 18, April 24, June 12 and November 26, 2027. Camping, rentals and special activity fees may still apply.</p><a class="review-link" href="https://www.dnr.state.mn.us/state-parks/free-entrance-days-minnesota-state-parks.html" target="_blank" rel="noopener noreferrer">Minnesota DNR · Official source</a></article>
+<article class="review-card" id="source-library-pass"><span class="review-meta">Statewide · free pass</span><h3>Seven-day library park passes</h3><p>Participating libraries offer free park vehicle pass checkout. Call ahead; check availability and the library&#39;s checkout process.</p><a class="review-link" href="https://www.dnr.state.mn.us/state-parks/minnesota-state-parks-library-program.html" target="_blank" rel="noopener noreferrer">Minnesota DNR · Official source</a></article>
+<article class="review-card" id="source-accessible"><span class="review-meta">Accessible outdoors</span><h3>All-terrain track chairs</h3><p>Designated parks offer electric track chairs for eligible needs; trail and seasonal access vary. Reserve with the park and check accessibility.</p><a class="review-link" href="https://www.dnr.state.mn.us/state-parks/track-chairs.html" target="_blank" rel="noopener noreferrer">Minnesota DNR · Official source</a></article>
+<article class="review-card" id="source-ican"><span class="review-meta">Families · free or low cost</span><h3>I Can! outdoor beginner programs</h3><p>Try supported beginner activities such as camping, paddling and fishing. The 2027 schedule is not assumed; sign up for updates.</p><a class="review-link" href="https://www.dnr.state.mn.us/ican/index.html" target="_blank" rel="noopener noreferrer">Minnesota DNR · Official source</a></article>
+<article class="review-card" id="source-smartpass"><span class="review-meta">Twin Cities · free / discounts</span><h3>Library arts and museum passes</h3><p>Metro library cardholders in good standing can reserve eligible local arts experiences. Offers change and may sell out; check age restrictions and whether alcohol will be present.</p><a class="review-link" href="https://www.melsa.org/smartpass/" target="_blank" rel="noopener noreferrer">MELSA · Official source</a></article>
+<article class="review-card" id="source-recovery-activity"><span class="review-meta">Online · free</span><h3>All Recovery connection</h3><p>Use the MRC calendar for virtual peer recovery community connection, especially if transportation or weather makes in-person activities difficult.</p><a class="review-link" href="https://www.minnesotarecovery.org/all-recovery-meetings/" target="_blank" rel="noopener noreferrer">Minnesota Recovery Connection · Official source</a></article></div>
+</section>
+
+<section id="directory" class="directory-head">
   <div class="section-head"><div><div class="kicker">The directory</div><h2>Find something to do</h2><p class="section-sub">Browse the full collection or narrow it down to what fits your budget, location and interests.</p></div><a class="small-link" href="minnesota_sober_activities.csv" download>Download all listings ↓</a></div>
   <div class="results-meta"><div><strong id="count" role="status">100 listings</strong> <span>to explore</span></div><div class="activity-actions"><button class="reset activity-pick" type="button" id="pick">Surprise me <span aria-hidden="true">✦</span></button><button class="reset" type="button" id="reset">Reset filters ↺</button></div></div>
   <div class="cards" id="results" aria-live="polite"></div>
@@ -215,7 +226,7 @@ header{background-image:linear-gradient(115deg,rgba(16,47,41,.94),rgba(23,63,54,
 </main>
 <footer><div class="footer-inner"><div><strong>MINNESOTA SOBER LIVING GUIDE</strong><p>More connection. More experiences. More life.</p><small>Website created by Brandon Halloran</small></div><div><p>Always confirm current hours, admission, parking, accessibility and event schedules.</p><p><a href="minnesota_sober_activities.csv" download>Download the directory (CSV)</a></p></div><details class="photo-credits"><summary>Photo credits and licenses</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Duluth,_MN_-_Aerial_Lift_Bridge_and_harbor,_aerial,_August_2024.jpg" target="_blank" rel="noopener noreferrer">Duluth, MN - Aerial Lift Bridge and harbor, aerial, August 2024.jpg</a> — Bspor.88; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minn-State-Fair.jpg" target="_blank" rel="noopener noreferrer">Minn-State-Fair.jpg</a> — j. lindsay; <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minneapolis_on_Mississippi_River.jpg" target="_blank" rel="noopener noreferrer">Minneapolis on Mississippi River.jpg</a> — Jdkoenig; <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Minnehaha_Falls,_Minneapolis.jpg" target="_blank" rel="noopener noreferrer">Minnehaha Falls, Minneapolis.jpg</a> — Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  None
 Mikael Häggström, M.D.; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li></ul><p>Images are scaled for responsive web display; crops can vary by layout. Source photos are otherwise unretouched.</p></details></div></footer>
-<script src="activity-data.js"></script>
+<script src="activity-data.js?v=20261227"></script>
 <script src="directory-jump.js"></script>
   <script>
 const items = window.HUB_ACTIVITIES;
