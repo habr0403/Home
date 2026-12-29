@@ -15,7 +15,7 @@ const sections={
  sources:{label:'Sources & guidance',title:'Sources and Minnesota employment guidance',description:'Review original sources and understand the limitations of the directory.',name:'Source / topic',filters:[],main:['Interpretation / limitation','Reviewed date'],links:{'URL':'Read source'}},
  tracker:{label:'Application tracker'}
 };
-let current='employers',page=1,filtered=[];const pageSize=18;
+let current='employers',page=1,filtered=[];const pageSize=6;
 const val=v=>v===null||v===undefined||v===''?'Not recorded':String(v);
 function safeLink(url,label){try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return null;const a=make('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
 function addDetails(parent,row,keys){if(!keys.length)return;const dl=make('dl',undefined,'detail');keys.forEach(k=>{dl.append(make('dt',k),make('dd',val(row[k])));});parent.append(dl);}

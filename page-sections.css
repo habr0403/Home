@@ -63,3 +63,39 @@
 @media screen and (min-width:1150px) and (min-height:500px) {
   .section-rail #rail-body { box-shadow: none; }
 }
+@media screen {
+  body.has-sections details.hub-fold {
+    box-sizing:border-box; width:min(94%,1120px); margin:10px auto;
+    padding:0; border:1px solid #b9ced4; border-radius:12px;
+    background:white; color:#102c40; scroll-margin-top:var(--section-offset);
+    grid-column:1/-1;
+  }
+  body.has-sections details.hub-fold[hidden] {display:none!important}
+  body.has-sections details.hub-fold > summary {
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:14px 18px; list-style:none; cursor:pointer;
+    font:700 1rem/1.4 system-ui,sans-serif; color:#12364a;
+    background:#f3f8f9; border-radius:11px; text-align:left;
+  }
+  .hub-fold > summary::-webkit-details-marker {display:none}
+  body.has-sections .hub-fold > summary::after {
+    content:''; flex:none; width:9px; height:9px; border:solid #006578;
+    border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 4px 4px;
+  }
+  body.has-sections details.hub-fold[open] > summary,
+  body.has-sections details.hub-fold > summary:hover {background:#dceff0}
+  body.has-sections details.hub-fold[open] > summary::after {transform:rotate(225deg); margin-bottom:-4px}
+  .hub-fold > summary:focus-visible {outline:3px solid #007082; outline-offset:2px}
+  body.has-sections .hub-fold > section {margin:0 auto; padding:20px; width:100%; box-sizing:border-box}
+  body.has-sections .hub-fold > section.senior-group > h3 {margin-top:0}
+  body.photo-page-home .dashboard-card {grid-template-rows:100px auto; min-height:0}
+  body.photo-page-home .dashboard-card-copy > span {display:none}
+  body.has-sections .hub-extra {display:none!important}
+  body.has-sections .hub-more:not([hidden]) {
+    display:block; margin:18px auto; padding:13px 22px; cursor:pointer;
+    border-radius:10px; border:0; background:#07566a; color:white; font-weight:700;
+  }
+}
+@media print {
+  .hub-fold > summary, .hub-more {display:none!important}
+}

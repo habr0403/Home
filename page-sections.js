@@ -9,7 +9,7 @@
   const sections = {
     home: [['globalSearchForm','Search the hub'], ['dashboard-heading','Explore resources'],
       ['home-scenes-heading','Across Minnesota'], ['verify-heading','Verify information']],
-    resources: [['category-heading','Choose a category'], ['directory','Find resources'],
+    resources: [['affordable-housing','Affordable housing'], ['category-heading','Choose a category'], ['directory','Find resources'],
       ['guided-start','Where to start'], ['tools','Housing directory PDF'], ['tracker','My tracker']],
     benefits: [['benefit-search','Search by need'], ['matcher','Benefit matcher'],
       ['programs','Browse programs'], ['documents','Document checklist'], ['roadmap','Application roadmap'], ['faq','Common questions']],
@@ -98,11 +98,82 @@
   observer.observe(toggle);
   const selected = row => !row.control || row.control.matches('[aria-selected=true],[aria-pressed=true],[aria-current=page]');
   let current;
+  // Keep the original nodes, including form state and event listeners.
+  const folds = [];
+  function fold(section, label) {
+    if (!section) return;
+    const box = document.createElement('details');
+    box.className = 'hub-fold';
+    const summary = document.createElement('summary');
+    summary.textContent = label;
+    section.before(box);
+    box.append(summary, section);
+    folds.push(box);
+    return box;
+  }
+  const labels = {
+    'current-sources':'Resource updates and official links',
+    'affordable-housing':'Affordable and second-chance housing',
+    'guided-start':'Help choosing a starting point',
+    tools:'Housing directory PDF, checklists and call scripts',
+    tracker:'Saved resources and follow-ups',
+    matcher:'Find benefits that may fit your situation',
+    documents:'Documents to gather',
+    roadmap:'How to apply',
+    faq:'Common questions',
+    approaches:'Types of recovery meetings',
+    'first-meeting':'Your first meeting',
+    sources:'Meeting directories and sources',
+    recovery:'Recovery community activities',
+    'senior-start':'Help choosing housing or aftercare',
+    'senior-funding':'Paying for housing and care',
+    'senior-planning':'Planning the transition',
+    'senior-checklist':'Placement checklist'
+  };
+  for (const [id,label] of Object.entries(labels)) {
+    if (id === 'tracker' && page !== 'resources') continue;
+    fold(document.getElementById(id), label);
+  }
+  fold(find('.mn-photo-story, .mn-photo-band, .hub-restored-photo-strip, .next-journey'), 'Minnesota scenes');
+  // The gallery is added by a later deferred script.
+  document.addEventListener('DOMContentLoaded', () => {
+    fold(find('.hub-photo-collection'), 'All Minnesota photos and illustrations');
+    if (location.hash) route();
+  });
+
+  for (const group of document.querySelectorAll('.senior-group')) {
+    const title = group.querySelector('h3').textContent;
+    const box = fold(group, title);
+    function syncGroup() {
+      const count = group.querySelectorAll('.senior-card:not([hidden])').length;
+      box.hidden = !count;
+      box.firstElementChild.textContent = title + ' (' + count + ')';
+      box.open = count > 0 && !!(find('#senior-search').value.trim() || find('#senior-category').value || find('#senior-population').value);
+    }
+    new MutationObserver(syncGroup).observe(group,{attributes:true,attributeFilter:['hidden'],subtree:true});
+    syncGroup();
+  }
+  function reveal(target) {
+    const box = target?.closest('.hub-fold');
+    if (box) box.open = true;
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href*="#"]');
+    if (link?.hash && link.pathname === location.pathname) reveal(document.getElementById(link.hash.slice(1)));
+  }, true);
+  let closed;
+  window.addEventListener('beforeprint', () => {
+    closed = folds.filter(box => !box.open);
+    closed.forEach(box => box.open = true);
+  });
+  window.addEventListener('afterprint', () => closed?.forEach(box => box.open = false));
+
   function highlight() {
     let active = rows[0];
     let nearest = -Infinity;
     const bottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     for (const row of rows) {
+      if (!row.target.getClientRects().length) continue;
       const y = row.target.getBoundingClientRect().top;
       if (selected(row) && (y <= height()+48 || bottom) && y >= nearest) {
         active = row;
@@ -115,6 +186,7 @@
     current = active;
   }
   function go(row,focus) {
+    reveal(row.target);
     if (row.control && page !== 'next' && !selected(row)) row.control.click();
     expand(false);
     const target = row.target;
@@ -129,6 +201,13 @@
   function route() {
     const row = rows.find(r => r.link.hash === location.hash);
     if (row) go(row,false);
+    else {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest('.hub-fold')) {
+        reveal(target);
+        target.scrollIntoView({block:'start'});
+      }
+    }
   }
   nav.addEventListener('click', e => {
     const row = rows.find(r => r.link.contains(e.target));
@@ -147,5 +226,4 @@
   window.addEventListener('scroll',highlight,{passive:true});
   document.addEventListener('click', () => requestAnimationFrame(highlight));
   highlight();
-  if (location.hash) route();
 })();

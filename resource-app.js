@@ -32,9 +32,10 @@
   const phoneHref = phone => `tel:${String(phone || '').replace(/[^\d+]/g, '')}`;
   const csvEscape = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
 
+  const batchSize = 6;
   let state = {
     query: '', type: 'all', location: 'all', population: 'all', feature: 'all',
-    sort: 'relevance', favoritesOnly: false, visible: 24, compact: false
+    sort: 'relevance', favoritesOnly: false, visible: batchSize, compact: false
   };
   let compareIds = new Set();
   let tracker = loadJSON(STORAGE.tracker, {});
@@ -154,12 +155,14 @@
       const path = paths[choice.value];
       if (!path) return;
       if (path.action === 'tools') {
+        const box = $('#tools').closest('.hub-fold');
+        if (box) box.open = true;
         $('#tools').scrollIntoView({ behavior: 'smooth' });
         return;
       }
       state.type = path.type;
       state.query = path.query;
-      state.visible = 24;
+      state.visible = batchSize;
       $('#typeFilter').value = state.type;
       $('#directorySearch').value = state.query;
       applyFilters();
@@ -194,11 +197,11 @@
       e.preventDefault();
       state.query = $('#heroSearch').value.trim();
       $('#directorySearch').value = state.query;
-      state.visible = 24;
+      state.visible = batchSize;
       applyFilters(); scrollToDirectory();
     });
     $('#directorySearch').addEventListener('input', e => {
-      state.query = e.target.value.trim(); state.visible = 24; applyFilters();
+      state.query = e.target.value.trim(); state.visible = batchSize; applyFilters();
     });
     $('#clearSearch').addEventListener('click', () => {
       state.query = ''; $('#directorySearch').value = ''; $('#heroSearch').value = ''; applyFilters();
@@ -209,18 +212,18 @@
     });
     ['type', 'location', 'population', 'feature', 'sort'].forEach(name => {
       $(`#${name}Filter`).addEventListener('change', e => {
-        state[name] = e.target.value; state.visible = 24; applyFilters();
+        state[name] = e.target.value; state.visible = batchSize; applyFilters();
       });
     });
     $('#favoritesToggle').addEventListener('click', () => {
       state.favoritesOnly = !state.favoritesOnly;
       $('#favoritesToggle').setAttribute('aria-pressed', String(state.favoritesOnly));
       $('#favoritesToggle').textContent = state.favoritesOnly ? '♥ Favorites only' : '♡ Favorites';
-      state.visible = 24; applyFilters();
+      state.visible = batchSize; applyFilters();
     });
     $('#resetFilters').addEventListener('click', resetFilters);
     $('#emptyReset').addEventListener('click', resetFilters);
-    $('#loadMore').addEventListener('click', () => { state.visible += 24; renderResults(); });
+    $('#loadMore').addEventListener('click', () => { state.visible += batchSize; renderResults(); });
     $('#cardViewButton').addEventListener('click', () => setView(false));
     $('#listViewButton').addEventListener('click', () => setView(true));
     $('#printButton').addEventListener('click', () => window.print());
@@ -238,7 +241,7 @@
       if (key === 'query') { state.query = ''; $('#directorySearch').value = ''; }
       else if (key === 'favoritesOnly') { state.favoritesOnly = false; $('#favoritesToggle').setAttribute('aria-pressed', 'false'); $('#favoritesToggle').textContent = '♡ Favorites'; }
       else { state[key] = 'all'; const el = $(`#${key}Filter`); if (el) el.value = 'all'; }
-      state.visible = 24; applyFilters();
+      state.visible = batchSize; applyFilters();
     });
 
     $('#resourceGrid').addEventListener('click', handleResourceClick);
@@ -278,7 +281,7 @@
   }
 
   function resetFilters() {
-    state = { ...state, query: '', type: 'all', location: 'all', population: 'all', feature: 'all', sort: 'relevance', favoritesOnly: false, visible: 24 };
+    state = { ...state, query: '', type: 'all', location: 'all', population: 'all', feature: 'all', sort: 'relevance', favoritesOnly: false, visible: batchSize };
     $('#directorySearch').value = ''; $('#heroSearch').value = '';
     ['type', 'location', 'population', 'feature', 'sort'].forEach(name => $(`#${name}Filter`).value = state[name]);
     $('#favoritesToggle').setAttribute('aria-pressed', 'false'); $('#favoritesToggle').textContent = '♡ Favorites';
@@ -334,7 +337,7 @@
     $('#resourceGrid').innerHTML = shown.map(resourceCardHTML).join('');
     $('#emptyState').hidden = filteredResources.length !== 0;
     $('#loadMore').hidden = state.visible >= filteredResources.length || filteredResources.length === 0;
-    $('#loadMore').textContent = `Show more (${Math.min(24, filteredResources.length - state.visible)} remaining)`;
+    $('#loadMore').textContent = `Show more (${Math.max(0, filteredResources.length - state.visible)} remaining)`;
     updateCompareUI();
   }
 
@@ -628,7 +631,7 @@
       if (!filteredResources.some(resource => String(resource.id) === id)) resetFilters();
       const index = filteredResources.findIndex(resource => String(resource.id) === id);
       if (index < 0) return;
-      state.visible = Math.max(state.visible, Math.ceil((index + 1) / 24) * 24);
+      state.visible = Math.max(state.visible, Math.ceil((index + 1) / batchSize) * batchSize);
       renderResults();
     }
   });

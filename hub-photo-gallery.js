@@ -259,7 +259,7 @@
   collection.append(disclosure);
   const homeAnchor = document.querySelector('.photo-page-home .mn-photo-story--home');
   const footer = document.querySelector('.hub-footer, .site-footer, .senior-footer, .next-footer, main > footer, body > footer');
-  if (homeAnchor) homeAnchor.after(collection);
+  if (homeAnchor) (homeAnchor.closest('.hub-fold') || homeAnchor).after(collection);
   else if (footer) footer.before(collection);
   else (document.querySelector('main') || document.body).append(collection);
 
@@ -269,6 +269,8 @@
   button.className = 'hub-gallery-button';
   button.textContent = 'View all Minnesota images';
   button.addEventListener('click', () => {
+    const box = collection.closest('.hub-fold');
+    if (box) box.open = true;
     collection.scrollIntoView({block:'start'});
     heading.focus({preventScroll:true});
   });
