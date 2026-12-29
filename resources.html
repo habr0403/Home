@@ -19,6 +19,22 @@
   <link rel="stylesheet" href="hub-photo-system.css?v=20261226-all-photos-v2">
   <script defer src="hub-photo-gallery.js?v=20261226-all-photos-v2"></script>
   <link rel="stylesheet" href="resource-review.css?v=20261227">
+<style>
+#affordable-housing{scroll-margin-top:110px;padding:clamp(16px,3vw,34px);border-radius:20px;background:#102c37;color:white;margin-block:24px}
+#affordable-housing :is(h2,p,summary,strong,dt,dd){color:#f3faf9!important;line-height:1.5}
+#affordable-housing .ah-tools{display:flex;flex-wrap:wrap;gap:10px}
+#affordable-housing :is(input,select,button){font:inherit;min-width:0;max-width:100%;border:0;border-radius:9px;padding:12px;background:#fff!important;color:#122e38!important}
+#affordable-housing input{flex:1 1 280px}
+#affordable-housing button{background:#94e0cf!important;cursor:pointer}
+#affordable-housing .ah-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:9px;align-items:start}
+#affordable-housing details{background:#1d4350!important;border:1px solid #49717a;border-radius:10px;overflow-wrap:anywhere}
+#affordable-housing details[hidden]{display:none!important}
+#affordable-housing summary{padding:14px;cursor:pointer;display:list-item}
+#affordable-housing details div{padding:0 16px 18px}
+#affordable-housing a{color:#a8f4da!important;text-decoration:underline}
+#affordable-housing dt{font-weight:bold;margin-top:9px}
+#affordable-housing dd{margin:0}
+</style>
 </head>
 <body class="hub-with-sidebar photo-page-resources">
 <nav class="portal-bar" aria-label="Hub navigation">
@@ -46,6 +62,7 @@
       <nav aria-label="Housing &amp; Treatment page links and actions">
         <a href="#top">Navigator overview</a>
         <a href="#directory">Find resources</a>
+        <a href="#affordable-housing">Second-chance housing</a>
         <a href="#guided-start">Where to start</a>
         <a href="#tools">Guides & tools</a>
         <a href="#tracker">My tracker <span class="nav-count" id="trackerCount">0</span></a>
@@ -67,6 +84,7 @@
           </form>
           <div class="hero-actions">
             <a class="button button-primary" href="#directory">Browse all resources</a>
+            <a class="button button-light" href="#affordable-housing">Affordable &amp; second-chance housing</a>
             <a class="button button-ghost" href="#guided-start">Help me choose a path</a>
             <a class="button button-ghost" href="senior-recovery.html">55+ recovery &amp; housing</a>
           </div>
@@ -82,6 +100,111 @@
       </div>
     </section>
 
+    <section id="affordable-housing" class="container" aria-labelledby="ah-title">
+<h2 id="ah-title">Affordable and second-chance housing</h2>
+<p>Search Minnesota rentals, women’s housing and reentry support. Reviewed Dec 29, 2026. Call before paying a fee. Confirm rent, openings and screening rules for your household. AMI means area median income.</p>
+<div class="ah-tools"><input type="search" aria-label="Search affordable housing" placeholder="City, property or keyword"><select aria-label="Housing type"><option value="">All housing types</option><option>Background help</option><option>Provider</option><option>Public housing</option><option>Referral</option><option>Rental</option><option>Senior</option><option>Women’s housing</option></select><button type="button">Reset</button></div>
+<p aria-live="polite" id="ah-count">23 results</p>
+<div class="ah-results"><details data-kind="Provider"><summary><strong>Alliance Housing</strong> · Minneapolis · Provider</summary>
+<div><a href="tel:+16128702267">612-870-2267</a> · 2309 Nicollet Ave (office)<p>Rooms and family rentals. Smaller buildings require 2× rent in monthly income. Caps vary.</p>
+<dl><dt>Age or group</dt><dd>Varies</dd><dt>Applications and waitlist</dt><dd>Call for smaller sites. Contact larger buildings directly.</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>Ask about vouchers</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask to apply before discharge.</dd></dl>
+<a href="https://alliancempls.org/properties">Provider details</a> · <a href="https://alliancempls.org/our-impact">More information</a></div></details>
+<details data-kind="Rental"><summary><strong>Hiawatha Commons</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16127216256">612-721-6256</a> · 2740 Minnehaha Ave<p>Studios and 1–2 bedrooms. 64 of 80 units below 50% AMI. Tenant pays electricity.</p>
+<dl><dt>Age or group</dt><dd>Unlisted</dd><dt>Applications and waitlist</dt><dd>Call leasing</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>20 project-based units. Ask about portable vouchers.</dd><dt>Access</dt><dd>Accessible building listed. Verify unit.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask about separate subsidized and regular lists.</dd></dl>
+<a href="https://alliancempls.org/properties/hiawatha-commons">Provider details</a> · <a href="https://hiawathacommons.propertyss.com/floorplans">More information</a></div></details>
+<details data-kind="Rental"><summary><strong>Gateway Lofts</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16122879993">612-287-9993</a> · 2623 W Broadway Ave<p>Studios and 1–2 bedrooms. Below 50% AMI. Posted 1-bedroom example $1,082/month. Verify price.</p>
+<dl><dt>Age or group</dt><dd>Unlisted</dd><dt>Applications and waitlist</dt><dd>Call leasing</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>Ask about vouchers</dd><dt>Access</dt><dd>Accessible building listed. Verify unit.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask about electricity and heat costs.</dd></dl>
+<a href="https://alliancempls.org/properties/gateway-lofts">Provider details</a> · <a href="https://gatewaylofts.propertyss.com/floorplans/1-bedroom-a">More information</a></div></details>
+<details data-kind="Rental"><summary><strong>3301 Nicollet</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16512714718">651-271-4718</a> · 3301 Nicollet Ave<p>Studios and 1-bedroom units. Below 30% or 50% AMI by unit. Tenant pays gas and electricity.</p>
+<dl><dt>Age or group</dt><dd>Unlisted</dd><dt>Applications and waitlist</dt><dd>Call leasing</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>Ask about vouchers</dd><dt>Access</dt><dd>Accessible building listed. Verify unit.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask which income tier fits your household.</dd></dl>
+<a href="https://alliancempls.org/properties/3301-nicollet-ave">Provider details</a> · <a href="https://3301.propertyss.com/floorplans">More information</a></div></details>
+<details data-kind="Senior"><summary><strong>Minnehaha Commons</strong> · Minneapolis · Senior 55+ · List closed</summary>
+<div><a href="tel:+16123141060">612-314-1060</a> · 3001 E Lake St<p>Studios for single adults meeting homelessness criteria. Below 50% AMI. Must qualify for subsidy and lease.</p>
+<dl><dt>Age or group</dt><dd>55+</dd><dt>Applications and waitlist</dt><dd>Full. List closed. Hennepin County Coordinated Entry referral required.</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>Check subsidy type</dd><dt>Access</dt><dd>Accessible building listed. Verify unit.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask staff about Coordinated Entry. Management 612-314-1057.</dd></dl>
+<a href="https://touchstonemh.org/programs/minnehaha-commons/">Provider details</a> · <a href="https://alliancempls.org/properties/minnehaha-commons">More information</a></div></details>
+<details data-kind="Rental"><summary><strong>Alliance Bloomington Avenue</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16128702267">612-870-2267</a> · 2816 Bloomington Ave S<p>Family duplex with 2 or 3 bedrooms. Below 50% AMI. Preference at 30%. Pay gas and electricity.</p>
+<dl><dt>Age or group</dt><dd>Unlisted</dd><dt>Applications and waitlist</dt><dd>Call Alliance</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>Ask about vouchers</dd><dt>Access</dt><dd>Two floors. Ask about ground floor.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Confirm household size and move-in date.</dd></dl>
+<a href="https://alliancempls.org/properties/2816-bloomington-avenue-south">Provider details</a> · <a href="https://alliancempls.org/properties">More information</a></div></details>
+<details data-kind="Rental"><summary><strong>Alliance Elliot Avenue</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16128702267">612-870-2267</a> · 3231 Elliot Ave S<p>Rooms with shared kitchen and bath or 3-bedroom family unit. Below 30% AMI. Some rooms reserved for long-term homelessness.</p>
+<dl><dt>Age or group</dt><dd>Adults for rooms</dd><dt>Applications and waitlist</dt><dd>Call Alliance</dd><dt>Record screening</dt><dd>Alliance says a record alone does not disqualify. Verify site felony rules.</dd><dt>Section 8 vouchers</dt><dd>Ask about vouchers</dd><dt>Access</dt><dd>Rooms upstairs. Family unit downstairs.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Independent living required. Ask about guest rules.</dd></dl>
+<a href="https://alliancempls.org/properties/3231-elliot-avenue-south">Provider details</a> · <a href="https://alliancempls.org/properties">More information</a></div></details>
+<details data-kind="Provider"><summary><strong>Aeon</strong> · Twin Cities · Provider</summary>
+<div><a href="tel:+16123413148">612-341-3148</a> · 901 N 3rd St, Suite 150, Minneapolis (office)<p>Community search. Limits vary by building.</p>
+<dl><dt>Age or group</dt><dd>Varies</dd><dt>Applications and waitlist</dt><dd>Use Find a Home and call the leasing office.</dd><dt>Record screening</dt><dd>Request each site’s selection criteria.</dd><dt>Section 8 vouchers</dt><dd>Varies</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Check availability before paying a fee.</dd></dl>
+<a href="https://aeon.org/contact/">Provider details</a> · <a href="https://aeon.org/communities/">More information</a></div></details>
+<details data-kind="Rental"><summary><strong>Phillips Family Housing</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16128726060">612-872-6060</a> · 2828 Portland Ave S<p>1–5 bedrooms. 60% AMI tax credit limits. Ask about project-based units.</p>
+<dl><dt>Age or group</dt><dd>Unrestricted</dd><dt>Applications and waitlist</dt><dd>No waitlist listed. Check availability online.</dd><dt>Record screening</dt><dd>Aeon may deny for safety or property risks. Request full criminal criteria. Ask how the 2.5× rent rule applies with subsidies.</dd><dt>Section 8 vouchers</dt><dd>Select units</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Confirm bedroom eligibility for returning children.</dd></dl>
+<a href="https://aeon.org/communities/phillips-family-housing/">Provider details</a></div></details>
+<details data-kind="Rental"><summary><strong>Ripley Gardens</strong> · Minneapolis · Rental</summary>
+<div><a href="tel:+16123740186">612-374-0186</a> · 301 N Penn Ave<p>1–3 bedrooms. Up to 60% AMI for listed affordable units.</p>
+<dl><dt>Age or group</dt><dd>Unrestricted</dd><dt>Applications and waitlist</dt><dd>No waitlist listed. Check availability online.</dd><dt>Record screening</dt><dd>Aeon may deny for safety or property risks. Request full criminal criteria. Ask how the 2.5× rent rule applies with subsidies.</dd><dt>Section 8 vouchers</dt><dd>Select units</dd><dt>Access</dt><dd>Accessible building listed. Verify unit.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Request an accessible layout before touring.</dd></dl>
+<a href="https://aeon.org/communities/ripley-gardens/">Provider details</a></div></details>
+<details data-kind="Rental"><summary><strong>Chicago Avenue Apartments</strong> · Minneapolis · Rental · List closed</summary>
+<div><a href="tel:+16123387887">612-338-7887</a> · 1500 Chicago Ave<p>1–3 bedrooms. Project-based rental assistance.</p>
+<dl><dt>Age or group</dt><dd>Unrestricted</dd><dt>Applications and waitlist</dt><dd>List closed. Check for reopening.</dd><dt>Record screening</dt><dd>Aeon may deny for safety or property risks. Request full criminal criteria. Ask how the 2.5× rent rule applies with subsidies.</dd><dt>Section 8 vouchers</dt><dd>No portable vouchers</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask for a reopening notice.</dd></dl>
+<a href="https://aeon.org/communities/chicago-avenue-apartments/">Provider details</a></div></details>
+<details data-kind="Senior"><summary><strong>Goldenrod Glen</strong> · Big Lake · Senior 55+</summary>
+<div><a href="tel:+17632204270">763-220-4270</a> · 18079 Northstar St<p>1–2 bedrooms. 60% AMI limits. At least one adult must be 55+.</p>
+<dl><dt>Age or group</dt><dd>55+</dd><dt>Applications and waitlist</dt><dd>No waitlist listed. Confirm vacancy.</dd><dt>Record screening</dt><dd>Aeon may deny for safety or property risks. Request full criminal criteria. Ask how the 2.5× rent rule applies with subsidies.</dd><dt>Section 8 vouchers</dt><dd>Accepted</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask if a voucher covers the available unit.</dd></dl>
+<a href="https://aeon.org/communities/goldenrod-glen-apartments/">Provider details</a></div></details>
+<details data-kind="Senior"><summary><strong>Como By the Lake</strong> · St. Paul · Senior 55+ · Project-based list closed</summary>
+<div><a href="tel:+16514893392">651-489-3392</a> · 901 Como Ave<p>1–2 bedrooms. Up to 60% AMI for listed affordable units.</p>
+<dl><dt>Age or group</dt><dd>55+</dd><dt>Applications and waitlist</dt><dd>Project-based list closed. Ask about fixed rent.</dd><dt>Record screening</dt><dd>Aeon may deny for safety or property risks. Request full criminal criteria. Ask how the 2.5× rent rule applies with subsidies.</dd><dt>Section 8 vouchers</dt><dd>Select units</dd><dt>Access</dt><dd>Elevator. Verify unit layout.</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Request a fixed-rent quote and move-in costs.</dd></dl>
+<a href="https://aeon.org/communities/como-by-the-lake-senior-apartments/">Provider details</a></div></details>
+<details data-kind="Senior"><summary><strong>The Landing</strong> · Chaska · Senior 62+ · List closed</summary>
+<div><a href="tel:+19522294294">952-229-4294</a> · 105 E 1st St<p>1 bedroom. Section 202 rent is 30% of adjusted gross income.</p>
+<dl><dt>Age or group</dt><dd>62+</dd><dt>Applications and waitlist</dt><dd>List closed. Check for reopening.</dd><dt>Record screening</dt><dd>Aeon may deny for safety or property risks. Request full criminal criteria. Ask how the 2.5× rent rule applies with subsidies.</dd><dt>Section 8 vouchers</dt><dd>No portable vouchers</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask when the list will reopen.</dd></dl>
+<a href="https://aeon.org/communities/the-landing-senior-apartments/">Provider details</a></div></details>
+<details data-kind="Women’s housing"><summary><strong>Wayside Supportive Housing</strong> · St. Louis Park · Women’s housing</summary>
+<div><a href="tel:+16512425540">651-242-5540</a> · Request site address<p>Women with or without children. Ask for rent and deposit. Priority includes women at risk of homelessness.</p>
+<dl><dt>Age or group</dt><dd>Women</dd><dt>Applications and waitlist</dt><dd>Possible waitlist. Use the women and children application.</dd><dt>Record screening</dt><dd>Request written felony and screening rules.</dd><dt>Section 8 vouchers</dt><dd>Ask about vouchers</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Completed treatment and at least 3 months sober</dd><dt>Before discharge</dt><dd>Ask when to submit proof of treatment completion.</dd></dl>
+<a href="https://www.waysiderecovery.org/supportive-housing/">Provider details</a></div></details>
+<details data-kind="Women’s housing"><summary><strong>The Lighthouse</strong> · Rochester · Women’s housing</summary>
+<div><a href="tel:+15075295799">507-529-5799</a> · PO Box 9321, Rochester, MN 55903 (mail)<p>Christian reentry residence for women. Ask about fees and financial support. Minimum one-year commitment.</p>
+<dl><dt>Age or group</dt><dd>Women</dd><dt>Applications and waitlist</dt><dd>Complete application and covenant. Confirm dates.</dd><dt>Record screening</dt><dd>Serves justice-involved women. Ask about offense exclusions.</dd><dt>Section 8 vouchers</dt><dd>Ask program</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Confirm abstinence and testing rules</dd><dt>Before discharge</dt><dd>Review faith commitments and outpatient arrangements.</dd></dl>
+<a href="https://www.nextchapterreentryproject.org/womens-reentry/rochester-mn">Provider details</a></div></details>
+<details data-kind="Background help"><summary><strong>Amicus Reconnect</strong> · Minneapolis · Background help</summary>
+<div><a href="tel:+16128774250">612-877-4250</a> · 3041 4th Ave S<p>Free reentry referrals. Free service</p>
+<dl><dt>Age or group</dt><dd>Ask staff</dd><dt>Applications and waitlist</dt><dd>Drop in or call. No appointment needed.</dd><dt>Record screening</dt><dd>Helps people with records find housing leads.</dd><dt>Section 8 vouchers</dt><dd>Ask for voucher leads</dd><dt>Access</dt><dd>Ask about office access</dd><dt>Sobriety</dt><dd>Ask referred property</dd><dt>Before discharge</dt><dd>Request housing leads before release or discharge.</dd></dl>
+<a href="https://www.voamnwi.org/amicus-reconnect-services">Provider details</a></div></details>
+<details data-kind="Background help"><summary><strong>Beyond Backgrounds</strong> · Minnesota · Background help</summary>
+<div><a href="tel:+16125222500">612-522-2500</a> · HousingLink online<p>Financial assurance for landlords. $300 nonrefundable fee for $2,000 landlord coverage. No rent assistance.</p>
+<dl><dt>Age or group</dt><dd>Ask staff</dd><dt>Applications and waitlist</dt><dd>Get landlord agreement before paying.</dd><dt>Record screening</dt><dd>For barriers including convictions, credit and evictions. Approval varies.</dd><dt>Section 8 vouchers</dt><dd>Ask landlord</dd><dt>Access</dt><dd>Ask landlord</dd><dt>Sobriety</dt><dd>Ask landlord</dd><dt>Before discharge</dt><dd>Ask if an agency can pay the fee.</dd></dl>
+<a href="https://www.housinglink.org/beyond-backgrounds-financial-assurance">Provider details</a> · <a href="https://www.housinglink.org/docs/default-source/mainlibrary/beyond-backgrounds-terms-and-conditions.pdf#page=1">More information</a></div></details>
+<details data-kind="Public housing"><summary><strong>Duluth HRA</strong> · Duluth · Public housing</summary>
+<div><a href="tel:+12185296300">218-529-6300</a> · 222 E 2nd St (office)<p>Family housing and rental assistance. Some programs typically cap rent and utilities at 30% of adjusted income. Verify program.</p>
+<dl><dt>Age or group</dt><dd>Varies</dd><dt>Applications and waitlist</dt><dd>Call for application and open lists.</dd><dt>Record screening</dt><dd>Request written felony and screening rules.</dd><dt>Section 8 vouchers</dt><dd>Separate voucher program</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Request a mailed form if needed.</dd></dl>
+<a href="https://www.duluthhousing.com/programs.aspx">Provider details</a></div></details>
+<details data-kind="Public housing"><summary><strong>Olmsted County HRA</strong> · Rochester · Public housing</summary>
+<div><a href="tel:+15073287150">507-328-7150</a> · 2117 Campus Dr SE (office)<p>Housing application portal. Ask which income caps and rents apply.</p>
+<dl><dt>Age or group</dt><dd>Varies</dd><dt>Applications and waitlist</dt><dd>Apply to open lists in the portal.</dd><dt>Record screening</dt><dd>Request written felony and screening rules.</dd><dt>Section 8 vouchers</dt><dd>Check voucher list separately</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Set a reliable mailing address for notices.</dd></dl>
+<a href="https://housingportal.olmstedcounty.gov/">Provider details</a></div></details>
+<details data-kind="Public housing"><summary><strong>St. Cloud HRA</strong> · St. Cloud · Public housing</summary>
+<div><a href="tel:+13202520880">320-252-0880</a> · 1225 W St Germain St (office)<p>Empire and Wilson 1 bedrooms and scattered-site family homes. Income-based. Confirm rent calculation.</p>
+<dl><dt>Age or group</dt><dd>Varies</dd><dt>Applications and waitlist</dt><dd>Check active lists by bedroom size online.</dd><dt>Record screening</dt><dd>Request written felony and screening rules.</dd><dt>Section 8 vouchers</dt><dd>Check voucher list separately</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask for help with the online application if needed.</dd></dl>
+<a href="https://stcloudhra.com/open-public-housing-waiting-list/">Provider details</a> · <a href="https://stcloudhra.com/">More information</a></div></details>
+<details data-kind="Provider"><summary><strong>CommonBond Communities</strong> · Minnesota · Provider</summary>
+<div><a href="tel:+16512911750">651-291-1750</a> · Regional office by phone<p>Affordable apartment search. Check each property’s limits and rents.</p>
+<dl><dt>Age or group</dt><dd>Varies</dd><dt>Applications and waitlist</dt><dd>Search Find Housing and call the building.</dd><dt>Record screening</dt><dd>Request written felony and screening rules.</dd><dt>Section 8 vouchers</dt><dd>Varies by site</dd><dt>Access</dt><dd>Check step-free route and bath</dd><dt>Sobriety</dt><dd>Ask about sobriety rules</dd><dt>Before discharge</dt><dd>Ask which sites accept applications during treatment.</dd></dl>
+<a href="https://commonbond.org/find-housing/">Provider details</a> · <a href="https://commonbond.org/contact-us/">More information</a></div></details>
+<details data-kind="Referral"><summary><strong>United Way 211</strong> · Minnesota · Referral</summary>
+<div><a href="tel:+18005437709">800-543-7709</a> · Statewide by phone or online<p>Local housing and shelter referrals. Free information service</p>
+<dl><dt>Age or group</dt><dd>All ages</dd><dt>Applications and waitlist</dt><dd>Dial 211 any time. Placement depends on provider.</dd><dt>Record screening</dt><dd>Ask for landlords offering individual review.</dd><dt>Section 8 vouchers</dt><dd>Ask for local voucher contacts</dd><dt>Access</dt><dd>Request accessible housing leads</dd><dt>Sobriety</dt><dd>Ask referred property</dd><dt>Before discharge</dt><dd>Give your discharge date and county. Ask for backup shelter options.</dd></dl>
+<a href="https://211unitedway.org/">Provider details</a></div></details></div></section>
+<script>
+(()=>{
+const box=document.getElementById('affordable-housing'),q=box.querySelector('input'),type=box.querySelector('select'),entries=[...box.querySelectorAll('details')];
+function show(){let n=0;for(const item of entries){item.hidden=!!((type.value&&type.value!==item.dataset.kind)||!q.value.trim().toLowerCase().split(/\s+/).every(word=>item.textContent.toLowerCase().includes(word)));if(!item.hidden)n++}
+box.querySelector('#ah-count').textContent=n?n+(n===1?' result':' results'):'No matches. Try a city or reset the filters.'}
+q.addEventListener('input',show);type.addEventListener('change',show);box.querySelector('button').onclick=()=>{q.value=type.value='';entries.forEach(item=>item.open=false);show();q.focus()};
+})();
+</script>
     <section class="mn-photo-story" aria-labelledby="resource-scenes-heading">
       <div class="mn-photo-story__inner">
         <div class="mn-photo-story__heading"><p class="mn-photo-story__eyebrow">From metro to northwoods</p><h2 id="resource-scenes-heading">Support should meet people where they are.</h2></div>
